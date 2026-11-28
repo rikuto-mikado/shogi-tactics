@@ -1,0 +1,67 @@
+## Overview
+
+The joining pawn (*tsugifu*) means pushing a pawn to be captured and then dropping another on the same file to keep the attack going.
+
+## Basic Diagram
+
+<Board position="basic" ply={3} />
+
+After the pawn exchange on <Sq sq="2d" />, another pawn has been dropped on <Sq sq="2e" />.
+
+## Sequence and Explanation
+
+<Board position="basic">
+  <Ply n={1}>Push the pawn.</Ply>
+  <Ply n={2}>Gote takes it.</Ply>
+  <Ply n={3}>Drop another pawn right below the capturing pawn. That is the joining pawn.</Ply>
+  <Ply n={4}>If Gote takes again...</Ply>
+  <Ply n={5}>...the rook recaptures, the 2-file opens, and the rook hits the bishop on <Sq sq="2b" />.</Ply>
+</Board>
+
+## Why It Works
+
+Instead of a single exchange, joining another pawn pulls the enemy pawn further forward and opens the file wide.
+
+## Conditions
+
+With no rook behind, you just give away two pawns.
+
+<Board position="cx-no-rook">
+  <Ply n={3}>The joining pawn without the rook.</Ply>
+  <Ply n={4}>It is taken, and Sente has nothing left in hand.</Ply>
+</Board>
+
+## Applied Examples
+
+### On the edge
+
+<Board position="ap-edge">
+  <Ply n={3}>Join a pawn on the edge.</Ply>
+  <Ply n={5}>The lance recaptures.</Ply>
+</Board>
+
+### In the center
+
+<Board position="ap-center">
+  <Ply n={3}>Join a pawn in the center.</Ply>
+  <Ply n={5}>The rook recaptures with check.</Ply>
+</Board>
+
+### A full-board example
+
+<Board position="ap-fullboard">
+  <Ply n={3}>The same sequence on a board with both kings (constructed for illustration).</Ply>
+  <Ply n={5}>The rook hits the bishop.</Ply>
+</Board>
+
+## Defending Against It
+
+Don't rush to take the joining pawn; first block the line of the piece that would recapture.
+
+## How It Differs From Similar Tesuji
+
+The <EntryLink id="tesuji/tsukisute-no-fu" /> is a single push sacrifice; the joining pawn adds another pawn on the same file.
+
+## Related
+
+<EntryLink id="tesuji/tsukisute-no-fu" />

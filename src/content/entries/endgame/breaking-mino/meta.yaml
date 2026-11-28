@@ -1,0 +1,43 @@
+# Bulk batch. Catalogue hub; children (edge attack, head attack, gold forks) still to be planned.
+id: endgame/breaking-mino
+category: endgame
+group: yose
+kind: hub
+names:
+  ja: 美濃囲いの崩し方
+  kana: みのがこいのくずしかた
+  romaji: Mino-gakoi no kuzushikata
+  en: 'Breaking the Mino Castle'
+  aliases:
+    ja: []
+    en: []
+difficulty: 3
+tags: [king-safety]
+related: [castle/mino-gakoi]
+chessAnalogy: none
+positions:
+  # From the side.
+  - id: side
+    from: { entry: castle/mino-gakoi, position: break-silver, ply: 0 }
+    view: gote
+    moves: [S*7a, '6a7a', '3a7a', '8b9b', G*8b]
+    verify: { kind: mate, plies: 5, alternatives: allowed }
+  # From above.
+  - id: above
+    from: { entry: castle/mino-gakoi, position: break-knight, ply: 0 }
+    view: gote
+    moves: [N*7d, '7c7d', '8f7d', '8b7a', G*8b]
+    verify: { kind: mate, plies: 5, alternatives: allowed }
+  # When the defender takes with the wrong gold.
+  - id: wrong-gold
+    from: { entry: castle/mino-gakoi, position: def-wrong-gold, ply: 0 }
+    view: gote
+    moves: ['6a6b', S*7a, '8b9b', G*8b]
+    verify: { kind: legal }
+    expect:
+      - { ply: 1, mateWithin: 3 }
+    annotations:
+      - ply: 1
+        kind: bad-move
+sources: []
+status: review

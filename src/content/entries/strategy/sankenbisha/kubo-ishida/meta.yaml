@@ -1,0 +1,67 @@
+# Bulk batch (strategy tree). Every line unsourced: TODO(verify).
+id: strategy/sankenbisha/kubo-ishida
+category: strategy
+group: furibisha
+kind: line
+parent: strategy/sankenbisha/ishidaryu
+order: 4
+summary:
+  {
+    ja: '石田流の一つの形です。',
+    en: 'One form of the Ishida.{/* TODO(verify): the name and whether it is a distinct strategy.',
+  }
+names:
+  ja: 久保流石田
+  kana: くぼりゅういしだ
+  romaji: Kuboryu ishida
+  en: 'Kubo Ishida'
+  aliases:
+    ja: []
+    en: []
+difficulty: 3
+tags: [opening]
+features: [castle/mino-gakoi]
+chessAnalogy: none
+positions:
+  - id: start
+    from: { entry: strategy/sankenbisha/ishidaryu, position: order, ply: 5 }
+    view: sente
+  - id: main
+    from: { position: start, ply: 0 }
+    view: sente
+    name: { ja: '本線', en: 'Main line' }
+    moves: ['8d8e', '5i4h', '6a5b', '4h3h', '8e8f', '8g8f', '8b8f']
+    verify: { kind: legal }
+  - id: var-a
+    from: { position: main, ply: 5 }
+    view: sente
+    name: { ja: '変化A：端歩などで手を渡す', en: 'Variation A: a waiting pawn move' }
+    moves: ['9g9f', '9c9d']
+    verify: { kind: legal }
+  - id: mistake-sente
+    from: { position: main, ply: 1 }
+    view: sente
+    moves: ['8h5e', '2b5e']
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, piece: { square: '5e', is: b } }
+    annotations:
+      - ply: 1
+        kind: bad-move
+  - id: mistake-gote
+    from: { position: main, ply: 0 }
+    view: sente
+    moves: ['3a3b', '8h2b+']
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, piece: { square: '2b', is: +B } }
+    annotations:
+      - ply: 1
+        kind: bad-move
+  - id: endgame
+    from: { entry: castle/mino-gakoi, position: break-knight, ply: 0 }
+    view: gote
+    moves: [N*7d, '7c7d', '8f7d', '8b7a', G*8b]
+    verify: { kind: mate, plies: 5, alternatives: allowed }
+sources: []
+status: review

@@ -1,0 +1,56 @@
+# Bulk batch (D10). Constructed positions; name and definition TODO(verify) against a source.
+id: tesuji/sokofu
+category: tesuji
+group: pawn
+names:
+  ja: 底歩
+  kana: そこふ
+  romaji: Sokofu
+  en: 'Bottom Pawn'
+  aliases:
+    ja: []
+    en: []
+difficulty: 2
+tags: [pawn-drop, defense]
+related: [tesuji/kinzoko-no-fu]
+chessAnalogy: none
+positions:
+  - id: basic
+    sfen: '4k4/9/9/9/9/9/9/6GK1/1+r3G3 b P 1'
+    moves: [P*5i, '8i5i', '4i5i']
+    verify: { kind: legal }
+    expect:
+      - { ply: 3, hand: { b: [R], w: [P] } }
+    annotations:
+      - ply: 0
+        arrows: [{ from: '8i', to: '4i', style: threat }]
+  - id: cx-wrong-rank
+    sfen: '4k4/9/9/9/9/9/9/6GK1/1+r3G3 b P 1'
+    moves: [P*5h, '8i4i']
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, piece: { square: '4i', is: +r } }
+    annotations:
+      - ply: 1
+        kind: bad-move
+  - id: ap-left
+    sfen: '4k4/9/9/9/9/9/9/1KG6/3G3+r1 b P 1'
+    moves: [P*5i, '2i5i', '6i5i']
+    verify: { kind: legal }
+    expect:
+      - { ply: 3, hand: { b: [R], w: [P] } }
+  - id: ap-block-check
+    sfen: '4k4/9/9/9/9/9/9/6G2/1+r5K1 b P 1'
+    moves: [P*3i, '8i3i', '3h3i']
+    verify: { kind: legal }
+    expect:
+      - { ply: 0, check: true }
+      - { ply: 3, hand: { b: [R], w: [P] } }
+  - id: ap-far
+    sfen: '4k4/9/9/9/9/9/9/6SK1/+r4G3 b P 1'
+    moves: [P*6i, '9i6i']
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, piece: { square: '6i', is: +r } }
+sources: []
+status: review

@@ -1,0 +1,40 @@
+---
+/**
+ * <Term id="hisshi" /> — glossary term with a short gloss on hover / focus.
+ * Text comes from docs/glossary.md (the single source of truth).
+ */
+import glossaryRaw from '../../../docs/glossary.md?raw';
+import { parseDefinitions, parseGlossary } from '../../lib/glossary.ts';
+
+interface Props {
+  id: string;
+  /** Override the visible text (e.g. inflected forms). */
+  text?: string;
+}
+const { id, text } = Astro.props;
+const lang = Astro.locals.entry?.lang ?? 'ja';
+const term = parseGlossary(glossaryRaw).find((g) => g.id === id);
+if (!term) throw new Error(`<Term id="${id}"> is not in docs/glossary.md`);
+const jaShort =
+  term.ja
+    .replace(/\s*\(.*?\)\s*/g, '')
+    .split('/')[0]
+    ?.trim() ?? term.ja;
+const enPrimary =
+  term.preferred === 'romaji' ? term.romaji.replace(/^./, (c) => c.toUpperCase()) : term.en.replace(/\s*\(.*\)$/, '');
+const visible = text ?? (lang === 'ja' ? jaShort : enPrimary);
+const name = lang === 'ja' ? `${term.ja}（${term.kana}）` : `${term.en} — ${term.ja} (${term.romaji})`;
+const def = parseDefinitions(glossaryRaw).get(id);
+const definition = def ? (lang === 'ja' ? def.ja : def.en) : '';
+// Per-page counter so each tooltip id is unique (frontmatter re-runs on every render).
+Astro.locals.termCount = (Astro.locals.termCount ?? 0) + 1;
+const tipId = `term-tip-${Astro.locals.termCount}`;
+---
+
+<span class="term" tabindex="0" aria-describedby={tipId}>
+  {visible}
+  <span class="term-tip" role="tooltip" id={tipId}>
+    <strong class="block">{name}</strong>
+    {definition}
+  </span>
+</span>

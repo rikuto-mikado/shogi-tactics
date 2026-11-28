@@ -1,0 +1,63 @@
+# Bulk batch (strategy tree). Every line unsourced: TODO(verify).
+id: strategy/sankenbisha/anaguma
+category: strategy
+group: furibisha
+kind: line
+parent: strategy/sankenbisha
+order: 11
+summary: { ja: '三間飛車側が玉を穴熊に囲う作戦です。', en: 'Third File Rook with its king in an Anaguma.' }
+names:
+  ja: 三間飛車穴熊
+  kana: さんけんびしゃあなぐま
+  romaji: Sankenbisha anaguma
+  en: 'Third File Rook Anaguma'
+  aliases:
+    ja: []
+    en: []
+difficulty: 3
+tags: [opening]
+chessAnalogy: none
+positions:
+  - id: start
+    from: { entry: strategy/sankenbisha, position: order, ply: 8 }
+    view: gote
+  - id: main
+    from: { position: start, ply: 0 }
+    view: gote
+    name: { ja: '本線', en: 'Main line' }
+    moves:
+      ['5i6h', '5a6b', '6h7h', '6b7b', '4i5h', '9a9b', '9g9f', '7b8b', '3g3f', '8b9a', '4g4f', '7a8b', '4h4g', '6a7a']
+    verify: { kind: legal }
+  - id: var-a
+    from: { position: main, ply: 12 }
+    view: gote
+    name: { ja: '変化A：端歩などで手を渡す', en: 'Variation A: a waiting pawn move' }
+    moves: ['1g1f', '9c9d']
+    verify: { kind: legal }
+  - id: mistake-sente
+    from: { position: main, ply: 10 }
+    view: gote
+    moves: ['3f3e', '3d3e']
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, piece: { square: '3e', is: p } }
+    annotations:
+      - ply: 1
+        kind: bad-move
+  - id: mistake-gote
+    from: { position: main, ply: 1 }
+    view: gote
+    moves: ['3c2d', '2e2d', '2c2d']
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, piece: { square: '2d', is: P } }
+    annotations:
+      - ply: 1
+        kind: bad-move
+  - id: endgame
+    from: { entry: endgame/breaking-anaguma, position: knight-horse, ply: 0 }
+    view: gote
+    moves: ['8f9h+', '9i9h', N*8f, '9h9i', L*9h]
+    verify: { kind: mate, plies: 5, alternatives: allowed }
+sources: []
+status: review

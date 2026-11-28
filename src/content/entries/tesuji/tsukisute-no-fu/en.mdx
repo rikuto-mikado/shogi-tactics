@@ -1,0 +1,65 @@
+## Overview
+
+The pawn push sacrifice (*tsukisute no fu*) pushes a pawn forward to be captured, to open a file or change where the enemy pieces stand.
+
+## Basic Diagram
+
+<Board position="basic" ply={1} />
+
+The pawn on <Sq sq="3e" /> has been pushed to <Sq sq="3d" />.
+
+## Sequence and Explanation
+
+<Board position="basic">
+  <Ply n={1}>Push the pawn into the enemy pawn.</Ply>
+  <Ply n={2}>Gote takes it.</Ply>
+  <Ply n={3}>The rook recaptures, coming forward, and Sente has a pawn in hand.</Ply>
+</Board>
+
+## Why It Works
+
+The pushed pawn is lost, but the capture pulls the enemy pawn forward and opens the file behind it. The pawn in hand can be used later, for example as a <EntryLink id="tesuji/tataki-no-fu" />.
+
+## Conditions
+
+With nothing to recapture, you just hand over a pawn.
+
+<Board position="cx-no-follow-up">
+  <Ply n={1}>The push without the rook behind it.</Ply>
+  <Ply n={2}>The pawn is taken and Sente gets nothing.</Ply>
+</Board>
+
+## Applied Examples
+
+### Opening the attack in Static Rook vs. Ranging Rook
+
+<Board position="ap-matchup">
+  <Ply n={1}>In Right Fourth File Rook, the 4-file pawn is pushed and sacrificed (the main line of <EntryLink id="strategy/shikenbisha/tai-migi-shikenbisha" />).</Ply>
+  <Ply n={3}>The knight recaptures and joins the front line.</Ply>
+</Board>
+
+### On the edge
+
+<Board position="ap-edge">
+  <Ply n={1}>Push the edge pawn.</Ply>
+  <Ply n={3}>The lance recaptures and the edge file opens.</Ply>
+</Board>
+
+### In the center
+
+<Board position="ap-center">
+  <Ply n={1}>Push the central pawn.</Ply>
+  <Ply n={3}>The rook recaptures.</Ply>
+</Board>
+
+## Defending Against It
+
+You don't have to take the pushed pawn. Read the position after the recapture before deciding.
+
+## How It Differs From Similar Tesuji
+
+The <EntryLink id="tesuji/awase-no-fu" /> drops a pawn against the enemy pawn; the push sacrifice uses a pawn already on the board.
+
+## Related
+
+<EntryLink id="tesuji/awase-no-fu" />, <EntryLink id="tesuji/tsugifu" />

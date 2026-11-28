@@ -1,0 +1,29 @@
+# TEST FIXTURE (tests/fixtures/README.md). Arbitrary legal moves, not shogi advice.
+id: strategy/fixture-hub
+category: strategy
+group: furibisha
+kind: hub
+names:
+  ja: テスト用ハブ
+  kana: てすとようはぶ
+  romaji: Fixture Hub
+  en: Fixture Hub
+difficulty: 1
+planned:
+  - id: strategy/fixture-hub/tai-planned
+    parent: strategy/fixture-hub/fixture-group
+    names: { ja: 対予定, en: vs. Planned Opponent }
+positions:
+  - id: formation
+    sfen: 'lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1'
+    expect:
+      - { ply: 0, piece: { square: 2h, is: R } }
+  - id: order
+    sfen: 'lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1'
+    moves: ['7g7f', '3c3d', '2g2f', '4c4d']
+    name: { ja: 手順, en: Move order }
+  - id: plan-a
+    from: { position: order, ply: 4 }
+    moves: ['2f2e', '2b3c']
+    view: gote
+status: review

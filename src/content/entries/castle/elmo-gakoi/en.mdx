@@ -1,0 +1,67 @@
+## Overview
+
+A castle for Static Rook rapid attacks, with the silver on <Sq sq="6h" /> guarding beside the king.
+
+{/* TODO(verify): the piece placement of this castle and the build order against a source. */}
+
+## Completed Diagram
+
+<Board position="completed" />
+
+The completed castle on the full board (the final position of the build).
+
+## How to Build It
+
+<Board position="build">
+  <Ply n={9}>The castle is complete.</Ply>
+</Board>
+
+This is one possible order. Gote's moves are placeholders just to show the shape.
+
+## Strengths
+
+It is firmer beside the king than the Boat Castle.
+
+The board shows Gote's castle at the bottom (flipped view).
+
+<Board position="strength" />
+
+Even with a dragon and pieces in hand, Sente has no mate within seven moves here (checked by the solver).
+
+## Weaknesses and How to Break It
+
+It breaks down when the gold-silver links are cut or pieces are dropped next to the king. Both examples show Gote's castle at the bottom.
+
+### Break 1
+
+<Board position="break-1">
+  <Ply n={1}>The attack starts with <Move usi="1d2c" />.</Ply>
+  <Ply n={3}>Mate. The solver confirms mate within 3 moves against every defense (a constructed position).</Ply>
+</Board>
+
+### Break 2
+
+<Board position="break-2">
+  <Ply n={1}>The attack starts with <Move usi="2d2c" />.</Ply>
+  <Ply n={3}>Mate. The solver confirms mate within 3 moves against every defense (a constructed position).</Ply>
+</Board>
+
+## Defensive Technique
+
+In the position of break 1, one extra silver for Gote on <Sq sq="1b" /> means no mate within five moves, with the same pieces in hand (checked by the solver).
+
+<Board position="defense" />
+
+The defender should cover the squares where attacking pieces would land, before they arrive.
+
+## Evolutions and Variants
+
+It is treated as an improvement on the <EntryLink id="castle/funa-gakoi" />.{/* TODO(verify): the origin of the name needs a source. */}
+
+## Strategies It Pairs With
+
+It is used by Static Rook against Ranging Rook.
+
+## Related
+
+<EntryLink id="castle/mino-gakoi" />

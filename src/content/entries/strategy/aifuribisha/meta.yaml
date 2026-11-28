@@ -1,0 +1,35 @@
+# Bulk batch (strategy hubs). Every line unsourced: TODO(verify).
+id: strategy/aifuribisha
+category: strategy
+group: aifuri
+kind: hub
+names:
+  ja: 相振り飛車
+  kana: あいふりびしゃ
+  romaji: Aifuribisha
+  en: 'Double Ranging Rook'
+  aliases:
+    ja: []
+    en: []
+difficulty: 2
+tags: [opening]
+related: [castle/kinmuso]
+chessAnalogy: none
+positions:
+  - id: order
+    sfen: 'lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1'
+    view: sente
+    name: { ja: '駒組みの手順', en: 'Move order' }
+    moves: ['7g7f', '3c3d', '2h7h', '8b3b', '5i4h', '5a6b', '4h3h', '6b7b', '3h2h', '7b8b', '3i3h', '7a7b']
+    verify: { kind: legal }
+  - id: formation
+    from: { position: order, ply: 12 }
+    view: sente
+  - id: plan-1
+    from: { position: order, ply: 6 }
+    view: sente
+  - id: plan-2
+    from: { position: order, ply: 12 }
+    view: sente
+sources: []
+status: review

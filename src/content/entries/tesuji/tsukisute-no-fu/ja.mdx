@@ -1,0 +1,65 @@
+## 概要
+
+歩をわざと前に突いて相手に取らせ、筋を開けたり、相手の駒の位置を変えたりする手筋です。
+
+## 基本図
+
+<Board position="basic" ply={1} />
+
+<Sq sq="3e" />の歩を<Sq sq="3d" />へ突いた局面です。
+
+## 手順と解説
+
+<Board position="basic">
+  <Ply n={1}>歩を突いて、相手の歩とぶつけます。</Ply>
+  <Ply n={2}>後手が歩で取ります。</Ply>
+  <Ply n={3}>飛車で取り返すと、飛車が前に出て、先手は歩を1枚持ち駒にしました。</Ply>
+</Board>
+
+## なぜ効くのか
+
+突き捨てた歩は取られますが、取らせることで相手の歩が前に出て、後ろの筋が開きます。持ち駒の歩は、次の<EntryLink id="tesuji/tataki-no-fu" />などに使えます。
+
+## 成立条件
+
+取り返す駒がなければ、歩を渡すだけです。
+
+<Board position="cx-no-follow-up">
+  <Ply n={1}>飛車のない形で突き捨てました。</Ply>
+  <Ply n={2}>取られて終わりです。先手には何も残りません。</Ply>
+</Board>
+
+## 応用例
+
+### 対抗形の仕掛け
+
+<Board position="ap-matchup">
+  <Ply n={1}>右四間飛車の仕掛けで、４筋の歩を突き捨てます（<EntryLink id="strategy/shikenbisha/tai-migi-shikenbisha" />の本線）。</Ply>
+  <Ply n={3}>桂で取り返して、桂が前線に出ました。</Ply>
+</Board>
+
+### 端の突き捨て
+
+<Board position="ap-edge">
+  <Ply n={1}>端の歩を突き捨てます。</Ply>
+  <Ply n={3}>香で取り返して、端が開きました。</Ply>
+</Board>
+
+### 中央の突き捨て
+
+<Board position="ap-center">
+  <Ply n={1}>中央の歩を突き捨てます。</Ply>
+  <Ply n={3}>飛車で取り返しました。</Ply>
+</Board>
+
+## 受け方
+
+突き捨てられた歩を取らずに、別の手で応じるのも一つの方法です。取るかどうかは、取り返された後の形を読んで決めます。
+
+## 似た手筋との違い
+
+<EntryLink id="tesuji/awase-no-fu" />は歩を打ってぶつけ、突き捨ての歩は盤上の歩を突いてぶつけます。
+
+## 関連
+
+<EntryLink id="tesuji/awase-no-fu" />、<EntryLink id="tesuji/tsugifu" />

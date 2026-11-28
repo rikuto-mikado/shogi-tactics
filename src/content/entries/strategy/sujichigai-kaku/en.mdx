@@ -1,0 +1,55 @@
+## Overview
+
+After the bishop trade, the bishop is dropped on a different diagonal to go after pawns.{/* NEEDS_CHECK(user): the move order, the aims and the correct defense of this surprise strategy all need a source. */}
+
+{/* TODO(verify): every move order on this page is reconstructed from general knowledge, not from a source (plan §4.2 G1). */}
+
+## Basic Diagram
+
+<Board position="formation" />
+
+The basic shape of this strategy.
+
+## Move Order
+
+<Board position="order">
+  <Ply n={5}>This is the basic move order.</Ply>
+</Board>
+
+## Aims and Attacking Plans
+
+The dropped bishop goes after enemy pawns.
+
+## Against Correct Defense
+
+<Board position="defense">
+  <Ply n={1}>An example of the opponent answering calmly.</Ply>
+</Board>
+
+The correct defense needs to be checked against sources.
+
+## Main Counters and Matchups
+
+Against calm defense it is generally hard to gain much; the established counters need to be checked against sources.
+
+## Pitfalls and Common Failures
+
+With a surprise strategy, know what happens when the opponent answers correctly.
+
+### Sente's mistake
+
+<Board position="mistake-sente">
+  <Ply n={1}><Move usi="6e5d" /> is a mistake.</Ply>
+  <Ply n={2}><Move usi="5c5d" /> wins the bishop.</Ply>
+</Board>
+
+### Gote's mistake
+
+<Board position="mistake-gote">
+  <Ply n={1}><Move usi="4c4d" /> is a mistake.</Ply>
+  <Ply n={2}><Move usi="6e2a+" /> wins the knight.</Ply>
+</Board>
+
+## Related
+
+<EntryLink id="strategy/kakugawari" />

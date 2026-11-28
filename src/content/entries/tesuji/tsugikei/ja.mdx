@@ -1,0 +1,64 @@
+## 概要
+
+跳ねた桂が取られた後、同じ場所にもう一度桂を打って、同じ跳躍を繰り返す手筋です。
+
+## 基本図
+
+<Board position="basic" ply={3} />
+
+<Sq sq="2e" />の桂が<Sq sq="1c" />に跳ねて取られた後、もう一度<Sq sq="2e" />に桂を打った局面です。
+
+## 手順と解説
+
+<Board position="basic">
+  <Ply n={1}>桂が歩を取って成ります。</Ply>
+  <Ply n={2}>香で取られます。</Ply>
+  <Ply n={3}>同じ<Sq sq="2e" />に桂を打ちます。</Ply>
+  <Ply n={4}>後手の玉が一つ下がりました。</Ply>
+  <Ply n={5}>もう一度跳ねて、香を取りながら成りました。</Ply>
+</Board>
+
+## なぜ効くのか
+
+1回の跳躍では相手の守りを崩しきれないとき、2枚目の桂で同じ場所をもう一度ねらいます。
+
+## 成立条件
+
+桂を2枚持っていないと続きません。
+
+<Board position="cx">
+  <Ply n={1}>持ち駒の桂がない形です。</Ply>
+  <Ply n={2}>取られた後、続けて攻められず、桂と歩の交換で終わります。</Ply>
+</Board>
+
+## 応用例
+
+### 反対側で
+
+<Board position="ap-mirror">
+  <Ply n={5}>反対側でも同じです。</Ply>
+</Board>
+
+### 盤全体の例
+
+<Board position="ap-fullboard">
+  <Ply n={5}>両方の玉がある盤で同じ手順です（説明用の局面）。</Ply>
+</Board>
+
+### 盤全体の例（反対側）
+
+<Board position="ap-fullboard-mirror">
+  <Ply n={5}>反対側の盤全体の例です（説明用の局面）。</Ply>
+</Board>
+
+## 受け方
+
+桂の跳ぶ先に、2回目も取り返せる守りを用意しておくことが大切です。
+
+## 似た手筋との違い
+
+<EntryLink id="tesuji/hikae-no-kei" />は控えて打つ桂、継ぎ桂は同じ跳躍を繰り返す桂です。
+
+## 関連
+
+<EntryLink id="tesuji/hikae-no-kei" />

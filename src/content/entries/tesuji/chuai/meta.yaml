@@ -1,0 +1,57 @@
+# Bulk batch (D10). Constructed positions; name and definition TODO(verify) against a source.
+id: tesuji/chuai
+category: tesuji
+group: combined
+names:
+  ja: 中合い
+  kana: ちゅうあい
+  romaji: Chuai
+  en: 'Interposition with Space'
+  aliases:
+    ja: []
+    en: []
+difficulty: 2
+tags: [defense, drop]
+related: [tesuji/sutegoma]
+chessAnalogy: none
+positions:
+  - id: basic
+    sfen: 'k3r4/9/9/9/9/9/9/9/4K4 b S 1'
+    moves: [S*5c]
+    verify: { kind: legal }
+    expect:
+      - { ply: 0, check: true }
+      - { ply: 1, check: false }
+    annotations:
+      - ply: 1
+        highlights: [{ square: '5c', style: focus }]
+  - id: cx
+    sfen: 'k3r4/9/9/9/9/9/9/9/4K4 b S 1'
+    moves: [S*5h]
+    verify: { kind: legal }
+    expect:
+      - { ply: 1, check: false }
+    annotations:
+      - ply: 1
+        kind: bad-move
+  - id: ap-gold
+    sfen: 'k3r4/9/9/9/9/9/9/9/4K4 b G 1'
+    moves: [G*5d]
+    verify: { kind: legal }
+    expect:
+      - { ply: 1, check: false }
+  - id: ap-pawn
+    sfen: 'k3r4/9/9/9/9/9/8P/9/4K4 b P 1'
+    moves: [P*5b]
+    verify: { kind: legal }
+    expect:
+      - { ply: 1, check: false }
+  - id: ap-bishop
+    sfen: 'k8/9/9/9/8b/9/9/9/4K4 b S 1'
+    moves: [S*3g]
+    verify: { kind: legal }
+    expect:
+      - { ply: 0, check: true }
+      - { ply: 1, check: false }
+sources: []
+status: review

@@ -1,0 +1,48 @@
+## Overview
+
+Hanging Knight (*tsurushikei*) is a mate where a knight two ranks below the king protects a gold drop. A knight jumps over anything in between, so it can support the gold from a distance.
+
+{/* TODO(verify): the name's definition and usage against a source. */}
+
+## Pattern Diagram
+
+<Board position="basic" ply={1} />
+
+Gote's king is on <Sq sq="1a" />, and Sente's knight on <Sq sq="2d" /> covers <Sq sq="1b" />.
+
+## Sequence
+
+<Board position="basic">
+  <Ply n={1}>Drop the gold on <Sq sq="1b" />. The knight protects it, so the king can't take it, and the gold covers <Sq sq="2a" /> and <Sq sq="2b" />. Mate.</Ply>
+</Board>
+
+## Conditions
+
+1. **The knight covers the drop square.** A knight only reaches the two squares two ahead and one to the side.
+2. **The king is in a corner or on an edge, with few escapes.**
+
+<Board position="cx-no-knight">
+  <Ply n={1}>The gold is dropped with no knight.</Ply>
+  <Ply n={2}>The king takes it. There is no mate within three moves here.</Ply>
+</Board>
+
+<Board position="cx-far">
+  <Ply n={1}>A knight one rank further back, on <Sq sq="2e" />, does not reach <Sq sq="1b" />.</Ply>
+  <Ply n={2}>The king takes the gold.</Ply>
+</Board>
+
+## Variations of the Pattern
+
+### With the lance in the corner
+
+<Board position="var-lance" />
+
+The king is on <Sq sq="2a" /> with its own lance on <Sq sq="1a" />. The knight on <Sq sq="3d" /> protects <Sq sq="2b" />, so <Move usi="G*2b" /> mates.
+
+## How to Prevent It
+
+Move the king away from the knight's landing squares before it arrives, or keep a defender covering them.
+
+## Related
+
+A gold on the king's head is <EntryLink id="endgame/atamakin" />.

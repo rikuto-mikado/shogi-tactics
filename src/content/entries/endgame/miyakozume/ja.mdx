@@ -1,0 +1,47 @@
+## 概要
+
+玉が盤の中央、<Sq sq="5e" />で詰む形です。中央の玉は8方向すべてに逃げ道があるので、詰ませるには多くの駒の利きが必要です。
+
+{/* TODO(verify): the name's definition and usage against a source. */}
+
+## パターン図
+
+<Board position="basic" ply={1} />
+
+<Sq sq="5e" />の玉に<Sq sq="5f" />から金を打って詰ませた局面です。
+
+## 手順
+
+<Board position="basic">
+  <Ply n={1}>玉の下に金を打ちます。<Sq sq="4e" />の銀が金を支え、<Sq sq="6c" />の竜が<Sq sq="5d" />や６筋を押さえています。詰みです。</Ply>
+</Board>
+
+## 成立条件
+
+1. **8つの逃げ道すべてに利きがあること。**
+
+<Board position="cx-no-silver">
+  <Ply n={1}>銀がないと、金に支えがありません。</Ply>
+  <Ply n={2}>玉が金を取ります。この図では3手以内の詰みはありません。</Ply>
+</Board>
+
+<Board position="cx-no-dragon">
+  <Ply n={1}>竜がないと、玉の上が空いています。</Ply>
+  <Ply n={2}>玉が<Sq sq="6d" />へ逃げます。この図でも3手以内の詰みはありません。</Ply>
+</Board>
+
+## パターンの変化
+
+### 竜2枚の都詰め
+
+<Board position="var-dragons" />
+
+竜を<Sq sq="6f" />に寄せて王手をかけると、ほかの駒の利きとあわせて逃げ道がなくなります。この図では、ほかにも詰ませる手があります。
+
+## 防ぎ方
+
+中央の玉は広いので、ふつうは詰みにくい形です。周りの駒をはがされないように守ります。
+
+## 関連
+
+<EntryLink id="endgame/setchinzume" />

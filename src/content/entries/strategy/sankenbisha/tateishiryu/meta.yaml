@@ -1,0 +1,66 @@
+# Bulk batch (strategy tree). Every line unsourced: TODO(verify).
+id: strategy/sankenbisha/tateishiryu
+category: strategy
+group: furibisha
+kind: line
+parent: strategy/sankenbisha
+order: 12
+summary:
+  {
+    ja: '振り飛車の作戦の一つです。',
+    en: 'A Ranging Rook plan.{/* NEEDS_CHECK(user): placement (Third File Rook or Fourth File Rook hub, plan §3.9.1), the actual move order and the name origin all need a source; the board is a placeholder.',
+  }
+names:
+  ja: 立石流
+  kana: たていしりゅう
+  romaji: Tateishiryu
+  en: 'Tateishi'
+  aliases:
+    ja: []
+    en: []
+difficulty: 3
+tags: [opening]
+chessAnalogy: none
+positions:
+  - id: start
+    from: { entry: strategy/sankenbisha, position: order, ply: 8 }
+    view: gote
+  - id: main
+    from: { position: start, ply: 0 }
+    view: gote
+    name: { ja: '本線', en: 'Main line' }
+    moves: ['5i6h', '6a5b', '6h7h', '5a4b', '4i5h', '4b4c', '9g9f', '9c9d', '1g1f', '1c1d', '9f9e', '9d9e']
+    verify: { kind: legal }
+  - id: var-a
+    from: { position: main, ply: 4 }
+    view: gote
+    name: { ja: '変化A：端歩などで手を渡す', en: 'Variation A: a waiting pawn move' }
+    moves: ['9g9f', '9c9d']
+    verify: { kind: legal }
+  - id: mistake-sente
+    from: { position: main, ply: 12 }
+    view: gote
+    moves: ['9i9f', '9e9f']
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, piece: { square: '9f', is: p } }
+    annotations:
+      - ply: 1
+        kind: bad-move
+  - id: mistake-gote
+    from: { position: main, ply: 1 }
+    view: gote
+    moves: ['3c2d', '2e2d', '2c2d']
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, piece: { square: '2d', is: P } }
+    annotations:
+      - ply: 1
+        kind: bad-move
+  - id: endgame
+    from: { entry: castle/mino-gakoi, position: break-knight, ply: 0 }
+    view: gote
+    moves: [N*7d, '7c7d', '8f7d', '8b7a', G*8b]
+    verify: { kind: mate, plies: 5, alternatives: allowed }
+sources: []
+status: review

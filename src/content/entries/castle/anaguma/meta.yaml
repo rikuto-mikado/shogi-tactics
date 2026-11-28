@@ -1,0 +1,45 @@
+# Bulk batch (D8c). Concept entry built from other entries' verified positions.
+id: castle/anaguma
+category: castle
+group: shared
+names:
+  ja: 穴熊
+  kana: あなぐま
+  romaji: Anaguma
+  en: 'Anaguma'
+  aliases:
+    ja: []
+    en: []
+difficulty: 3
+tags: [king-safety, defense]
+related: [castle/ibisha-anaguma, castle/furibisha-anaguma, endgame/breaking-anaguma]
+chessAnalogy: none
+positions:
+  - id: completed
+    from: { entry: castle/ibisha-anaguma, position: build, ply: 19 }
+  - id: build
+    from: { entry: castle/furibisha-anaguma, position: build, ply: 17 }
+    moves: ['1c1d', '4i3i', '4c4d', '6i5h']
+    verify: { kind: legal }
+    expect:
+      - { ply: 4, piece: { square: '1i', is: K } }
+  - id: strength
+    from: { entry: strategy/shikenbisha/tai-ibisha-anaguma, position: endgame-strength, ply: 0 }
+    expect:
+      - { ply: 0, noMateWithin: 9 }
+  - id: break-knight
+    from: { entry: endgame/breaking-anaguma, position: knight-horse, ply: 0 }
+    moves: ['8f9h+', '9i9h', N*8f, '9h9i', L*9h]
+    verify: { kind: mate, plies: 5, alternatives: allowed }
+  - id: break-side
+    from: { entry: castle/furibisha-anaguma, position: break-1, ply: 0 }
+    view: gote
+    moves: ['7b8b', '7a8b', '9d8b+']
+    verify: { kind: mate, plies: 3, alternatives: allowed }
+  - id: defense
+    from: { entry: castle/ibisha-anaguma, position: defense, ply: 0 }
+    view: gote
+    expect:
+      - { ply: 0, noMateWithin: 5 }
+sources: []
+status: review

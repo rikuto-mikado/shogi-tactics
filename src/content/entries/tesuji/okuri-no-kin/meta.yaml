@@ -1,0 +1,48 @@
+# Bulk batch (D10). Constructed positions; name and definition TODO(verify) against a source.
+id: tesuji/okuri-no-kin
+category: tesuji
+group: gold
+names:
+  ja: 送りの金
+  kana: おくりのきん
+  romaji: Okuri no kin
+  en: 'Escort Gold'
+  aliases:
+    ja: []
+    en: []
+difficulty: 2
+tags: [gold, drop]
+related: [endgame/okuri]
+chessAnalogy: none
+positions:
+  - id: basic
+    sfen: '8k/6+Rs1/9/8+P/9/9/9/9/9 b G 1'
+    gotehandRest: true
+    moves: [G*2a, '1a1b', '2a2b']
+    verify: { kind: mate, plies: 3, alternatives: allowed }
+  - id: cx
+    sfen: '8k/7s1/9/8+P/9/9/9/9/9 b G 1'
+    gotehandRest: true
+    moves: [G*2a, '1a1b']
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, noMateWithin: 3 }
+    annotations:
+      - ply: 1
+        kind: bad-move
+  - id: ap-long
+    sfen: '2+P6/4k4/9/3B5/2+R4p1/9/9/9/9 b G 1'
+    gotehandRest: true
+    moves: [G*5c, '5b5a', '5c4b', '5a6b', '7e7c']
+    verify: { kind: mate, plies: 5, alternatives: allowed }
+  - id: ap-mirror
+    sfen: 'k8/1s+R6/9/+P8/9/9/9/9/9 b G 1'
+    gotehandRest: true
+    moves: [G*8a, '9a9b', '8a8b']
+    verify: { kind: mate, plies: 3, alternatives: allowed }
+  - id: ap-fullboard
+    sfen: '8k/6+Rs1/9/8+P/9/9/9/9/K8 b G 1'
+    moves: [G*2a, '1a1b', '2a2b']
+    verify: { kind: mate, plies: 3, alternatives: allowed }
+sources: []
+status: review

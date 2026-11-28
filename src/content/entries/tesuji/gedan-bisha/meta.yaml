@@ -1,0 +1,47 @@
+# Bulk batch (D10). Constructed positions; name and definition TODO(verify) against a source.
+id: tesuji/gedan-bisha
+category: tesuji
+group: rook
+names:
+  ja: 下段飛車
+  kana: げだんびしゃ
+  romaji: Gedan bisha
+  en: 'Back-Rank Rook'
+  aliases:
+    ja: []
+    en: []
+difficulty: 2
+tags: [rook, drop]
+related: [endgame/ikken-ryu]
+chessAnalogy: none
+positions:
+  - id: basic
+    sfen: '8k/7nl/9/9/9/9/9/9/9 b R 1'
+    moves: [R*9a]
+    verify: { kind: mate, plies: 1, alternatives: allowed }
+    annotations:
+      - ply: 1
+        arrows: [{ from: '9a', to: '2a', style: attack }]
+  - id: cx
+    sfen: '8k/7n1/9/9/9/9/9/9/9 b R 1'
+    moves: [R*9a, '1a1b']
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, noMateWithin: 3 }
+    annotations:
+      - ply: 1
+        kind: bad-move
+  - id: ap-mirror
+    sfen: 'k8/ln7/9/9/9/9/9/9/9 b R 1'
+    moves: [R*1a]
+    verify: { kind: mate, plies: 1, alternatives: allowed }
+  - id: ap-dragon
+    sfen: '8k/7nl/+R8/9/9/9/9/9/9 b - 1'
+    moves: ['9c9a']
+    verify: { kind: mate, plies: 1, alternatives: allowed }
+  - id: ap-fullboard
+    sfen: '8k/7nl/9/9/9/9/9/9/4K4 b R 1'
+    moves: [R*9a]
+    verify: { kind: mate, plies: 1, alternatives: allowed }
+sources: []
+status: review

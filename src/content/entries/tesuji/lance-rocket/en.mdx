@@ -1,0 +1,62 @@
+## Overview
+
+The lance rocket stacks two lances on one file: the front lance charges in and is taken, and the rear lance recaptures to break through.
+
+## Basic Diagram
+
+<Board position="basic" ply={0} />
+
+Sente's two lances stand one behind the other on the edge file.
+
+## Sequence and Explanation
+
+<Board position="basic">
+  <Ply n={1}>The front lance takes the pawn and promotes.</Ply>
+  <Ply n={2}>Gote's lance takes it, but...</Ply>
+  <Ply n={3}>...the rear lance recaptures and promotes, giving check.</Ply>
+</Board>
+
+## Why It Works
+
+A lance only moves forward, so a single lance charging in is simply taken. With two stacked, the second one reaches the same square after the first is captured.
+
+## Conditions
+
+With one lance, the charge just loses it.
+
+<Board position="cx">
+  <Ply n={1}>A single lance charges in.</Ply>
+  <Ply n={2}>Gote's lance recaptures and no promoted lance is left.</Ply>
+</Board>
+
+## Applied Examples
+
+### On the 9-file
+
+<Board position="ap-9">
+  <Ply n={3}>The same on the other edge.</Ply>
+</Board>
+
+### In the center
+
+<Board position="ap-5">
+  <Ply n={3}>Stacked lances break through in the center too.</Ply>
+</Board>
+
+### A full-board example
+
+<Board position="ap-fullboard">
+  <Ply n={3}>The same sequence with both kings on the board (constructed for illustration).</Ply>
+</Board>
+
+## Defending Against It
+
+Add a defender on a file where lances are stacked, or block their path with a pawn.
+
+## How It Differs From Similar Tesuji
+
+The <EntryLink id="tesuji/dengakuzashi" /> uses one lance against two pieces on a file; the lance rocket uses two lances to break through.
+
+## Related
+
+<EntryLink id="tesuji/dengakuzashi" />

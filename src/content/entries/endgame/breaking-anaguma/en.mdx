@@ -1,0 +1,35 @@
+## Overview
+
+A catalogue of typical ways to break down an Anaguma. With the king in the corner and pieces packed around it, an Anaguma is hard even to give check to. Breaking it usually means stripping defenders one at a time and going for the corner with knights and lances.
+
+{/* TODO(verify): which breaking methods are standard, with sources. */}
+
+## Core Ideas
+
+### No checks available
+
+<Board position="strength" />
+
+Even with a rook, bishop, gold, silver, knight, lance and pawns in hand, Gote has no mate within nine moves here (checked by the solver; a position constructed for illustration).
+
+### A knight takes the lance, and another knight follows
+
+<Board position="knight-horse">
+  <Ply n={1}>The knight on <Sq sq="8f" /> takes the lance on <Sq sq="9h" /> and promotes.</Ply>
+  <Ply n={3}>Another knight lands on <Sq sq="8f" /> with check.</Ply>
+  <Ply n={5}>A lance drop mates; the horse covers the escape.</Ply>
+</Board>
+
+### With the horse further away
+
+<Board position="knight-far-horse" />
+
+With the horse on <Sq sq="6e" />, the same sequence mates as long as its diagonal is open (a constructed position).
+
+## Entries in This Group
+
+<ChildMap />
+
+## Related
+
+<EntryLink id="strategy/shikenbisha/tai-ibisha-anaguma" />

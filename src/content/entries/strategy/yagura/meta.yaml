@@ -1,0 +1,53 @@
+# Bulk batch (strategy hubs). Every line unsourced: TODO(verify).
+id: strategy/yagura
+category: strategy
+group: ibisha
+kind: hub
+names:
+  ja: 矢倉
+  kana: やぐら
+  romaji: Yagura
+  en: 'Yagura'
+  aliases:
+    ja: []
+    en: []
+difficulty: 2
+tags: [opening]
+related: [castle/yagura-gakoi]
+chessAnalogy: none
+positions:
+  - id: order
+    sfen: 'lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1'
+    view: sente
+    name: { ja: '駒組みの手順', en: 'Move order' }
+    moves:
+      [
+        '7g7f',
+        '8c8d',
+        '6g6f',
+        '3c3d',
+        '7i6h',
+        '7a6b',
+        '5g5f',
+        '5c5d',
+        '3i4h',
+        '3a4b',
+        '4i5h',
+        '4a3b',
+        '5h6g',
+        '6a5b',
+        '6h7g',
+        '5a4a',
+      ]
+    verify: { kind: legal }
+  - id: formation
+    from: { position: order, ply: 16 }
+    view: sente
+  - id: plan-1
+    from: { position: order, ply: 8 }
+    view: sente
+  - id: plan-2
+    from: { position: order, ply: 16 }
+    view: sente
+sources: []
+status: review

@@ -1,0 +1,37 @@
+## 概要
+
+<EntryLink id="castle/yagura-gakoi" />を攻めて崩す方法のまとめです。矢倉は玉の正面が厚い囲いなので、横や斜めから攻めたり、守りの金銀をはがしたりすることが多くなります。
+
+{/* TODO(verify): which breaking methods are standard, with sources. */}
+
+## 考え方
+
+### 正面は固い
+
+<Board position="strength" />
+
+竜と持ち駒があっても、この図では7手以内の詰みはありません（ソルバーで確認、説明用の局面）。
+
+### 崩し方1
+
+<Board position="break-1">
+  <Ply n={1}><Move usi="4b3b" />から攻めます。</Ply>
+  <Ply n={3}>詰みです（ソルバーで確認、説明用の局面）。</Ply>
+</Board>
+
+### 崩し方2
+
+<Board position="break-2">
+  <Ply n={1}><Move usi="9b3b" />から攻めます。</Ply>
+  <Ply n={3}>詰みです（ソルバーで確認、説明用の局面）。</Ply>
+</Board>
+
+どの図も後手の矢倉を下にして表示しています。
+
+## 項目の一覧
+
+<ChildMap />
+
+## 関連
+
+<EntryLink id="castle/yagura-gakoi" />

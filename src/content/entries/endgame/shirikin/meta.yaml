@@ -1,0 +1,74 @@
+# Bulk batch (D9a). Definition of the name: TODO(verify) against a source.
+id: endgame/shirikin
+category: endgame
+group: mate
+names:
+  ja: 尻金
+  kana: しりきん
+  romaji: Shirikin
+  en: 'Tail Gold'
+  aliases:
+    ja: []
+    en: []
+difficulty: 2
+tags: [mate-in-1, gold, drop]
+related: [endgame/atamakin, endgame/harakin]
+chessAnalogy: none
+positions:
+  # Pattern: the king on 5b, its own pawns in front, tokins on 4a and 6a.
+  - id: basic
+    sfen: '3+P1+P3/4k4/3ppp3/9/9/9/9/9/9 b G 1'
+    gotehandRest: true
+    moves: [G*5a]
+    verify: { kind: mate, plies: 1 }
+    annotations:
+      - ply: 0
+        highlights: [{ square: '5a', style: target }]
+      - ply: 1
+        highlights: [{ square: '4b', style: attack }, { square: '6b', style: attack }]
+  # Condition fails: 4b is not covered, the king steps out sideways.
+  - id: cx-side
+    sfen: '3+P5/4k4/3ppp3/9/9/9/9/9/9 b G 1'
+    gotehandRest: true
+    moves: [G*5a, '5b4b']
+    verify: { kind: legal }
+    expect:
+      - { ply: 0, noMateWithin: 3 }
+    annotations:
+      - ply: 1
+        kind: bad-move
+      - ply: 2
+        highlights: [{ square: '4b', style: escape }]
+  # Condition fails: the square in front of the king is open.
+  - id: cx-front
+    sfen: '3+P1+P3/4k4/3p1p3/9/9/9/9/9/9 b G 1'
+    gotehandRest: true
+    moves: [G*5a, '5b5c']
+    verify: { kind: legal }
+    expect:
+      - { ply: 0, noMateWithin: 3 }
+    annotations:
+      - ply: 1
+        kind: bad-move
+      - ply: 2
+        highlights: [{ square: '5c', style: escape }]
+  # Variation: a silver behind and a gold beside do the same job.
+  - id: var-silver
+    sfen: '2S2G3/4k4/3ppp3/9/9/9/9/9/9 b G 1'
+    gotehandRest: true
+    moves: [G*5a]
+    verify: { kind: mate, plies: 1 }
+    annotations:
+      - ply: 0
+        arrows: [{ from: '7a', to: '6b', style: attack }, { from: '4a', to: '4b', style: attack }]
+  # Variation: a horse covers 4b and supports the gold from afar.
+  - id: var-horse
+    sfen: '2S6/4k4/3ppp3/7+B1/9/9/9/9/9 b G 1'
+    gotehandRest: true
+    moves: [G*5a]
+    verify: { kind: mate, plies: 1 }
+    annotations:
+      - ply: 0
+        arrows: [{ from: '2d', to: '5a', style: attack }]
+sources: []
+status: review

@@ -1,0 +1,54 @@
+## 概要
+
+玉の真横に銀を打つ寄せの形です。銀は横に動けないので王手にはなりませんが、斜め後ろの利きで玉の前のマスを押さえ、次の詰みをねらう<Term id="tsumero" />になります。
+
+{/* TODO(verify): the name's definition and usage against a source. */}
+
+## パターン図
+
+<Board position="basic" ply={1} />
+
+<Sq sq="5a" />の後手玉の横、<Sq sq="4a" />に銀を打った局面です。銀は<Sq sq="3a" />のと金に支えられ、斜め後ろの利きで<Sq sq="5b" />を押さえています。
+
+## 手順
+
+<Board position="threat">
+  <Ply n={1}>後手が遠くに歩を打って、受けなかった場合です。</Ply>
+  <Ply n={2}>玉の頭に金を打ちます。</Ply>
+  <Ply n={3}>金で取ります。</Ply>
+  <Ply n={4}>銀が<Sq sq="5b" />に成って詰みです。</Ply>
+</Board>
+
+銀を打つ前の局面では、先手に5手以内の詰みはありません。腹銀によって3手の詰めろになります。
+
+## 成立条件
+
+1. **銀に支えがあること。** 玉の隣に打つので、支えがないと玉に取られます。
+2. **玉の前のマスを銀で押さえられること。**
+
+<Board position="cx-unprotected">
+  <Ply n={1}>と金がない形で銀を打ちました。</Ply>
+  <Ply n={2}>玉が銀を取ります。</Ply>
+</Board>
+
+受ける側は、玉を<Sq sq="4b" />へ逃がせば詰めろを外せます。
+
+<Board position="defense">
+  <Ply n={1}>玉が<Sq sq="4b" />へ逃げました。この図では3手以内の詰みはありません。</Ply>
+</Board>
+
+## パターンの変化
+
+### 必至になる腹銀
+
+<Board position="var-hisshi" />
+
+まわりの形によっては、腹銀が<Term id="hisshi" />になります。詳しくは<EntryLink id="endgame/haragin-hisshi" />を参照してください。
+
+## 防ぎ方
+
+腹銀を打たれる前に、玉の横のマスに守りの駒を利かせておくことが基本です。打たれた後は、銀を取れるか、玉を逃がせるかを確認します。
+
+## 関連
+
+<EntryLink id="endgame/haragin-hisshi" />、<EntryLink id="endgame/harakin" />

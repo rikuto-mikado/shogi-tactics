@@ -1,0 +1,85 @@
+## 概要
+
+先手が居飛車で、玉を盤の隅の<Sq sq="9i" />にもぐらせる<Term id="ibisha-anaguma" />に組み、後手の四間飛車と戦う持久戦です。先手は囲いの堅さを生かして戦いたいと考え、後手は穴熊が完成するまでの手数を利用して、自分の形を整えたり、戦いを始める場所を探したりします。
+
+{/* TODO(verify): every line on this page is reconstructed from general knowledge; sources are needed before publishing (plan §4.2 G1). */}
+
+## 基本図（分岐局面）
+
+<Board position="start" />
+
+<EntryLink id="strategy/shikenbisha/tai-jikyusen" />の分岐点から続く局面で、先手番です。先手の角は<Sq sq="7g" />に上がり、玉が隅へ向かう準備ができています。盤は後手の四間飛車を下にして表示しています。
+
+## 主な手順
+
+<Board position="main">
+  <Ply n={1}>香を<Sq sq="9h" />に上がり、玉の入る場所を空けます。</Ply>
+  <Ply n={2}>後手は金を<Sq sq="5b" />に寄せて、美濃囲いを完成させます。</Ply>
+  <Ply n={5}>玉が<Sq sq="9i" />に入りました。</Ply>
+  <Ply n={7}>銀が<Sq sq="8h" />に寄って、玉にふたをします。</Ply>
+  <Ply n={9}>金も<Sq sq="7i" />に寄り、穴熊の形ができました。</Ply>
+  <Ply n={10}>後手は銀を<Sq sq="4c" />に上がります。</Ply>
+  <Ply n={11}>先手は２筋の歩を伸ばしました。</Ply>
+  <Ply n={12}>後手は角を<Sq sq="3c" />に上がって<Sq sq="2d" />を守ります。この項目の本線はここまでで、ここから双方が攻めの形を作っていきます。</Ply>
+</Board>
+
+## 主な変化
+
+### 変化A：角で２筋を守らない
+
+<Board position="var-no-bishop">
+  <Ply n={1}>後手が<Sq sq="2d" />を守らずに、６筋の歩を突いた場合です。</Ply>
+  <Ply n={2}>先手は２筋の歩を突きます。</Ply>
+  <Ply n={3}>後手は歩で取ります。</Ply>
+  <Ply n={4}>先手は飛車で取り返し、歩を1枚持ち駒にして、飛車が<Sq sq="2d" />に出ました。</Ply>
+</Board>
+
+## 間違えやすい手と咎め方
+
+### 先手：飛車で取り返す
+
+<Board position="mistake-sente">
+  <Ply n={1}>本線の後、先手が２筋の歩を突いた形です。</Ply>
+  <Ply n={2}>後手は歩で取ります。</Ply>
+  <Ply n={3}>飛車で取り返すのは間違いです。<Sq sq="3c" />の角が<Sq sq="2d" />に利いています。</Ply>
+  <Ply n={4}>角で飛車を取られました。</Ply>
+</Board>
+
+### 後手：銀が上がる前に角道を開ける
+
+<Board position="mistake-gote">
+  <Ply n={1}>銀を<Sq sq="4c" />に上がる前に<Move usi="4d4e" />と突くと、角道が開いて先手の角と向かい合います。</Ply>
+  <Ply n={2}>先手の角が<Sq sq="2b" />の角を取って成ります。この局面では<Sq sq="2b" />に利いている後手の駒がなく、取り返せません。</Ply>
+</Board>
+
+## 対策・別の選択肢
+
+先手は穴熊ではなく、早めに攻める急戦を選ぶこともできます。急戦については<EntryLink id="strategy/shikenbisha/tai-kyusen" />を参照してください。
+
+{/* TODO(verify): Gote's known ways to fight before the Anaguma is complete, and Gote's castle choices, with sources. */}
+
+## 中盤・終盤とのつながり
+
+穴熊の玉は、隅にいるうえに周りを駒が固めているので、王手そのものがかかりにくくなります。
+
+<Board position="endgame-strength" />
+
+この図では、後手が飛・角・金・銀・桂・香・歩を持っていても、9手以内に先手玉を詰ませる手順はありません（ソルバーで確認。説明用に作った局面です）。
+
+一方で、守りの駒が少しずつはがされると、一気に崩れることがあります。
+
+<Board position="endgame-break">
+  <Ply n={1}>桂が<Sq sq="9h" />の香を取って成り、王手です。</Ply>
+  <Ply n={2}>玉で取ります。</Ply>
+  <Ply n={3}>もう一度<Sq sq="8f" />に桂を打って王手です。</Ply>
+  <Ply n={4}>玉は<Sq sq="9i" />に戻るしかありません。</Ply>
+  <Ply n={5}>香を打って詰みです。<Sq sq="7f" />の馬が逃げ道を押さえています。後手のほかの応じ方も含めて、5手以内に詰むことをソルバーで確認しています。</Ply>
+</Board>
+
+## まとめ
+
+<VariationSummary />
+
+## 関連
+
+美濃囲いについては<EntryLink id="castle/mino-gakoi" />を参照してください。

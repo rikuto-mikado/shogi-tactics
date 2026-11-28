@@ -1,0 +1,48 @@
+## Overview
+
+<Term id="hisshi" /> means the defender is mated next move whatever they play. It is usually set up with a move that is not check. The difference from <Term id="tsumero" /> (mate next move if nothing is done) is that no defense exists at all.
+
+## Pattern Diagram
+
+<Board position="basic" ply={1} />
+
+A silver drop creates hisshi (the same shape as <EntryLink id="endgame/haragin-hisshi" />). Gote has no pieces in hand.
+
+## Sequence
+
+<Board position="basic">
+  <Ply n={1}>The silver drop isn't check, but the solver confirms that every reply loses to a mate within three moves.</Ply>
+</Board>
+
+In the endgame, giving hisshi wins as long as your own king can't be mated by a series of checks. If it can, hisshi alone isn't enough.
+
+## Conditions
+
+1. **Every defense loses to a mate.** If even one move escapes, it's only tsumero.
+
+<Board position="tsumero-only">
+  <Ply n={1}>This silver drop is a three-move tsumero, but...</Ply>
+  <Ply n={2}>...the king escapes to <Sq sq="4b" /> and there is no mate within three moves. Not hisshi.</Ply>
+</Board>
+
+## Variations of the Pattern
+
+### Hisshi without a drop
+
+<Board position="var-shibari" />
+
+Simply promoting the bishop to bind the escape squares can be hisshi (<EntryLink id="endgame/shibari" />).
+
+### An edge pawn
+
+<Board position="var-edge" />
+
+Against a king on the edge, an edge pawn can do it (<EntryLink id="endgame/hashigyoku-hisshi" />).
+
+## How to Prevent It
+
+Widen your king's escape routes before hisshi arrives, or be ready to mate the opponent first with checks.
+
+## Related
+
+<EntryLink id="endgame/tsumero" />, <EntryLink id="endgame/haragin-hisshi" />, <EntryLink id="endgame/kyogeki" />

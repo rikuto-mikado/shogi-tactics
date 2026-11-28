@@ -1,0 +1,62 @@
+# Bulk batch (D10). Constructed positions; name and definition TODO(verify) against a source.
+id: tesuji/hikae-no-kei
+category: tesuji
+group: knight
+names:
+  ja: 控えの桂
+  kana: ひかえのけい
+  romaji: Hikae no kei
+  en: 'Reserve Knight'
+  aliases:
+    ja: []
+    en: []
+difficulty: 2
+tags: [knight, drop]
+related: [tesuji/fundoshi-no-kei]
+chessAnalogy: none
+positions:
+  - id: basic
+    sfen: '7gk/9/7pS/9/9/9/9/9/9 b N 1'
+    gotehandRest: true
+    moves: [N*3e, P*9e, '3e2c']
+    verify: { kind: legal }
+    expect:
+      - { ply: 0, noMateWithin: 3 }
+      - { ply: 1, tsumero: true }
+      - { ply: 2, mateWithin: 1 }
+    annotations:
+      - ply: 1
+        arrows: [{ from: '3e', to: '2c', style: threat }]
+      - ply: 2
+        kind: bad-move
+  - id: cx
+    sfen: '7gk/9/7pS/9/9/9/9/9/9 b N 1'
+    gotehandRest: true
+    moves: [N*2e, P*9e]
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, noMateWithin: 3 }
+    annotations:
+      - ply: 1
+        kind: bad-move
+  - id: ap-mirror
+    sfen: 'kg7/9/Sp7/9/9/9/9/9/9 b N 1'
+    gotehandRest: true
+    moves: [N*7e, P*1e, '7e8c']
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, mateWithin: 1 }
+  - id: ap-fullboard
+    sfen: '7gk/9/7pS/9/9/9/9/9/4K4 b Np 1'
+    moves: [N*3e, P*9e, '3e2c']
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, mateWithin: 1 }
+  - id: ap-fullboard-mirror
+    sfen: 'kg7/9/Sp7/9/9/9/9/9/4K4 b Np 1'
+    moves: [N*7e, P*1e, '7e8c']
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, mateWithin: 1 }
+sources: []
+status: review

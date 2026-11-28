@@ -1,0 +1,52 @@
+# Bulk batch (D9b). Definition of the name: TODO(verify) against a source.
+id: endgame/ikken-ryu
+category: endgame
+group: mate
+names:
+  ja: 一間竜
+  kana: いっけんりゅう
+  romaji: Ikken-ryu
+  en: 'One-Space Dragon'
+  aliases:
+    ja: []
+    en: []
+difficulty: 3
+tags: [mate-in-1, rook]
+related: [endgame/atamakin]
+chessAnalogy: none
+positions:
+  # Pattern: the dragon checks from 3a with one empty square (2a) between. Gote has no pieces in hand.
+  - id: basic
+    sfen: '8k/9/8P/9/6+R2/9/9/9/9 b - 1'
+    moves: ['3e3a']
+    verify: { kind: mate, plies: 1 }
+    annotations:
+      - ply: 1
+        highlights: [{ square: '2b', style: attack }, { square: '1b', style: attack }]
+  # Why one space: a dragon right next to the king can simply be captured.
+  - id: cx-adjacent
+    sfen: '8k/9/8P/9/7+R1/9/9/9/9 b - 1'
+    moves: ['2e2a', '1a2a']
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, piece: { square: '2a', is: k } }
+    annotations:
+      - ply: 1
+        kind: bad-move
+  # Condition fails: with a piece in hand, Gote blocks on the empty square.
+  - id: cx-block
+    sfen: '8k/9/8P/9/6+R2/9/9/9/9 b g 1'
+    moves: ['3e3a', G*2a]
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, piece: { square: '2a', is: g } }
+    annotations:
+      - ply: 1
+        kind: bad-move
+  # Variation: down the file, with the king hemmed in by its own lance.
+  - id: var-file
+    sfen: '7lk/9/+R8/9/9/9/9/9/9 b - 1'
+    moves: ['9c1c']
+    verify: { kind: mate, plies: 1 }
+sources: []
+status: review

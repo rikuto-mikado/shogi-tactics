@@ -1,0 +1,59 @@
+# Bulk batch (D10). Constructed positions; name and definition TODO(verify) against a source.
+id: tesuji/ote-bisha
+category: tesuji
+group: rook
+names:
+  ja: 王手飛車取り
+  kana: おうてびしゃとり
+  romaji: Ote bisha tori
+  en: 'Check and Rook Fork'
+  aliases:
+    ja: []
+    en: []
+difficulty: 2
+tags: [bishop, fork, drop]
+related: [tesuji/ryotori, tesuji/juji-bisha]
+chessAnalogy: none
+positions:
+  - id: basic
+    sfen: '4k4/9/9/9/r8/9/9/9/9 b B 1'
+    gotehandRest: true
+    moves: [B*7c, '5a4b', '7c9e+']
+    verify: { kind: legal }
+    expect:
+      - { ply: 1, check: true }
+      - { ply: 3, hand: { b: [R] } }
+    annotations:
+      - ply: 1
+        arrows: [{ from: '7c', to: '5a', style: attack }, { from: '7c', to: '9e', style: attack }]
+  - id: cx
+    sfen: '4k4/9/9/9/r8/9/9/9/9 b B 1'
+    gotehandRest: true
+    moves: [B*6b, '5a6b']
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, piece: { square: '6b', is: k } }
+    annotations:
+      - ply: 1
+        kind: bad-move
+  - id: ap-right
+    sfen: '4k4/9/9/9/8r/9/9/9/9 b B 1'
+    gotehandRest: true
+    moves: [B*3c, '5a4a', '3c1e+']
+    verify: { kind: legal }
+    expect:
+      - { ply: 3, hand: { b: [R] } }
+  - id: ap-knight
+    from: { entry: tesuji/fundoshi-no-kei, position: ap-king-rook, ply: 0 }
+    moves: [N*6c, '5a4b', '6c7a+']
+    verify: { kind: legal }
+    expect:
+      - { ply: 3, hand: { b: [R] } }
+  - id: ap-fullboard
+    sfen: '4k4/9/9/9/r8/9/9/9/4K4 b B 1'
+    moves: [B*7c, '5a4b', '7c9e+']
+    verify: { kind: legal }
+    expect:
+      - { ply: 3, hand: { b: [R] } }
+sources: []
+status: review

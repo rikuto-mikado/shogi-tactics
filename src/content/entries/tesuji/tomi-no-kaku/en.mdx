@@ -1,0 +1,62 @@
+## Overview
+
+The far-sighted bishop (*tomi no kaku*) is a bishop dropped far away, attacking two distant pieces at once along its two diagonals.
+
+## Basic Diagram
+
+<Board position="basic" ply={1} />
+
+A bishop has been dropped in the center, on <Sq sq="5e" />. Its diagonals reach the rook on <Sq sq="1a" /> and the gold on <Sq sq="9a" />.
+
+## Sequence and Explanation
+
+<Board position="basic">
+  <Ply n={1}>Drop the bishop in the center.</Ply>
+  <Ply n={2}>If the rook escapes...</Ply>
+  <Ply n={3}>...take the gold and promote.</Ply>
+</Board>
+
+## Why It Works
+
+A bishop reaches far along its diagonals, so from the center it watches four directions. Even two pieces far apart can be hit at once.
+
+## Conditions
+
+Anything in the way stops the diagonal.
+
+<Board position="cx">
+  <Ply n={1}>The pawn on <Sq sq="3c" /> blocks the line to the rook.</Ply>
+  <Ply n={2}>The gold steps away and nothing is won.</Ply>
+</Board>
+
+## Applied Examples
+
+### The other way round
+
+<Board position="ap-mirror">
+  <Ply n={3}>The gold falls.</Ply>
+</Board>
+
+### Down the board
+
+<Board position="ap-down">
+  <Ply n={3}>The silver falls.</Ply>
+</Board>
+
+### A full-board example
+
+<Board position="ap-fullboard">
+  <Ply n={3}>The same with both kings on the board (constructed for illustration).</Ply>
+</Board>
+
+## Defending Against It
+
+Don't leave two valuable pieces on the same long diagonals, and cover the squares where a bishop could land.
+
+## How It Differs From Similar Tesuji
+
+The <EntryLink id="tesuji/fundoshi-no-kei" /> forks two nearby pieces with a knight; the far-sighted bishop forks distant pieces with a bishop.
+
+## Related
+
+<EntryLink id="tesuji/ryotori" />

@@ -1,0 +1,58 @@
+# Bulk batch (D10). Constructed positions; name and definition TODO(verify) against a source.
+id: tesuji/uma-jijin-biki
+category: tesuji
+group: bishop
+names:
+  ja: 馬の自陣引き
+  kana: うまのじじんびき
+  romaji: Uma no jijin biki
+  en: 'Horse Back to Defend'
+  aliases:
+    ja: []
+    en: []
+difficulty: 2
+tags: [bishop, defense, king-safety]
+related: [tesuji/hayanige]
+chessAnalogy: none
+positions:
+  - id: basic
+    sfen: '1k7/9/9/3+B5/9/9/7+p1/9/8K b g 1'
+    moves: ['6d2h']
+    verify: { kind: legal }
+    expect:
+      - { ply: 0, tsumero: true }
+      - { ply: 1, noMateWithin: 3 }
+    annotations:
+      - ply: 1
+        highlights: [{ square: '1h', style: focus }, { square: '2h', style: focus }]
+  - id: cx
+    sfen: '1k7/9/9/3+B5/9/9/7+p1/9/8K b g 1'
+    moves: ['6d6e']
+    verify: { kind: legal }
+    expect:
+      - { ply: 1, mateWithin: 3 }
+    annotations:
+      - ply: 1
+        kind: bad-move
+  - id: ap-mirror
+    sfen: '7k1/9/9/5+B3/9/9/1+p7/9/K8 b g 1'
+    moves: ['4d8h']
+    verify: { kind: legal }
+    expect:
+      - { ply: 0, tsumero: true }
+      - { ply: 1, noMateWithin: 3 }
+  - id: ap-far
+    sfen: '1k7/9/2+B6/9/9/9/7+p1/9/8K b g 1'
+    moves: ['7c2h']
+    verify: { kind: legal }
+    expect:
+      - { ply: 0, tsumero: true }
+      - { ply: 1, noMateWithin: 3 }
+  - id: ap-fullboard
+    sfen: '1k7/9/p8/3+B5/9/9/7+p1/9/8K b g 1'
+    moves: ['6d2h']
+    verify: { kind: legal }
+    expect:
+      - { ply: 1, noMateWithin: 3 }
+sources: []
+status: review

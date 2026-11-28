@@ -1,0 +1,61 @@
+## Overview
+
+Horse back to defend (*uma no jijin biki*) means bringing a horse back from the enemy camp or the center into your own camp to guard the king. It is known from the proverb *uma wa jijin ni hike*: "pull the horse back to your own camp".
+
+## Basic Diagram
+
+<Board position="basic" ply={1} />
+
+Gote's tokin and gold in hand threaten mate (tsumero) against Sente's king. Sente pulls the horse from <Sq sq="6d" /> back to <Sq sq="2h" />.
+
+## Sequence and Explanation
+
+<Board position="basic">
+  <Ply n={1}>Bring the horse next to the king. It covers <Sq sq="1h" /> and <Sq sq="2h" />, and the threat is gone (Gote has no mate within three moves).</Ply>
+</Board>
+
+{/* TODO(verify): the proverb's wording against a source. */}
+
+## Why It Works
+
+A horse moves far along diagonals and also one square orthogonally. Beside the king, it guards a lot of squares.
+
+## Conditions
+
+Moved somewhere that doesn't help, it defends nothing.
+
+<Board position="cx">
+  <Ply n={1}>Moving the horse elsewhere...</Ply>
+</Board>
+
+## Applied Examples
+
+### On the other side
+
+<Board position="ap-mirror">
+  <Ply n={1}>The same with the king on the other side.</Ply>
+</Board>
+
+### From further away
+
+<Board position="ap-far">
+  <Ply n={1}>Even from <Sq sq="7c" />, the horse gets back in one move if its diagonal is open.</Ply>
+</Board>
+
+### A full-board example
+
+<Board position="ap-fullboard">
+  <Ply n={1}>A full-board example (constructed for illustration).</Ply>
+</Board>
+
+## Defending Against It
+
+The attacker tries to finish before the horse comes back, or blocks its path with a dropped piece.
+
+## How It Differs From Similar Tesuji
+
+The <EntryLink id="tesuji/hayanige" /> moves the king itself; the horse back adds a defender.
+
+## Related
+
+<EntryLink id="tesuji/hayanige" />

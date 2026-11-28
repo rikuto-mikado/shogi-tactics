@@ -1,0 +1,57 @@
+# Bulk batch (D10). Constructed positions; name and definition TODO(verify) against a source.
+id: tesuji/renda-no-fu
+category: tesuji
+group: pawn
+names:
+  ja: 連打の歩
+  kana: れんだのふ
+  romaji: Renda no fu
+  en: 'Repeated Pawn Strike'
+  aliases:
+    ja: []
+    en: []
+difficulty: 2
+tags: [pawn-drop]
+related: [tesuji/tataki-no-fu]
+chessAnalogy: none
+positions:
+  - id: basic
+    sfen: '4k4/4g4/2+P3+P2/9/9/9/9/9/9 b G2P 1'
+    gotehandRest: true
+    moves: [P*5c, '5b5c', P*5d, '5c5d', G*5b]
+    verify: { kind: legal }
+    expect:
+      - { ply: 4, piece: { square: '5d', is: g } }
+      - { ply: 5, check: true }
+  - id: cx-no-tokins
+    sfen: '4k4/4g4/9/9/9/9/9/9/9 b G2P 1'
+    gotehandRest: true
+    moves: [P*5c, '5b5c', P*5d, '5c5d', G*5b, '5a5b']
+    verify: { kind: legal }
+    expect:
+      - { ply: 6, piece: { square: '5b', is: k } }
+    annotations:
+      - ply: 5
+        kind: bad-move
+  - id: ap-4
+    sfen: '5k3/5g3/3+P3+P1/9/9/9/9/9/9 b G2P 1'
+    gotehandRest: true
+    moves: [P*4c, '4b4c', P*4d, '4c4d', G*4b]
+    verify: { kind: legal }
+    expect:
+      - { ply: 4, piece: { square: '4d', is: g } }
+  - id: ap-6
+    sfen: '3k5/3g5/1+P3+P3/9/9/9/9/9/9 b G2P 1'
+    gotehandRest: true
+    moves: [P*6c, '6b6c', P*6d, '6c6d', G*6b]
+    verify: { kind: legal }
+    expect:
+      - { ply: 4, piece: { square: '6d', is: g } }
+  - id: ap-fullboard
+    sfen: '4k4/4g4/2+P3+P2/9/9/9/9/9/4K4 b G2P 1'
+    moves: [P*5c, '5b5c', P*5d, '5c5d', G*5b]
+    verify: { kind: legal }
+    expect:
+      - { ply: 5, check: true }
+sources: []
+status: review

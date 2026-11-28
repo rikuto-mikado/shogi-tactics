@@ -1,0 +1,55 @@
+# Bulk batch (D10). Constructed positions; name and definition TODO(verify) against a source.
+id: tesuji/tsugikei
+category: tesuji
+group: knight
+names:
+  ja: 継ぎ桂
+  kana: つぎけい
+  romaji: Tsugikei
+  en: 'Follow-Up Knight'
+  aliases:
+    ja: []
+    en: []
+difficulty: 2
+tags: [knight, drop]
+related: [tesuji/hikae-no-kei]
+chessAnalogy: none
+positions:
+  - id: basic
+    sfen: '8l/7k1/8p/9/7N1/9/9/9/9 b N 1'
+    gotehandRest: true
+    moves: ['2e1c+', '1a1c', N*2e, '2b2a', '2e1c+']
+    verify: { kind: legal }
+    expect:
+      - { ply: 5, piece: { square: '1c', is: +N } }
+  - id: cx
+    sfen: '8l/7k1/8p/9/7N1/9/9/9/9 b - 1'
+    gotehandRest: true
+    moves: ['2e1c+', '1a1c']
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, hand: { b: [P] } }
+    annotations:
+      - ply: 1
+        kind: bad-move
+  - id: ap-mirror
+    sfen: 'l8/1k7/p8/9/1N7/9/9/9/9 b N 1'
+    gotehandRest: true
+    moves: ['8e9c+', '9a9c', N*8e, '8b8a', '8e9c+']
+    verify: { kind: legal }
+    expect:
+      - { ply: 5, piece: { square: '9c', is: +N } }
+  - id: ap-fullboard
+    sfen: '8l/7k1/8p/9/7N1/9/9/9/4K4 b N 1'
+    moves: ['2e1c+', '1a1c', N*2e, '2b2a', '2e1c+']
+    verify: { kind: legal }
+    expect:
+      - { ply: 5, piece: { square: '1c', is: +N } }
+  - id: ap-fullboard-mirror
+    sfen: 'l8/1k7/p8/9/1N7/9/9/9/4K4 b N 1'
+    moves: ['8e9c+', '9a9c', N*8e, '8b8a', '8e9c+']
+    verify: { kind: legal }
+    expect:
+      - { ply: 5, piece: { square: '9c', is: +N } }
+sources: []
+status: review

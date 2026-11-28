@@ -1,0 +1,50 @@
+## 概要
+
+格言「玉は下段に落とせ（ぎょくはげだんにおとせ）」は、相手の玉を自陣の奥（下段）へ追い込むと詰ませやすい、という意味です。下段の玉は後ろに逃げ場がないからです。
+
+{/* TODO(verify): the proverb's wording against a source. */}
+
+## パターン図
+
+<Board position="basic" ply={3} />
+
+上から王手をかけて玉を一段目に落とし、頭金で詰ませた局面です。
+
+## 手順
+
+<Board position="basic">
+  <Ply n={1}>玉の頭（上側）から金で王手をかけます。</Ply>
+  <Ply n={2}>玉は下段（一段目）へ下がります。</Ply>
+  <Ply n={3}>下段に落ちた玉に頭金で詰みです。</Ply>
+</Board>
+
+## 成立条件
+
+1. **王手の向きで玉を下段へ追うこと。** 後ろから王手をかけると、玉は上（広いほう）へ逃げます。
+
+<Board position="cx-up">
+  <Ply n={1}>後ろから金を打ってしまいました。</Ply>
+  <Ply n={2}>玉が上へ逃げます。この図では3手以内の詰みはありません。</Ply>
+</Board>
+
+## パターンの変化
+
+### 隅へ落とす
+
+<Board position="var-corner" />
+
+下段の隅へ追い込めば、さらに逃げ道が少なくなります（<EntryLink id="endgame/setchinzume" />）。
+
+### 落とした後の形
+
+<Board position="var-atamakin" />
+
+下段の玉には<EntryLink id="endgame/atamakin" />が決まりやすくなります。
+
+## 防ぎ方
+
+守る側は、玉を下段に落とされないよう、上部に逃げ道を用意しておきます。
+
+## 関連
+
+<EntryLink id="endgame/atamakin" />、<EntryLink id="endgame/setchinzume" />

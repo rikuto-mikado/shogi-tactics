@@ -1,0 +1,35 @@
+## 概要
+
+穴熊を攻めて崩す典型的な方法のまとめです。穴熊は玉が隅にいて、まわりを駒が固めているため、王手そのものがかかりにくい囲いです。崩すには、守りの駒を1枚ずつはがし、桂や香で隅をねらうことが多くなります。
+
+{/* TODO(verify): which breaking methods are standard, with sources. */}
+
+## 考え方
+
+### 王手がかからない
+
+<Board position="strength" />
+
+後手が飛・角・金・銀・桂・香・歩を持っていても、この図では9手以内の詰みはありません（ソルバーで確認。説明用の局面です）。
+
+### 桂で香を取り、もう一度桂を打つ
+
+<Board position="knight-horse">
+  <Ply n={1}><Sq sq="8f" />の桂で<Sq sq="9h" />の香を取って成ります。</Ply>
+  <Ply n={3}>もう一度<Sq sq="8f" />に桂を打って王手です。</Ply>
+  <Ply n={5}>香を打って詰みです。馬が逃げ道を押さえています。</Ply>
+</Board>
+
+### 馬が遠くにいても
+
+<Board position="knight-far-horse" />
+
+馬が<Sq sq="6e" />にいても、斜めの利きが通っていれば同じ手順で詰みます（説明用の局面）。
+
+## 項目の一覧
+
+<ChildMap />
+
+## 関連
+
+<EntryLink id="strategy/shikenbisha/tai-ibisha-anaguma" />

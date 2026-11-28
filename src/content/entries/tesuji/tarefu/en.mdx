@@ -1,0 +1,103 @@
+## Overview
+
+The dangling pawn (*tarefu*) is a pawn dropped where it doesn't attack anything yet, so that next move it can step forward and promote to a <Term id="tokin" />.
+
+## Basic Diagram
+
+<Board position="basic" ply={1} />
+
+Gote's 2-file pawn is gone, and Sente's rook on <Sq sq="2h" /> looks straight up the file. Sente has dropped a pawn on <Sq sq="2c" />. The square in front of it, <Sq sq="2b" />, is empty, so the pawn isn't touching any piece. It just hangs there, one step from promotion. That's the dangling pawn.
+
+## Sequence and Explanation
+
+<Board position="sequence">
+  <Ply n={1}>Suppose Gote ignores the pawn and pushes an edge pawn instead.</Ply>
+  <Ply n={2}>The pawn promotes on <Sq sq="2b" />. The new tokin hits the knight on <Sq sq="2a" />, the lance on <Sq sq="1a" /> and the silver on <Sq sq="3a" /> all at once.</Ply>
+  <Ply n={3}>Gote takes the tokin with the silver.</Ply>
+  <Ply n={4}>The file is open now, so the rook recaptures and promotes. For a single pawn, Sente has won a silver and has a dragon inside Gote's camp.</Ply>
+</Board>
+
+The point of the drop is the follow-up <Move usi="2c2b+" />. A tokin attacks everything around it, and here, even if Gote captures it, the rook behind it on the same file recaptures and promotes.
+
+## Why It Works
+
+- **A pawn is cheap.** If it's captured, you lose a pawn. If it promotes, it moves like a gold. And when a tokin is captured, the opponent only gets a pawn in hand.
+- **It doesn't attack anything yet, which makes it awkward to answer.** A pawn that hits a piece can be dodged by moving that piece. A dangling pawn announces "I promote next", so the defender has to cover the promotion square before it happens.
+- **It works with the pieces behind it.** A rook or lance on the same file, or any piece covering the promotion square, protects the tokin or recaptures after it is taken.
+
+## Conditions
+
+A dangling pawn only works when these are true:
+
+1. **The pawn can't simply be captured.** If an enemy piece covers the drop square, you just lose a pawn.
+2. **The tokin will be protected.** If the tokin can be taken for free, you've spent a pawn for nothing.
+3. **You have no other pawn on that file.** Otherwise the drop is illegal (<Term id="nifu" />).
+
+Here condition 1 fails. The gold on <Sq sq="3b" /> covers <Sq sq="2c" />.
+
+<Board position="cx-captured">
+  <Ply n={1}>The pawn lands on a square the gold already covers.</Ply>
+  <Ply n={2}>The gold takes it, and Sente is simply a pawn down.</Ply>
+</Board>
+
+Here condition 2 fails. This is the basic diagram without the rook, so nothing protects the tokin.
+
+<Board position="cx-unsupported">
+  <Ply n={1}>The drop is the same as before.</Ply>
+  <Ply n={3}>The pawn promotes, but nothing backs it up.</Ply>
+  <Ply n={4}>The silver takes it. Sente has lost a pawn and gained nothing.</Ply>
+</Board>
+
+## Applied Examples
+
+### Dangling one rank further back
+
+<Board position="ap-rank4">
+  <Ply n={1}>The gold on <Sq sq="3b" /> covers <Sq sq="2c" />, so a pawn there would be captured. Drop it one square further back on <Sq sq="2d" /> instead, where the gold can't reach.</Ply>
+  <Ply n={2}>Suppose Gote ignores it.</Ply>
+  <Ply n={3}>The pawn promotes on <Sq sq="2c" />.</Ply>
+  <Ply n={4}>The gold takes the tokin.</Ply>
+  <Ply n={5}>The rook recaptures and promotes. Sente has won a gold for a pawn.</Ply>
+</Board>
+
+Promoting takes one extra move this way, but you get to start from a square the defenders can't reach.
+
+### A mate threat in the endgame
+
+<Board position="ap-endgame">
+  <Ply n={1}>Now <Move usi="2c2b+" /> next would be mate. The knight on <Sq sq="1d" /> will protect the tokin.</Ply>
+</Board>
+
+Before the drop, Sente has no mate within five moves. After it, Gote faces a <Term id="tsumero" /> and has to spend the next move defending. The tokin would land on the king's head exactly like the gold in <EntryLink id="endgame/atamakin" />.
+
+### A full-board example
+
+<Board position="ap-fullboard">
+  <Ply n={1}>The bishops and the 2-file pawns have been traded (a position constructed for illustration). Sente drops the pawn from hand on <Sq sq="2c" />, aiming to promote on <Sq sq="2b" />.</Ply>
+  <Ply n={2}>Gote moves the gold up to <Sq sq="3b" />, so the silver and the gold both guard <Sq sq="2b" />.</Ply>
+</Board>
+
+Gote had to spend a move to deal with the pawn. Even before it promotes, a dangling pawn can push the opponent onto the defensive.
+
+## Defending Against It
+
+The basic defense is to cover the promotion square before the pawn gets there. Before it promotes, one extra defender is often enough.
+
+<Board position="def-silver">
+  <Ply n={1}>The silver steps up to <Sq sq="2b" />, so now the gold and the silver both cover <Sq sq="2c" />.</Ply>
+  <Ply n={2}>Promoting now is a mistake.</Ply>
+  <Ply n={3}>The gold takes the tokin.</Ply>
+  <Ply n={4}>The rook recaptures...</Ply>
+  <Ply n={5}>...and the silver takes the rook. Sente has given a pawn and a rook for one gold.</Ply>
+</Board>
+
+Other defenses include dropping a pawn of your own in front of it, or blocking the line of the rook behind it. Which one is best depends on the position.
+
+## How It Differs From Similar Tesuji
+
+- **Striking pawn (*tataki no fu*)**: a pawn dropped right in front of an enemy piece, attacking it directly. A dangling pawn attacks nothing yet; its threat is promotion.
+- **Joining pawn (*tsugifu*)**: after pushing a pawn to be captured, you drop another on the same file to keep the attack going. A dangling pawn is a single pawn left sitting in the enemy camp.
+
+## Related
+
+When the tokin lands on the king's head, it's the same mate as <EntryLink id="endgame/atamakin" />.

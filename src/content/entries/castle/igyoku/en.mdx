@@ -1,0 +1,63 @@
+## Overview
+
+A sitting king (*igyoku*) means fighting with the king still on its starting square (<Sq sq="5i" /> for Sente). No moves go into a castle, but once the fighting starts pieces clash near the king, which is generally considered dangerous.{/* TODO(verify): evaluative wording against a source. */}
+
+## Completed Diagram
+
+<Board position="completed" />
+
+The starting position, with the king on <Sq sq="5i" />.
+
+## How to Build It
+
+<Board position="build">
+  <Ply n={6}>The rook pawn has advanced, but the king is still on <Sq sq="5i" />.</Ply>
+</Board>
+
+Start attacking without castling, and you fight in this shape.
+
+## Strengths
+
+Skipping the castle saves moves for the attack.
+
+<Board position="strength" />
+
+Gote's sitting king: with the dragon still at a distance, there is no mate within seven moves here (checked by the solver; a constructed position).
+
+## Weaknesses and How to Break It
+
+Once a dragon or other major piece gets into the camp, golds and silvers beside the king aren't enough. Both examples show Gote's king at the bottom.
+
+### Dragon and tokin
+
+<Board position="break-pawn">
+  <Ply n={1}>The pawn promotes, taking the gold.</Ply>
+  <Ply n={5}>Mate (within five moves, checked by the solver; a constructed position).</Ply>
+</Board>
+
+### Dragon and gold
+
+<Board position="break-gold">
+  <Ply n={1}>The gold takes the gold.</Ply>
+  <Ply n={5}>Mate (checked by the solver).</Ply>
+</Board>
+
+## Defensive Technique
+
+One more defender near the king keeps the same attack out.
+
+<Board position="defense" />
+
+With a gold on <Sq sq="8b" />, there is no mate within five moves here (checked by the solver; a constructed position).
+
+## Evolutions and Variants
+
+Moving the king out and castling gives shapes such as the <EntryLink id="castle/funa-gakoi" /> or the <EntryLink id="castle/mino-gakoi" />.
+
+## Strategies It Pairs With
+
+It appears in rapid-attack openings and unbalanced games.
+
+## Related
+
+<EntryLink id="castle/funa-gakoi" />, <EntryLink id="castle/mino-gakoi" />

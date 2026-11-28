@@ -1,0 +1,63 @@
+## 概要
+
+飛車を打って、縦と横の利きで2枚の駒を同時にねらう手筋です。縦横の利きが十字の形になることから呼ばれます。
+
+## 基本図
+
+<Board position="basic" ply={1} />
+
+<Sq sq="2e" />に飛車を打った局面です。縦の利きが<Sq sq="2c" />の金に、横の利きが<Sq sq="8e" />の銀に届いています。
+
+## 手順と解説
+
+<Board position="basic">
+  <Ply n={1}>飛車を打って、金と銀に同時に当てます。</Ply>
+  <Ply n={2}>金が逃げると……</Ply>
+  <Ply n={3}>銀を取ります。</Ply>
+</Board>
+
+## なぜ効くのか
+
+飛車は縦にも横にも遠くまで利くので、縦の駒と横の駒を1枚でねらえます。
+
+## 成立条件
+
+途中に駒があると利きが止まります。
+
+<Board position="cx">
+  <Ply n={1}><Sq sq="5e" />の歩が横の利きを止めています。</Ply>
+  <Ply n={2}>金が逃げれば、何も取れません。</Ply>
+</Board>
+
+## 応用例
+
+### 王手をかけながら
+
+<Board position="ap-check">
+  <Ply n={1}>縦の利きで王手、横の利きで銀をねらいます。</Ply>
+  <Ply n={3}>玉が逃げた後、銀を取りました。</Ply>
+</Board>
+
+### 縦は下向きに
+
+<Board position="ap-file-down">
+  <Ply n={3}>銀を取りました。</Ply>
+</Board>
+
+### 盤全体の例
+
+<Board position="ap-fullboard">
+  <Ply n={3}>両方の玉がある盤で同じ手順です（説明用の局面）。</Ply>
+</Board>
+
+## 受け方
+
+飛車を打たれる場所から縦横に、大事な駒を2枚並べないことが予防になります。
+
+## 似た手筋との違い
+
+<EntryLink id="tesuji/tomi-no-kaku" />は角の斜めの利きでの両取り、十字飛車は飛車の縦横の利きでの両取りです。
+
+## 関連
+
+<EntryLink id="tesuji/ryotori" />、<EntryLink id="tesuji/ote-bisha" />

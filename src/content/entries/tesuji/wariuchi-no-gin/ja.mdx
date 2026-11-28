@@ -1,0 +1,62 @@
+## 概要
+
+相手の2枚の駒の間に銀を打ち、銀の斜め後ろの利きで両方を同時にねらう手筋です。
+
+## 基本図
+
+<Board position="basic" ply={1} />
+
+<Sq sq="4c" />と<Sq sq="6c" />の金の間、<Sq sq="5b" />に銀を打った局面です。
+
+## 手順と解説
+
+<Board position="basic">
+  <Ply n={1}>2枚の金の間に銀を打ちます。銀の斜め後ろの利きが両方の金に当たっています。</Ply>
+  <Ply n={2}>片方の金が逃げても……</Ply>
+  <Ply n={3}>もう片方を取れます。</Ply>
+</Board>
+
+## なぜ効くのか
+
+金は斜め後ろに動けないので、斜め後ろから当てた銀を取れません。2枚が横に1マス空けて並んでいると、この形が生まれます。
+
+## 成立条件
+
+銀を打つマスに相手の駒が利いていると、取られてしまいます。
+
+<Board position="cx">
+  <Ply n={1}><Sq sq="5a" />の銀が<Sq sq="5b" />に利いています。</Ply>
+  <Ply n={2}>銀で取られて終わりです。</Ply>
+</Board>
+
+## 応用例
+
+### 飛車と金の間
+
+<Board position="ap-rook-gold">
+  <Ply n={3}>飛車が逃げたので、金を取りました。</Ply>
+</Board>
+
+### 場所を変えて
+
+<Board position="ap-shift">
+  <Ply n={3}>金を取りました。</Ply>
+</Board>
+
+### 盤全体の例
+
+<Board position="ap-fullboard">
+  <Ply n={3}>両方の玉がある盤で同じ手順です（説明用の局面）。</Ply>
+</Board>
+
+## 受け方
+
+金2枚を1マス空けて横に並べないこと、間のマスに駒を利かせておくことが予防になります。
+
+## 似た手筋との違い
+
+<EntryLink id="tesuji/fundoshi-no-kei" />は桂の両取り、割り打ちの銀は銀の斜め後ろの利きを使った両取りです。
+
+## 関連
+
+<EntryLink id="tesuji/ryotori" />、<EntryLink id="tesuji/fundoshi-no-kei" />

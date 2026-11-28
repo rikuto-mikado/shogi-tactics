@@ -1,0 +1,17 @@
+---
+/**
+ * <Sq sq="7f" /> — a board square in the page locale: ７六 (ja) or 7f (en).
+ * Coordinates in prose always go through this or <Move> (docs/deep-content-plan.md §2.1-3).
+ */
+import { parseUsiSquare, squareToJa, squareToUsi } from '../../lib/shogi/index.ts';
+
+interface Props {
+  sq: string;
+}
+const { sq } = Astro.props;
+const lang = Astro.locals.entry?.lang ?? 'ja';
+const s = parseUsiSquare(sq);
+if (s === null) throw new Error(`<Sq sq="${sq}"> is not a square like 7f`);
+---
+
+<span class="square-text">{lang === 'ja' ? squareToJa(s) : squareToUsi(s)}</span>

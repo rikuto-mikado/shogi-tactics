@@ -1,0 +1,65 @@
+## Overview
+
+Central Rook played by Gote with the bishop diagonal left open.
+
+{/* TODO(verify): every move order on this page is reconstructed from general knowledge, not from a source (plan §4.2 G1). */}
+
+## Starting Position
+
+<Board position="start" />
+
+The branch point of this entry. The board shows the featured side at the bottom.
+
+## Main Line
+
+<Board position="main">
+  <Ply n={1}>The main line starts here.</Ply>
+  <Ply n={6}>The main line pauses here; the plan from here needs to be checked against sources.</Ply>
+</Board>
+
+## Key Variations
+
+### Variation A: a waiting pawn move
+
+<Board position="var-a">
+  <Ply n={1}>From move 4 of the main line, <Move usi="9g9f" /> instead.</Ply>
+</Board>
+
+## Mistakes and Refutations
+
+Moves from the main line that lose material outright (the captures are checked mechanically).
+
+### Sente's mistake
+
+<Board position="mistake-sente">
+  <Ply n={1}><Move usi="8h5e" /> is a mistake.</Ply>
+  <Ply n={2}><Move usi="2b5e" /> wins the bishop.</Ply>
+</Board>
+
+### Gote's mistake
+
+<Board position="mistake-gote">
+  <Ply n={1}><Move usi="3a3b" /> is a mistake.</Ply>
+  <Ply n={2}><Move usi="8h2b+" /> wins the bishop.</Ply>
+</Board>
+
+## Counter-Strategies and Deviations
+
+For other matchups, see the list in <EntryLink id="strategy/nakabisha" />.
+
+## Middlegame and Endgame Connections
+
+One way the castle in this matchup can collapse (the same position as in <EntryLink id="castle/mino-gakoi" />).
+
+<Board position="endgame">
+  <Ply n={1}>The attack starts with <Move usi="N*7d" />.</Ply>
+  <Ply n={5}>Mate (within 5 moves, checked by the solver).</Ply>
+</Board>
+
+## Summary
+
+<VariationSummary />
+
+## Related
+
+<EntryLink id="strategy/nakabisha" />

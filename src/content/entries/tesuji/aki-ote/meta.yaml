@@ -1,0 +1,50 @@
+# Bulk batch (D10). Constructed positions; name and definition TODO(verify) against a source.
+id: tesuji/aki-ote
+category: tesuji
+group: combined
+names:
+  ja: 空き王手
+  kana: あきおうて
+  romaji: Aki ote
+  en: 'Discovered Check'
+  aliases:
+    ja: []
+    en: []
+difficulty: 2
+tags: [discovered-check]
+related: [tesuji/ryo-ote]
+chessAnalogy: none
+positions:
+  - id: basic
+    sfen: '8k/8B/9/8+R/9/9/9/9/9 b NP 1'
+    gotehandRest: true
+    moves: ['1b2c+', '1a2a', '1d1b', '2a3a', '1b2b']
+    verify: { kind: mate, plies: 5, alternatives: allowed }
+    annotations:
+      - ply: 1
+        arrows: [{ from: '1d', to: '1a', style: attack }]
+  - id: cx
+    sfen: '8k/8B/9/8+R/9/9/9/9/9 b NP 1'
+    gotehandRest: true
+    moves: ['1b2a+', '1a2a']
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, piece: { square: '2a', is: k } }
+    annotations:
+      - ply: 1
+        kind: bad-move
+  - id: ap-double
+    from: { entry: tesuji/ryo-ote, position: basic, ply: 0 }
+    moves: ['5e4c']
+    verify: { kind: mate, plies: 1, alternatives: allowed }
+  - id: ap-mirror
+    sfen: 'k8/B8/9/+R8/9/9/9/9/9 b NP 1'
+    gotehandRest: true
+    moves: ['9b8c+', '9a8a', '9d9b', '8a7a', '9b8b']
+    verify: { kind: mate, plies: 5, alternatives: allowed }
+  - id: ap-fullboard
+    sfen: '8k/8B/9/8+R/9/9/9/9/4K4 b NP 1'
+    moves: ['1b2c+', '1a2a', '1d1b', '2a3a', '1b2b']
+    verify: { kind: mate, plies: 5, alternatives: allowed }
+sources: []
+status: review

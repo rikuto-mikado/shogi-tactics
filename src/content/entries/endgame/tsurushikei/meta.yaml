@@ -1,0 +1,61 @@
+# Bulk batch (D9b). Definition of the name: TODO(verify) against a source.
+id: endgame/tsurushikei
+category: endgame
+group: mate
+names:
+  ja: 吊るし桂
+  kana: つるしけい
+  romaji: Tsurushikei
+  en: 'Hanging Knight'
+  aliases:
+    ja: []
+    en: []
+difficulty: 2
+tags: [mate-in-1, knight, gold]
+related: [endgame/atamakin]
+chessAnalogy: none
+positions:
+  # Pattern: a knight two ranks below the corner supports a gold drop.
+  - id: basic
+    sfen: '8k/9/9/7N1/9/9/9/9/9 b G 1'
+    gotehandRest: true
+    moves: [G*1b]
+    verify: { kind: mate, plies: 1 }
+    annotations:
+      - ply: 0
+        highlights: [{ square: '1b', style: target }]
+        arrows: [{ from: '2d', to: '1b', style: attack }]
+  # Condition fails: without the knight the king takes the gold.
+  - id: cx-no-knight
+    sfen: '8k/9/9/9/9/9/9/9/9 b G 1'
+    gotehandRest: true
+    moves: [G*1b, '1a1b']
+    verify: { kind: legal }
+    expect:
+      - { ply: 0, noMateWithin: 3 }
+      - { ply: 2, piece: { square: '1b', is: k } }
+    annotations:
+      - ply: 1
+        kind: bad-move
+  # Condition fails: the knight is one rank too far away.
+  - id: cx-far
+    sfen: '8k/9/9/9/7N1/9/9/9/9 b G 1'
+    gotehandRest: true
+    moves: [G*1b, '1a1b']
+    verify: { kind: legal }
+    expect:
+      - { ply: 0, noMateWithin: 3 }
+    annotations:
+      - ply: 1
+        kind: bad-move
+  # Variation: the king on 2a with its own lance in the corner.
+  - id: var-lance
+    sfen: '7kl/9/9/6N2/9/9/9/9/9 b G 1'
+    gotehandRest: true
+    moves: [G*2b]
+    verify: { kind: mate, plies: 1 }
+    annotations:
+      - ply: 0
+        arrows: [{ from: '3d', to: '2b', style: attack }]
+sources: []
+status: review

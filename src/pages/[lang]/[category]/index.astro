@@ -1,0 +1,188 @@
+---
+/**
+ * Category page: cards grouped by `group`, with a name filter (search box under the
+ * description) and a difficulty filter (CLAUDE.md §12).
+ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import EntryCard from '../../../components/ui/EntryCard.astro';
+import { CATEGORIES, GROUPS, allEntries } from '../../../lib/entries.ts';
+import { LOCALES, isLang, t } from '../../../i18n/utils.ts';
+import type { UiKey } from '../../../i18n/utils.ts';
+import { groupKey as groupKeyOf } from '../../../i18n/group-key.ts';
+import { nameKeys } from '../../../lib/search-names.ts';
+import { encodeKeys } from '../../../lib/category-filter.ts';
+
+export function getStaticPaths() {
+  return LOCALES.flatMap((lang) => CATEGORIES.map((category) => ({ params: { lang, category } })));
+}
+const { lang, category } = Astro.params;
+if (!isLang(lang)) throw new Error(`bad lang ${lang}`);
+const cat = CATEGORIES.find((c) => c === category);
+if (!cat) throw new Error(`bad category ${category}`);
+// Top-level entries only; children are listed in their hub's map (plan §1.2).
+const all = await allEntries();
+const entries = all.filter((e) => e.category === cat && e.parent === undefined);
+// A card matches its own names and those of every entry below it (a hub's children).
+const topOf = (id: string): string => {
+  let m = all.find((e) => e.id === id);
+  while (m?.parent !== undefined) m = all.find((e) => e.id === m?.parent);
+  return m?.id ?? id;
+};
+const keysOf = new Map<string, string[]>();
+for (const e of all.filter((x) => x.category === cat)) {
+  const top = topOf(e.id);
+  keysOf.set(top, [...new Set([...(keysOf.get(top) ?? []), ...nameKeys(e.names)])]);
+}
+const groups: readonly string[] = GROUPS[cat];
+const groupKey = (g: string): UiKey => groupKeyOf(cat, g);
+const levels = [1, 2, 3, 4, 5] as const;
+const diffKeys = ['difficulty.1', 'difficulty.2', 'difficulty.3', 'difficulty.4', 'difficulty.5'] as const;
+---
+
+<BaseLayout
+  pieces
+  lang={lang}
+  title={t(lang, `category.${cat}`)}
+  description={t(lang, `category.${cat}.desc`)}
+  path={`/${cat}`}
+>
+  <nav aria-label={t(lang, 'nav.breadcrumb')} class="mb-2 text-sm">
+    <ol class="flex gap-2">
+      <li>
+        <a href={`/${lang}`}>{t(lang, 'nav.home')}</a> <span aria-hidden="true">›</span>
+      </li>
+      <li aria-current="page">{t(lang, `category.${cat}`)}</li>
+    </ol>
+  </nav>
+  <h1 class="mb-1 text-3xl font-bold">{t(lang, `category.${cat}`)}</h1>
+  <p class="mb-4 text-muted">{t(lang, `category.${cat}.desc`)}</p>
+
+  {entries.length === 0 ? (
+    <p>{t(lang, 'category.empty')}</p>
+  ) : (
+    <>
+      <div class="category-search" role="search" data-category-search hidden>
+        <label for="category-q" class="sr-only">
+          {t(lang, 'category.search.label', { category: t(lang, `category.${cat}`) })}
+        </label>
+        <div class="site-search-field">
+          <svg class="site-search-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"></circle>
+            <path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+          <input
+            id="category-q"
+            type="search"
+            autocomplete="off"
+            enterkeyhint="search"
+            aria-describedby="category-q-count"
+            placeholder={t(lang, 'category.search.placeholder', { category: t(lang, `category.${cat}`) })}
+          />
+        </div>
+        <p
+          id="category-q-count"
+          class="category-search-count"
+          aria-live="polite"
+          data-count
+          data-template={t(lang, 'category.search.count')}
+        ></p>
+      </div>
+      <div
+        role="group"
+        aria-label={t(lang, 'filter.difficulty')}
+        class="mb-6 flex flex-wrap gap-2"
+        id="difficulty-filter"
+        hidden
+      >
+        <button
+          type="button"
+          data-level="all"
+          aria-pressed="true"
+          class="min-h-11 rounded border border-border bg-surface px-3 text-sm aria-pressed:border-accent aria-pressed:font-bold"
+        >
+          {t(lang, 'filter.all')}
+        </button>
+        {levels.map((l) => (
+          <button
+            type="button"
+            data-level={l}
+            aria-pressed="false"
+            class="min-h-11 rounded border border-border bg-surface px-3 text-sm aria-pressed:border-accent aria-pressed:font-bold"
+          >
+            {t(lang, diffKeys[l - 1] ?? 'difficulty.1')}
+          </button>
+        ))}
+      </div>
+      {groups.map((g) => {
+        const list = entries.filter((e) => e.group === g);
+        return list.length === 0 ? null : (
+          <section class="mb-8" data-group>
+            <h2 class="mb-3 text-xl font-bold">{t(lang, groupKey(g))}</h2>
+            <ul class="card-grid">
+              {list.map((m) => (
+                <EntryCard meta={m} lang={lang} searchKeys={encodeKeys(keysOf.get(m.id) ?? [])} />
+              ))}
+            </ul>
+          </section>
+        );
+      })}
+      <p class="text-muted" data-filter-none hidden>
+        {t(lang, 'search.none')}
+      </p>
+    </>
+  )}
+  <script>
+    import { cardVisible, decodeKeys } from '../../../lib/category-filter.ts';
+
+    const filter = document.getElementById('difficulty-filter');
+    const box = document.querySelector<HTMLElement>('[data-category-search]');
+    const input = document.querySelector<HTMLInputElement>('#category-q');
+    const count = document.querySelector<HTMLElement>('[data-count]');
+    const none = document.querySelector<HTMLElement>('[data-filter-none]');
+    const cards = [...document.querySelectorAll<HTMLElement>('.entry-card')].map((el) => ({
+      el,
+      keys: decodeKeys(el.dataset['keys'] ?? ''),
+      difficulty: el.dataset['difficulty'] ?? '',
+    }));
+    let level = 'all';
+
+    const apply = (): void => {
+      const query = input?.value ?? '';
+      let shown = 0;
+      for (const c of cards) {
+        const visible = cardVisible(c, { query, level });
+        c.el.hidden = !visible;
+        if (visible) shown++;
+      }
+      document.querySelectorAll<HTMLElement>('[data-group]').forEach((s) => {
+        s.hidden = !s.querySelector('.entry-card:not([hidden])');
+      });
+      if (none) none.hidden = shown > 0;
+      if (count) {
+        const filtered = query.trim() !== '' || level !== 'all';
+        count.textContent = filtered ? (count.dataset['template'] ?? '').replace('{n}', String(shown)) : '';
+      }
+    };
+
+    if (box && input) {
+      box.hidden = false;
+      input.addEventListener('input', apply);
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && input.value !== '') {
+          input.value = '';
+          apply();
+        }
+      });
+    }
+    if (filter) {
+      filter.hidden = false;
+      filter.addEventListener('click', (e) => {
+        const btn = e.target instanceof Element ? e.target.closest('button') : null;
+        if (!btn) return;
+        level = btn.dataset['level'] ?? 'all';
+        filter.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        apply();
+      });
+    }
+  </script>
+</BaseLayout>

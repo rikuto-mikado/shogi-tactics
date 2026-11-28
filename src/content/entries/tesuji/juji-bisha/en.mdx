@@ -1,0 +1,63 @@
+## Overview
+
+The cross rook (*juji bisha*) is a rook dropped to attack two pieces at once, one along its file and one along its rank. The two lines form a cross.
+
+## Basic Diagram
+
+<Board position="basic" ply={1} />
+
+A rook has been dropped on <Sq sq="2e" />. Its file reaches the gold on <Sq sq="2c" />, its rank the silver on <Sq sq="8e" />.
+
+## Sequence and Explanation
+
+<Board position="basic">
+  <Ply n={1}>Drop the rook, hitting the gold and the silver.</Ply>
+  <Ply n={2}>If the gold escapes...</Ply>
+  <Ply n={3}>...take the silver.</Ply>
+</Board>
+
+## Why It Works
+
+A rook reaches far along both its file and its rank, so one rook can hit a piece on each.
+
+## Conditions
+
+Anything in the way stops the line.
+
+<Board position="cx">
+  <Ply n={1}>The pawn on <Sq sq="5e" /> blocks the rank.</Ply>
+  <Ply n={2}>The gold escapes and nothing is won.</Ply>
+</Board>
+
+## Applied Examples
+
+### With check
+
+<Board position="ap-check">
+  <Ply n={1}>The file gives check while the rank hits the silver.</Ply>
+  <Ply n={3}>After the king moves, the silver falls.</Ply>
+</Board>
+
+### Down the file
+
+<Board position="ap-file-down">
+  <Ply n={3}>The silver falls.</Ply>
+</Board>
+
+### A full-board example
+
+<Board position="ap-fullboard">
+  <Ply n={3}>The same with both kings on the board (constructed for illustration).</Ply>
+</Board>
+
+## Defending Against It
+
+Don't leave two valuable pieces on the file and rank of a square where a rook could land.
+
+## How It Differs From Similar Tesuji
+
+The <EntryLink id="tesuji/tomi-no-kaku" /> forks along diagonals with a bishop; the cross rook forks along a file and a rank.
+
+## Related
+
+<EntryLink id="tesuji/ryotori" />, <EntryLink id="tesuji/ote-bisha" />

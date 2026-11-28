@@ -1,0 +1,45 @@
+# Bulk batch (strategy hubs). Every line unsourced: TODO(verify).
+id: strategy/sankenbisha/ishidaryu
+category: strategy
+group: furibisha
+kind: hub
+parent: strategy/sankenbisha
+order: 3
+summary:
+  {
+    ja: '早めに７筋の歩を伸ばして飛車を浮かせる三間飛車の形です。',
+    en: 'Third File Rook with an early 7-file pawn and a lifted rook.',
+  }
+names:
+  ja: 石田流
+  kana: いしだりゅう
+  romaji: Ishidaryu
+  en: 'Ishida'
+  aliases:
+    ja: []
+    en: []
+difficulty: 2
+tags: [opening]
+related: [strategy/sankenbisha]
+chessAnalogy: none
+positions:
+  - id: order
+    sfen: 'lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1'
+    view: sente
+    name: { ja: '駒組みの手順', en: 'Move order' }
+    moves:
+      ['7g7f', '3c3d', '7f7e', '8c8d', '2h7h', '8d8e', '5i4h', '6a5b', '4h3h', '5a4b', '3h2h', '4b3b', '3i3h', '7a6b']
+    verify: { kind: legal }
+  - id: formation
+    from: { position: order, ply: 14 }
+    view: sente
+    expect:
+      - { ply: 0, piece: { square: '7h', is: R } }
+  - id: plan-1
+    from: { position: order, ply: 5 }
+    view: sente
+  - id: plan-2
+    from: { position: order, ply: 14 }
+    view: sente
+sources: []
+status: review

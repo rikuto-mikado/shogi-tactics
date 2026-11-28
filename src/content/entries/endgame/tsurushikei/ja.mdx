@@ -1,0 +1,48 @@
+## 概要
+
+玉の2段下に桂を置き、その桂で支えた金で詰ませる形です。桂は間に駒があっても跳び越えて利くので、離れた場所から金を支えられます。
+
+{/* TODO(verify): the name's definition and usage against a source. */}
+
+## パターン図
+
+<Board position="basic" ply={1} />
+
+<Sq sq="1a" />の後手玉に対して、<Sq sq="2d" />の桂が<Sq sq="1b" />に利いています。
+
+## 手順
+
+<Board position="basic">
+  <Ply n={1}><Sq sq="1b" />に金を打ちます。桂が金を支えているので玉で取れず、<Sq sq="2a" />・<Sq sq="2b" />も金が押さえています。詰みです。</Ply>
+</Board>
+
+## 成立条件
+
+1. **桂が金を打つマスに利いていること。** 桂の利きは2つ前の左右のマスだけです。
+2. **玉が盤の隅や端にいて、逃げ道が少ないこと。**
+
+<Board position="cx-no-knight">
+  <Ply n={1}>桂がないまま金を打ちました。</Ply>
+  <Ply n={2}>玉が金を取ります。この図では3手以内の詰みはありません。</Ply>
+</Board>
+
+<Board position="cx-far">
+  <Ply n={1}>桂が1段遠い<Sq sq="2e" />にいると、<Sq sq="1b" />には利きません。</Ply>
+  <Ply n={2}>玉が金を取ります。</Ply>
+</Board>
+
+## パターンの変化
+
+### 香が隅にいる形
+
+<Board position="var-lance" />
+
+玉が<Sq sq="2a" />、自分の香が<Sq sq="1a" />にいる形です。<Sq sq="3d" />の桂が<Sq sq="2b" />を支えるので、<Move usi="G*2b" />で詰みます。
+
+## 防ぎ方
+
+桂が跳ねてくる前に、桂の利く場所から玉を遠ざけるか、桂の着地点に自分の駒を利かせておきます。
+
+## 関連
+
+金を玉の頭に打つ形は<EntryLink id="endgame/atamakin" />です。

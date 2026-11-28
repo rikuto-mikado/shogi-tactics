@@ -1,0 +1,12 @@
+# Piece art: origin and license (CLAUDE.md §9.1)
+
+| Part                                                     | Origin                                                                                                                                         | License                                                                                                                                                                                               |
+| -------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Piece body (pentagon outline, shadow)                    | Original, drawn in code (`src/components/board/Piece.tsx`)                                                                                     | Project license                                                                                                                                                                                       |
+| Kanji faces (`src/components/board/glyphs.generated.ts`) | Glyph outlines of 玉飛角金銀桂香歩竜馬全圭杏と extracted from **Noto Serif JP** (variable font instanced at weight 600) by `scripts/glyphs.ts` | SIL Open Font License 1.1. The OFL text currently fetched (`.cache/fonts/OFL.txt`, shipped as `dist/fonts/OFL.txt`) is Noto Sans JP's ("Copyright 2014-2021 Adobe, with Reserved Font Name 'Source'") |
+| International ("letter") style                           | Original placeholder (open question, CLAUDE.md §17)                                                                                            | Project license                                                                                                                                                                                       |
+
+The source font is downloaded with a pinned SHA-256 (`scripts/fonts.ts`), so regenerating the
+glyphs is reproducible. The outlines are not sold on their own and are not renamed as a font.
+
+TODO(verify): fetch Noto Serif JP's own OFL.txt (ofl/notoserifjp/OFL.txt) and record its copyright line here before publishing; the serif's copyright years may differ from the sans.

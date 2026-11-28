@@ -1,0 +1,73 @@
+# Bulk batch (D8/D12). Castle shape, build order and evolvesTo edges: TODO(verify). Breaks/defense found by solver search on constructed positions.
+id: castle/gangi-gakoi
+category: castle
+group: ibisha
+names:
+  ja: 雁木囲い
+  kana: がんぎがこい
+  romaji: Gangi-gakoi
+  en: 'Gangi Castle'
+  aliases:
+    ja: []
+    en: []
+difficulty: 3
+tags: [king-safety, defense]
+chessAnalogy: none
+positions:
+  # How to build it (one order; TODO(verify) against a source). Gote's moves are fillers.
+  - id: build
+    sfen: 'lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1'
+    moves:
+      [
+        '6g6f',
+        '3c3d',
+        '4g4f',
+        '8c8d',
+        '6i7h',
+        '7a6b',
+        '5i6i',
+        '5a4b',
+        '4i5h',
+        '4b3b',
+        '7i6h',
+        '6a5b',
+        '6h6g',
+        '5c5d',
+        '3i3h',
+        '9c9d',
+        '3h4g',
+      ]
+    verify: { kind: legal }
+    expect:
+      - { ply: 17, piece: { square: '6i', is: K } }
+    annotations:
+      - ply: 17
+        highlights: [{ square: '6i', style: focus }]
+  - id: completed
+    from: { position: build, ply: 17 }
+  # Strength: Gote's castle (shown at the bottom) against a dragon and pieces in hand.
+  - id: strength
+    sfen: '5k1nl/4g1g1+R/3spsppp/3p1p3/9/9/9/9/9 b GSN 1'
+    view: gote
+    expect:
+      - { ply: 0, noMateWithin: 7 }
+  # Break 1 (constructed, found by search).
+  - id: break-1
+    sfen: '5k1nl/2S+Pg1g2/3spsppp/3p1p3/9/9/9/9/9 b RG 1'
+    view: gote
+    moves: [R*9a, '4a4b', G*4a]
+    verify: { kind: mate, plies: 3, alternatives: allowed }
+  # Break 2 (constructed, found by search).
+  - id: break-2
+    sfen: '2R+P1k1nl/4g1g2/3spsppp/3p1p3/9/9/9/9/9 b GN 1'
+    view: gote
+    moves: ['6a6b', '4a4b', G*4a]
+    verify: { kind: mate, plies: 3, alternatives: allowed }
+  # Defense: one extra defender and the same attack no longer mates.
+  - id: defense
+    sfen: '2g2k1nl/2S+Pg1g2/3spsppp/3p1p3/9/9/9/9/9 b RG 1'
+    view: gote
+    expect:
+      - { ply: 0, noMateWithin: 5 }
+sources: []
+status: review

@@ -1,0 +1,95 @@
+id: strategy/shikenbisha/tai-ibisha-anaguma
+category: strategy
+group: furibisha
+kind: matchup
+parent: strategy/shikenbisha/tai-jikyusen
+order: 1
+opponents: [castle/ibisha-anaguma]
+features: [castle/mino-gakoi]
+# Batch D5 (plan §3.1). Sente: Static Rook Anaguma. Gote: Fourth File Rook + Mino.
+# TODO(verify): every line below is reconstructed from general knowledge, not from a source.
+summary:
+  ja: 居飛車が玉を盤の隅にもぐらせる穴熊に組んでから戦う持久戦です。
+  en: Static Rook tucks its king into the corner (Anaguma) before the fighting starts.
+names:
+  ja: 対居飛車穴熊
+  kana: たいいびしゃあなぐま
+  romaji: Tai-ibisha-anaguma
+  en: vs. Static Rook Anaguma
+  aliases:
+    ja: []
+    en: []
+difficulty: 3
+tags: [opening, king-safety]
+chessAnalogy: none
+positions:
+  - id: start
+    from: { entry: strategy/shikenbisha/tai-jikyusen, position: order, ply: 10 }
+    view: gote
+    expect:
+      - { ply: 0, piece: { square: 7g, is: B } }
+  - id: main
+    from: { position: start, ply: 0 }
+    view: gote
+    name: { ja: 本線（穴熊の完成まで）, en: 'Main line (until the Anaguma is complete)' }
+    moves: ['9i9h', '4a5b', '7h8h', '3a3b', '8h9i', '9c9d', '7i8h', '1c1d', '6i7i', '3b4c', '2f2e', '2b3c']
+    expect:
+      - { ply: 5, piece: { square: 9i, is: K } }
+      - { ply: 9, piece: { square: 7i, is: G } }
+      - { ply: 10, piece: { square: 4c, is: s } }
+      - { ply: 12, piece: { square: 3c, is: b } }
+    annotations:
+      - ply: 9
+        highlights:
+          - { square: 9i, style: focus }
+          - { square: 9h, style: focus }
+          - { square: 8h, style: focus }
+          - { square: 7i, style: focus }
+      - ply: 12
+        arrows: [{ from: 3c, to: 2d, style: attack }]
+  # Variation A: Gote skips the bishop move, and Sente trades the 2-file pawns.
+  - id: var-no-bishop
+    from: { position: main, ply: 11 }
+    view: gote
+    name: { ja: 変化A：角で２筋を守らない, en: 'Variation A: Gote skips the bishop move' }
+    moves: ['6c6d', '2e2d', '2c2d', '2h2d']
+    expect:
+      - { ply: 4, piece: { square: 2d, is: R } }
+      - { ply: 4, hand: { b: [P], w: [P] } }
+  # Mistake (Sente): recapturing on 2d with the rook walks into the bishop on 3c.
+  - id: mistake-sente
+    from: { position: main, ply: 12 }
+    view: gote
+    moves: ['2e2d', '2c2d', '2h2d', '3c2d']
+    expect:
+      - { ply: 4, hand: { b: [P], w: [R, P] } }
+    annotations:
+      - ply: 3
+        kind: bad-move
+        arrows: [{ from: 3c, to: 2d, style: attack }]
+  # Mistake (Gote): opening the bishop diagonal before the silver covers 2b loses the bishop.
+  - id: mistake-gote
+    from: { position: main, ply: 5 }
+    view: gote
+    moves: ['4d4e', '7g2b+']
+    expect:
+      - { ply: 2, piece: { square: 2b, is: +B } }
+      - { ply: 2, hand: { b: [B] } }
+    annotations:
+      - ply: 1
+        kind: bad-move
+        arrows: [{ from: 7g, to: 2b, style: attack }]
+  # Endgame: the Anaguma king is hard to check at all (constructed; Gote has many pieces in hand).
+  - id: endgame-strength
+    sfen: '9/9/9/9/9/9/PPP6/LSG6/KNG6 w rbgsnl2p 1'
+    crop: { files: [5, 9], ranks: [5, 9] }
+    expect:
+      - { ply: 0, noMateWithin: 9 }
+  # Endgame: one way to break it, a knight on 8f working with a horse (constructed).
+  - id: endgame-break
+    sfen: '9/9/9/9/9/1n+b6/PPP6/LSG6/KNG6 w n 1'
+    crop: { files: [5, 9], ranks: [5, 9] }
+    moves: ['8f9h+', '9i9h', 'N*8f', '9h9i', 'L*9h']
+    verify: { kind: mate, plies: 5, alternatives: allowed }
+sources: []
+status: review

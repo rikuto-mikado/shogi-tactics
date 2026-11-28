@@ -1,0 +1,55 @@
+# Bulk batch (D10). Constructed positions; name and definition TODO(verify) against a source.
+id: tesuji/shichigoma
+category: tesuji
+group: combined
+names:
+  ja: 質駒
+  kana: しちごま
+  romaji: Shichigoma
+  en: 'Hostage Piece'
+  aliases:
+    ja: []
+    en: []
+difficulty: 2
+tags: [basic]
+related: [tesuji/ryotori]
+chessAnalogy: none
+positions:
+  - id: basic
+    sfen: 'k7l/7+R1/9/9/9/9/9/9/4K4 b - 1'
+    moves: ['2b1a']
+    verify: { kind: legal }
+    expect:
+      - { ply: 1, hand: { b: [L] } }
+    annotations:
+      - ply: 0
+        highlights: [{ square: '1a', style: target }]
+  - id: cx
+    sfen: 'k7s/6+R2/9/9/9/9/9/9/4K4 b - 1'
+    moves: ['3b2b', '1a2b']
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, hand: { w: [R] } }
+    annotations:
+      - ply: 1
+        kind: bad-move
+  - id: ap-knight
+    sfen: 'k7n/9/7+R1/9/9/9/9/9/4K4 b - 1'
+    moves: ['2c1c']
+    verify: { kind: legal }
+    expect:
+      - { ply: 1, piece: { square: '1c', is: +R } }
+  - id: ap-later
+    sfen: 'k7l/7+R1/9/9/9/9/P8/9/4K4 b - 1'
+    moves: ['9g9f', '9a8a', '2b1a']
+    verify: { kind: legal }
+    expect:
+      - { ply: 3, hand: { b: [L] } }
+  - id: ap-gold
+    sfen: 'k7l/7G1/9/9/9/9/9/9/4K4 b - 1'
+    moves: ['2b1a']
+    verify: { kind: legal }
+    expect:
+      - { ply: 1, hand: { b: [L] } }
+sources: []
+status: review

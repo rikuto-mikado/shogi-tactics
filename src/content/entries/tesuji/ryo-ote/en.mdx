@@ -1,0 +1,60 @@
+## Overview
+
+A double check (*ryo ote*) is a check by two pieces at once: the moved piece checks, and so does the piece it uncovered. It can't be blocked, and capturing one checker leaves the other, so the king has to move.
+
+## Basic Diagram
+
+<Board position="basic" ply={1} />
+
+When the knight on <Sq sq="5e" /> jumps, both the knight and the rook on <Sq sq="5i" /> give check.
+
+## Sequence and Explanation
+
+<Board position="basic">
+  <Ply n={1}>The knight jumps to <Sq sq="4c" />: double check by knight and rook. The king's escapes are blocked by its own pieces. Mate.</Ply>
+</Board>
+
+## Why It Works
+
+With two checks, capturing one checker or interposing leaves the other. Only a king move can help.
+
+## Conditions
+
+If the king has somewhere to go, even a double check isn't mate.
+
+<Board position="cx">
+  <Ply n={1}>The double check without the pawns on <Sq sq="4b" /> and <Sq sq="6b" />.</Ply>
+  <Ply n={2}>The king steps to <Sq sq="4b" />.</Ply>
+</Board>
+
+## Applied Examples
+
+### Jumping the other way
+
+<Board position="ap-other-jump">
+  <Ply n={1}>Jumping to <Sq sq="6c" /> is also a double-check mate.</Ply>
+</Board>
+
+### Discovered checks
+
+<Board position="ap-discovered">
+  <Ply n={1}>Compare a mate built on discovered check (<EntryLink id="tesuji/aki-ote" />).</Ply>
+</Board>
+
+### A full-board example
+
+<Board position="ap-fullboard">
+  <Ply n={1}>The same shape with both kings on the board (constructed for illustration).</Ply>
+</Board>
+
+## Defending Against It
+
+Double checks are hard to meet, so avoid having an enemy piece (especially a knight) sitting between a major piece and your king.
+
+## How It Differs From Similar Tesuji
+
+In an <EntryLink id="tesuji/aki-ote" />, only the piece behind checks; in a double check, both do.
+
+## Related
+
+<EntryLink id="tesuji/aki-ote" />

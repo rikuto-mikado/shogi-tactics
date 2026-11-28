@@ -1,0 +1,64 @@
+## Overview
+
+The repeated pawn strike (*renda no fu*) drops pawns on the same file one after another, pulling an enemy piece forward one square at a time.
+
+## Basic Diagram
+
+<Board position="basic" ply={4} />
+
+Two pawn drops have pulled the gold from <Sq sq="5b" /> all the way to <Sq sq="5d" />.
+
+## Sequence and Explanation
+
+<Board position="basic">
+  <Ply n={1}>Drop a pawn on the gold's head.</Ply>
+  <Ply n={2}>The gold takes it.</Ply>
+  <Ply n={3}>Drop another pawn on its head.</Ply>
+  <Ply n={4}>The gold comes further forward.</Ply>
+  <Ply n={5}>A gold drop on <Sq sq="5b" />, where the gold used to be, gives check. The defending gold is now two squares away.</Ply>
+</Board>
+
+## Why It Works
+
+One strike only moves a piece one square. Repeating it drags the defender away from the king.
+
+## Conditions
+
+With nothing covering the squares around the king, the dropped gold is simply taken.
+
+<Board position="cx-no-tokins">
+  <Ply n={5}>The gold drop without the tokins.</Ply>
+  <Ply n={6}>The king takes it.</Ply>
+</Board>
+
+## Applied Examples
+
+### On the 4-file
+
+<Board position="ap-4">
+  <Ply n={4}>Two pawn drops pull the gold on the 4-file too.</Ply>
+</Board>
+
+### On the 6-file
+
+<Board position="ap-6">
+  <Ply n={4}>The same on the 6-file.</Ply>
+</Board>
+
+### A full-board example
+
+<Board position="ap-fullboard">
+  <Ply n={5}>The same sequence with both kings on the board (constructed for illustration).</Ply>
+</Board>
+
+## Defending Against It
+
+You don't have to take every pawn. Leaving the second one and reinforcing the king is a possible answer.
+
+## How It Differs From Similar Tesuji
+
+It is the <EntryLink id="tesuji/tataki-no-fu" /> used repeatedly.
+
+## Related
+
+<EntryLink id="tesuji/tataki-no-fu" />

@@ -1,0 +1,36 @@
+# Bulk batch (strategy hubs). Every line unsourced: TODO(verify).
+id: strategy/sankenbisha/tai-jikyusen
+category: strategy
+group: furibisha
+kind: hub
+parent: strategy/sankenbisha
+order: 2
+summary:
+  { ja: '居飛車が堅く囲ってから戦う作戦への対応です。', en: 'Answering Static Rook setups that castle strongly first.' }
+names:
+  ja: 対持久戦
+  kana: たいじきゅうせん
+  romaji: Tai-jikyusen
+  en: 'vs. Slow Games'
+  aliases:
+    ja: []
+    en: []
+difficulty: 2
+tags: [opening]
+related: [strategy/sankenbisha]
+chessAnalogy: none
+positions:
+  - id: order
+    from: { entry: strategy/sankenbisha, position: order, ply: 4 }
+    view: gote
+    name: { ja: '駒組みの手順', en: 'Move order' }
+    moves: ['3i4h', '8b3b', '5i6h', '5a6b', '6h7h', '6b7b', '4i5h', '7b8b', '8h7g', '7a7b']
+    verify: { kind: legal }
+  - id: formation
+    from: { position: order, ply: 10 }
+    view: gote
+  - id: plan-1
+    from: { position: order, ply: 10 }
+    view: gote
+sources: []
+status: review

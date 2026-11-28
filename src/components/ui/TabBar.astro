@@ -1,0 +1,66 @@
+---
+/**
+ * Phone navigation (CLAUDE.md §12): a bottom tab bar with the four categories and Saved —
+ * below 40rem the header keeps the site name, a search icon and the language switch. It
+ * slides away while scrolling down and returns on scroll up; it respects the safe area.
+ */
+import Icon from './Icon.astro';
+import { CATEGORIES, categoryUrl } from '../../lib/entries.ts';
+import { type Lang, t } from '../../i18n/utils.ts';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+// `build.format: 'file'` renders pages as /ja/castle.html; compare clean paths.
+const current = Astro.url.pathname.replace(/(?:\/index)?\.html$/, '').replace(/\/$/, '');
+---
+
+<nav class="tabbar" aria-label={t(lang, 'nav.tabbar')} data-tabbar data-pagefind-ignore>
+  <ul class="tabbar-list">
+    {CATEGORIES.map((c) => {
+      const url = categoryUrl(lang, c);
+      const active = current === url || current.startsWith(`${url}/`);
+      return (
+        <li>
+          <a href={url} class="tabbar-item" aria-current={active ? 'page' : undefined}>
+            <Icon name={c} />
+            <span class="tabbar-label">{t(lang, `nav.short.${c}`)}</span>
+          </a>
+        </li>
+      );
+    })}
+    <li>
+      <a href={`/${lang}/saved`} class="tabbar-item" aria-current={current === `/${lang}/saved` ? 'page' : undefined}>
+        <Icon name="saved" />
+        <span class="tabbar-label">{t(lang, 'saved.title')}</span>
+      </a>
+    </li>
+  </ul>
+</nav>
+
+<script>
+  // Hide on scroll down, show on scroll up (and near the top / bottom of the page).
+  const bar = document.querySelector<HTMLElement>('[data-tabbar]');
+  let lastY = window.scrollY;
+  let ticking = false;
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (ticking || !bar) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const y = window.scrollY;
+        const atEnd = window.innerHeight + y >= document.documentElement.scrollHeight - 4;
+        if (Math.abs(y - lastY) > 6) {
+          bar.toggleAttribute('data-hidden', y > lastY && y > 64 && !atEnd);
+          lastY = y;
+        }
+        ticking = false;
+      });
+    },
+    { passive: true },
+  );
+  // Never hide it while something in it has focus.
+  bar?.addEventListener('focusin', () => bar.removeAttribute('data-hidden'));
+</script>

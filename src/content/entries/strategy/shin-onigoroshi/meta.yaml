@@ -1,0 +1,52 @@
+# Bulk batch (surprise / single-page strategies). Every line unsourced: TODO(verify).
+id: strategy/shin-onigoroshi
+category: strategy
+group: surprise
+names:
+  ja: 新鬼殺し
+  kana: しんおにごろし
+  romaji: Shin onigoroshi
+  en: 'New Onigoroshi'
+  aliases:
+    ja: []
+    en: []
+difficulty: 2
+tags: [opening]
+related: [strategy/onigoroshi]
+chessAnalogy: none
+positions:
+  - id: order
+    sfen: 'lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1'
+    view: sente
+    moves: ['7g7f', '3c3d', '7f7e', '8c8d', '8i7g']
+    verify: { kind: legal }
+  - id: formation
+    from: { position: order, ply: 5 }
+    view: sente
+  - id: defense
+    from: { position: order, ply: 5 }
+    view: sente
+    moves: ['6a5b']
+    verify: { kind: legal }
+  - id: mistake-sente
+    from: { position: defense, ply: 1 }
+    view: sente
+    moves: ['7g8e', '8d8e']
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, piece: { square: '8e', is: p } }
+    annotations:
+      - ply: 1
+        kind: bad-move
+  - id: mistake-gote
+    from: { position: defense, ply: 0 }
+    view: sente
+    moves: ['2b6f', '6g6f']
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, piece: { square: '6f', is: P } }
+    annotations:
+      - ply: 1
+        kind: bad-move
+sources: []
+status: review

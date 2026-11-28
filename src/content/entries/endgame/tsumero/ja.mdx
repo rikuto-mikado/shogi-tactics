@@ -1,0 +1,42 @@
+## 概要
+
+<Term id="tsumero" />は「何もしなければ次に詰む」状態です。受ける手はあるので、相手は受けに一手を使わなければなりません。終盤で相手に詰めろをかけ続けると、相手は攻めに回る手番を失います。
+
+## パターン図
+
+<Board position="basic" ply={1} />
+
+垂れ歩で詰めろをかけた局面です（<EntryLink id="tesuji/tarefu" />の応用例と同じ）。歩を打つ前は、先手に5手以内の詰みはありません。
+
+## 手順
+
+<Board position="ignored">
+  <Ply n={1}>腹銀で3手の詰めろをかけます。</Ply>
+  <Ply n={2}>後手が受けずに別の手を指すと……</Ply>
+  <Ply n={5}>詰みです。</Ply>
+</Board>
+
+## 成立条件
+
+1. **相手が手を指さなければ詰む（王手の連続で詰ませられる）こと。**
+2. **受ける手が存在すること。** 受けがなければ<EntryLink id="endgame/hisshi" />です。
+
+<Board position="answered">
+  <Ply n={2}>玉を<Sq sq="4b" />へ逃がすと、3手以内の詰みはなくなります。</Ply>
+</Board>
+
+## パターンの変化
+
+### 受けのない詰めろ＝必至
+
+<Board position="var-hisshi" />
+
+どう受けても詰む場合は必至です（<EntryLink id="endgame/kyogeki" />）。
+
+## 防ぎ方
+
+詰めろをかけられたら、まず詰み筋を読み、玉を逃がす・駒を利かせる・攻め駒を取るなどで受けます。受ける代わりに相手玉を先に詰ませられるなら、それも答えです。
+
+## 関連
+
+<EntryLink id="endgame/hisshi" />、<EntryLink id="endgame/haragin" />

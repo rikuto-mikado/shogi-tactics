@@ -1,0 +1,79 @@
+# Bulk batch (D8/D12). Castle shape, build order and evolvesTo edges: TODO(verify). Breaks/defense found by solver search on constructed positions.
+id: castle/furibisha-anaguma
+category: castle
+group: furibisha
+names:
+  ja: 振り飛車穴熊
+  kana: ふりびしゃあなぐま
+  romaji: Furibisha-anaguma
+  en: 'Ranging Rook Anaguma'
+  aliases:
+    ja: []
+    en: []
+difficulty: 3
+tags: [king-safety, defense]
+related: [castle/anaguma]
+pairsWith: [strategy/shikenbisha]
+chessAnalogy: none
+positions:
+  # How to build it (one order; TODO(verify) against a source). Gote's moves are fillers.
+  - id: build
+    sfen: 'lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1'
+    moves:
+      [
+        '7g7f',
+        '3c3d',
+        '6g6f',
+        '8c8d',
+        '2h6h',
+        '7a6b',
+        '1i1h',
+        '5a4b',
+        '5i4h',
+        '4b3b',
+        '4h3h',
+        '6a5b',
+        '3h2h',
+        '5c5d',
+        '2h1i',
+        '9c9d',
+        '3i2h',
+        '1c1d',
+        '4i3i',
+        '4c4d',
+        '6i5h',
+      ]
+    verify: { kind: legal }
+    expect:
+      - { ply: 21, piece: { square: '1i', is: K } }
+    annotations:
+      - ply: 21
+        highlights: [{ square: '1i', style: focus }]
+  - id: completed
+    from: { position: build, ply: 21 }
+  # Strength: Gote's castle (shown at the bottom) against a dragon and pieces in hand.
+  - id: strength
+    sfen: 'kng5+R/ls2g4/pppp5/9/9/9/9/9/9 b GSN 1'
+    view: gote
+    expect:
+      - { ply: 0, noMateWithin: 7 }
+  # Break 1 (constructed, found by search).
+  - id: break-1
+    sfen: 'kng6/ls+R1g4/pppp5/N1N6/9/9/9/9/9 b SP 1'
+    view: gote
+    moves: ['7b8b', '7a8b', '9d8b+']
+    verify: { kind: mate, plies: 3, alternatives: allowed }
+  # Break 2 (constructed, found by search).
+  - id: break-2
+    sfen: 'kng6/ls2g4/pppp5/1N+B6/9/9/9/9/9 b GN 1'
+    view: gote
+    moves: ['8d9b+', '9a9b', N*8d, '9b9a', L*9b]
+    verify: { kind: mate, plies: 5, alternatives: allowed }
+  # Defense: one extra defender and the same attack no longer mates.
+  - id: defense
+    sfen: 'kng6/ls2g4/pppp5/gN+B6/9/9/9/9/9 b GN 1'
+    view: gote
+    expect:
+      - { ply: 0, noMateWithin: 5 }
+sources: []
+status: review

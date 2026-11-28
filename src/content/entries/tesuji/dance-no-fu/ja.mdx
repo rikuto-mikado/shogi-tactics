@@ -1,0 +1,64 @@
+## 概要
+
+歩を打って玉や守りの駒を一段上下させ、守りの形を崩す手筋です。
+
+## 基本図
+
+{/* NEEDS_CHECK(user): the exact meaning of ダンスの歩 in the literature; the boards below show pawn checks that pull the king up out of its castle. */}
+
+<Board position="basic" ply={2} />
+
+歩の王手で、<Sq sq="5a" />の玉が<Sq sq="5b" />へ引き出された局面です。
+
+## 手順と解説
+
+<Board position="basic">
+  <Ply n={1}>玉の頭に歩を打って王手をかけます。</Ply>
+  <Ply n={2}>玉が歩を取って一段上がりました。両隣の金から離れます。</Ply>
+  <Ply n={3}>玉がいた<Sq sq="5a" />に金を打って、後ろから王手をかけます。</Ply>
+</Board>
+
+## なぜ効くのか
+
+玉を一段動かすだけで、まわりの金銀との位置関係が変わり、守りが弱くなることがあります。
+
+## 成立条件
+
+引き出しすぎると、玉を広い場所へ逃がしてしまいます。
+
+<Board position="cx-too-far">
+  <Ply n={3}>もう一度歩を打って玉を引き出すと……</Ply>
+  <Ply n={4}>玉は中段に出て、この図では3手以内の詰みはありません。</Ply>
+</Board>
+
+## 応用例
+
+### ４筋で
+
+<Board position="ap-4">
+  <Ply n={3}>４筋でも、玉を引き出してから後ろに金を打てます。</Ply>
+</Board>
+
+### ６筋で
+
+<Board position="ap-6">
+  <Ply n={3}>６筋でも同じです。</Ply>
+</Board>
+
+### 盤全体の例
+
+<Board position="ap-fullboard">
+  <Ply n={3}>両方の玉がある盤で同じ手順です（説明用の局面）。</Ply>
+</Board>
+
+## 受け方
+
+歩を取らずに玉を横へ逃がすなど、玉を不用意に前へ出さない受けを考えます。
+
+## 似た手筋との違い
+
+<EntryLink id="tesuji/tataki-no-fu" />は守りの駒を引き出し、この手筋は玉そのものを動かします。
+
+## 関連
+
+<EntryLink id="tesuji/tataki-no-fu" />

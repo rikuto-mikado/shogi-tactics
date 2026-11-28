@@ -1,0 +1,67 @@
+# Bulk batch (strategy tree). Every line unsourced: TODO(verify).
+id: strategy/nakabisha/genshi-nakabisha
+category: strategy
+group: furibisha
+kind: line
+parent: strategy/nakabisha
+order: 12
+summary:
+  {
+    ja: '中央の歩と銀で素早く攻める中飛車です。',
+    en: 'A Central Rook that rushes with the central pawn and silver.{/* TODO(verify): characterisation needs a source.',
+  }
+names:
+  ja: 原始中飛車
+  kana: げんしなかびしゃ
+  romaji: Genshi nakabisha
+  en: 'Primitive Central Rook'
+  aliases:
+    ja: []
+    en: []
+difficulty: 3
+tags: [opening]
+features: [castle/mino-gakoi]
+chessAnalogy: none
+positions:
+  - id: start
+    from: { entry: strategy/nakabisha, position: order, ply: 0 }
+    view: sente
+  - id: main
+    from: { position: start, ply: 0 }
+    view: sente
+    name: { ja: '本線', en: 'Main line' }
+    moves: ['5g5f', '3c3d', '2h5h', '8c8d', '5f5e', '8d8e', '5h5f', '7a6b', '3i4h', '5a4b', '4h5g', '4b3b']
+    verify: { kind: legal }
+  - id: var-a
+    from: { position: main, ply: 10 }
+    view: sente
+    name: { ja: '変化A：端歩などで手を渡す', en: 'Variation A: a waiting pawn move' }
+    moves: ['9g9f', '9c9d']
+    verify: { kind: legal }
+  - id: mistake-sente
+    from: { position: main, ply: 8 }
+    view: sente
+    moves: ['5f8f', '8e8f', '8g8f']
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, piece: { square: '8f', is: p } }
+    annotations:
+      - ply: 1
+        kind: bad-move
+  - id: mistake-gote
+    from: { position: main, ply: 3 }
+    view: sente
+    moves: ['2b5e', '5f5e']
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, piece: { square: '5e', is: P } }
+    annotations:
+      - ply: 1
+        kind: bad-move
+  - id: endgame
+    from: { entry: castle/mino-gakoi, position: break-knight, ply: 0 }
+    view: gote
+    moves: [N*7d, '7c7d', '8f7d', '8b7a', G*8b]
+    verify: { kind: mate, plies: 5, alternatives: allowed }
+sources: []
+status: review

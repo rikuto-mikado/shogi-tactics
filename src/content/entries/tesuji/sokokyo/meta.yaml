@@ -1,0 +1,55 @@
+# Bulk batch (D10). Constructed positions; name and definition TODO(verify) against a source.
+id: tesuji/sokokyo
+category: tesuji
+group: lance
+names:
+  ja: 底香
+  kana: そこきょう
+  romaji: Sokokyo
+  en: 'Bottom Lance'
+  aliases:
+    ja: []
+    en: []
+difficulty: 2
+tags: [lance, drop, defense]
+related: [tesuji/sokofu]
+chessAnalogy: none
+positions:
+  - id: basic
+    sfen: 'k8/9/4+r4/9/9/9/9/7K1/5G3 b L 1'
+    moves: [L*5i, '5c5i', '4i5i']
+    verify: { kind: legal }
+    expect:
+      - { ply: 3, hand: { b: [R], w: [L] } }
+    annotations:
+      - ply: 1
+        arrows: [{ from: '5i', to: '5c', style: attack }]
+  - id: cx
+    sfen: 'k8/9/4+r4/9/9/9/9/7K1/5G3 b L 1'
+    moves: [L*5f, '5c5f']
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, hand: { w: [L] } }
+    annotations:
+      - ply: 1
+        kind: bad-move
+  - id: ap-left
+    sfen: '8k/9/4+r4/9/9/9/9/1K7/3G5 b L 1'
+    moves: [L*5i, '5c5i', '6i5i']
+    verify: { kind: legal }
+    expect:
+      - { ply: 3, hand: { b: [R], w: [L] } }
+  - id: ap-file3
+    sfen: 'k8/9/6+r2/9/9/9/9/8K/5G3 b L 1'
+    moves: [L*3i, '3c3i', '4i3i']
+    verify: { kind: legal }
+    expect:
+      - { ply: 3, hand: { b: [R], w: [L] } }
+  - id: ap-stays
+    sfen: 'k8/9/4+r4/9/9/9/9/7K1/5G3 b L 1'
+    moves: [L*5i, '5c9c']
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, empty: ['5c'] }
+sources: []
+status: review

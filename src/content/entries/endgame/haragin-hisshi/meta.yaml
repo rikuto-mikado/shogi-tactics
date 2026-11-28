@@ -1,0 +1,47 @@
+# Bulk batch. Name definition and usage: TODO(verify) against a source.
+id: endgame/haragin-hisshi
+category: endgame
+group: hisshi
+names:
+  ja: 腹銀の必至
+  kana: はらぎんのひっし
+  romaji: Haragin no hisshi
+  en: 'Belly Silver Hisshi'
+  aliases:
+    ja: []
+    en: []
+difficulty: 3
+tags: [silver, drop]
+related: [endgame/haragin]
+chessAnalogy: none
+positions:
+  # Hisshi: S*2b beside the king on 1b. Gote has no pieces in hand.
+  - id: basic
+    sfen: '7+P1/8k/7p1/9/9/9/9/9/9 b GS 1'
+    moves: [S*2b]
+    verify: { kind: hisshi, mateWithin: 3 }
+    annotations:
+      - ply: 1
+        highlights: [{ square: '1a', style: attack }, { square: '1c', style: attack }]
+  # Condition fails: without the pawn on 2c the king escapes there.
+  - id: cx-escape
+    sfen: '7+P1/8k/9/9/9/9/9/9/9 b GS 1'
+    moves: [S*2b, '1b2c']
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, noMateWithin: 3 }
+    annotations:
+      - ply: 1
+        kind: bad-move
+  # Variation: a gold behind instead of the tokin.
+  - id: var-gold
+    sfen: '7G1/8k/7p1/9/9/9/9/9/9 b GS 1'
+    moves: [S*2b]
+    verify: { kind: hisshi, mateWithin: 3 }
+  # Variation: a silver behind the king instead of the tokin.
+  - id: var-silver
+    sfen: '8S/8k/7p1/9/9/9/9/9/9 b GS 1'
+    moves: [S*2b]
+    verify: { kind: hisshi, mateWithin: 3 }
+sources: []
+status: review

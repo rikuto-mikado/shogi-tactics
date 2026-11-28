@@ -1,0 +1,212 @@
+---
+/**
+ * Base layout: <html lang>, hreflang alternates (CLAUDE.md §10.1), header with the four
+ * categories, search, same-page language switch, the Saved page link, skip link; on phones
+ * a bottom tab bar (TabBar). Dark only.
+ */
+import '../styles/global.css';
+import GlyphSprite from '../components/board/GlyphSprite.astro';
+import SiteSearch from '../components/ui/SiteSearch.astro';
+import TabBar from '../components/ui/TabBar.astro';
+import Icon from '../components/ui/Icon.astro';
+import Logo from '../components/ui/Logo.astro';
+import { CATEGORIES, categoryUrl } from '../lib/entries.ts';
+import { type Lang, otherLang, t } from '../i18n/utils.ts';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description?: string;
+  /** Path without the language prefix, e.g. "/tesuji/tarefu" ("" for the language home). */
+  path: string;
+  /** Hide the language switcher (e.g. when the other language has no such page). */
+  noAlternate?: boolean;
+  /** OGP image path, e.g. "/og/ja/endgame/atamakin.png" (defaults to the site image). */
+  ogImage?: string;
+  ogType?: 'website' | 'article';
+  /** Entry studio: the site header scrolls away (the board docks at the top) and the main column is wider. */
+  studio?: boolean;
+  /** The page draws pieces (boards, thumbnails): include the piece-glyph sprite once. */
+  pieces?: boolean;
+}
+const {
+  lang,
+  title,
+  description,
+  path,
+  noAlternate = false,
+  ogImage,
+  ogType = 'website',
+  studio = false,
+  pieces = false,
+} = Astro.props;
+const other = otherLang(lang);
+const site = Astro.site ?? new URL('https://example.com');
+const href = (l: Lang): string => new URL(`/${l}${path}`, site).href;
+const fullTitle = title === t(lang, 'site.name') ? title : `${title} | ${t(lang, 'site.name')}`;
+// `build.format: 'file'` renders pages as /ja/castle.html; compare clean paths.
+const current = Astro.url.pathname.replace(/(?:\/index)?\.html$/, '').replace(/\/$/, '');
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    {description && <meta name="description" content={description} />}
+    <link rel="canonical" href={href(lang)} />
+    {!noAlternate && (
+      <>
+        <link rel="alternate" hreflang="ja" href={href('ja')} />
+        <link rel="alternate" hreflang="en" href={href('en')} />
+        <link rel="alternate" hreflang="x-default" href={new URL('/', site).href} />
+      </>
+    )}
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={href(lang)} />
+    <meta property="og:site_name" content={t(lang, 'site.name')} />
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:image" content={new URL(ogImage ?? `/og/${lang}/site.png`, site).href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={lang === 'ja' ? 'ja_JP' : 'en_US'} />
+    <meta property="og:locale:alternate" content={lang === 'ja' ? 'en_US' : 'ja_JP'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <style is:inline>
+      @font-face {
+        font-family: 'ST Sans JP';
+        src: url('/fonts/st-sans-jp-400.woff2') format('woff2');
+        font-weight: 400;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: 'ST Sans JP';
+        src: url('/fonts/st-sans-jp-700.woff2') format('woff2');
+        font-weight: 700;
+        font-display: swap;
+      }
+    </style>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body class="flex min-h-dvh flex-col">
+    {pieces && <GlyphSprite />}
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-surface focus:p-2"
+    >
+      {t(lang, 'skip.toContent')}
+    </a>
+    <header class:list={['z-30 border-b border-border bg-bg/95 backdrop-blur', studio ? 'relative' : 'sticky top-0']}>
+      <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-4 gap-y-1 px-4 py-2">
+        <a
+          href={`/${lang}`}
+          class="inline-flex min-h-11 items-center gap-2 text-lg font-bold tracking-tight text-text no-underline"
+          data-pagefind-ignore
+        >
+          <Logo />
+          {t(lang, 'site.name')}
+        </a>
+        {/* Phones: the categories, search and saved live in the bottom tab bar (TabBar). */}
+        <nav aria-label={t(lang, 'nav.main')} class="hidden sm:block" data-pagefind-ignore>
+          <ul class="flex flex-wrap gap-x-1 text-sm">
+            {CATEGORIES.map((c) => {
+              const url = categoryUrl(lang, c);
+              const active = current === url || current.startsWith(`${url}/`);
+              return (
+                <li>
+                  <a
+                    href={url}
+                    class:list={[
+                      'inline-flex min-h-11 items-center rounded px-2 text-text no-underline hover:bg-surface-2',
+                      active && 'font-bold underline decoration-accent decoration-2 underline-offset-8',
+                    ]}
+                    aria-current={active ? 'page' : undefined}
+                  >
+                    {t(lang, `category.${c}`)}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+        <div class="ml-auto flex items-center gap-1" data-pagefind-ignore>
+          {/* Phones: an icon that opens the search sheet (a link to the search page without JS). */}
+          <a
+            href={`/${lang}/search`}
+            class="header-icon-btn sm:hidden"
+            data-search-toggle
+            aria-label={t(lang, 'nav.search')}
+            title={t(lang, 'nav.search')}
+          >
+            <Icon name="search" />
+          </a>
+          <SiteSearch lang={lang} />
+          {!noAlternate && (
+            <a
+              href={`/${other}${path}`}
+              hreflang={other}
+              lang={other}
+              class="inline-flex min-h-11 items-center rounded border border-border px-3 text-sm text-text no-underline hover:bg-surface-2"
+              aria-label={t(lang, 'lang.switchLabel')}
+            >
+              {t(lang, 'lang.switch')}
+            </a>
+          )}
+          <a
+            href={`/${lang}/saved`}
+            class="header-icon-btn hidden sm:inline-flex"
+            aria-label={t(lang, 'saved.title')}
+            title={t(lang, 'saved.title')}
+            aria-current={current === `/${lang}/saved` ? 'page' : undefined}
+          >
+            <Icon name="saved" />
+          </a>
+        </div>
+      </div>
+    </header>
+    <main
+      id="main"
+      class:list={[
+        'mx-auto w-full flex-1',
+        studio ? 'max-w-7xl px-0 pb-8 sm:px-4 lg:px-6 lg:pt-4' : 'max-w-6xl px-4 py-6',
+      ]}
+    >
+      <slot />
+    </main>
+    <TabBar lang={lang} />
+    <footer class="border-t border-border py-6 text-sm text-muted" data-pagefind-ignore>
+      <div class="mx-auto max-w-6xl px-4">
+        <p>{t(lang, 'footer.note')}</p>
+      </div>
+    </footer>
+    <script>
+      // Phones: the header's search icon opens the search sheet instead of leaving the page.
+      const toggle = document.querySelector<HTMLAnchorElement>('[data-search-toggle]');
+      const form = document.getElementById('site-search');
+      if (toggle && form) {
+        toggle.setAttribute('role', 'button');
+        toggle.setAttribute('aria-controls', 'site-search');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.addEventListener('click', (e) => {
+          e.preventDefault();
+          const open = !form.hasAttribute('data-open');
+          form.toggleAttribute('data-open', open);
+          toggle.setAttribute('aria-expanded', String(open));
+          if (open) form.querySelector('input')?.focus();
+        });
+        const close = (): void => {
+          form.removeAttribute('data-open');
+          toggle.setAttribute('aria-expanded', 'false');
+          toggle.focus();
+        };
+        form.querySelector('[data-search-close]')?.addEventListener('click', close);
+        form.addEventListener('keydown', (e) => {
+          // The combobox handles Esc first (closing its suggestions); a second Esc closes the sheet.
+          if (e.key === 'Escape' && !e.defaultPrevented && form.hasAttribute('data-open')) close();
+        });
+      }
+    </script>
+  </body>
+</html>

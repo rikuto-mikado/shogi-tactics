@@ -1,0 +1,55 @@
+# Bulk batch (D10). Constructed positions; name and definition TODO(verify) against a source.
+id: tesuji/kinzoko-no-fu
+category: tesuji
+group: pawn
+names:
+  ja: 金底の歩
+  kana: きんぞこのふ
+  romaji: Kinzoko no fu
+  en: 'Pawn Under the Gold'
+  aliases:
+    ja: []
+    en: []
+difficulty: 2
+tags: [pawn-drop, defense]
+related: [tesuji/sokofu]
+chessAnalogy: none
+positions:
+  - id: basic
+    sfen: '4k4/9/9/9/9/9/9/5GSK1/1+r7 b P 1'
+    moves: [P*4i, '8i4i', '4h4i']
+    verify: { kind: legal }
+    expect:
+      - { ply: 3, hand: { b: [R], w: [P] } }
+    annotations:
+      - ply: 1
+        highlights: [{ square: '4i', style: focus }, { square: '4h', style: focus }]
+  - id: cx-not-under
+    sfen: '4k4/9/9/9/9/9/9/5GSK1/1+r7 b P 1'
+    moves: [P*5i, '8i5i']
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, hand: { w: [P] } }
+    annotations:
+      - ply: 1
+        kind: bad-move
+  - id: ap-corner
+    sfen: '4k4/9/9/9/9/9/9/6SGK/1+r7 b P 1'
+    moves: [P*2i, '8i2i', '2h2i']
+    verify: { kind: legal }
+    expect:
+      - { ply: 3, hand: { b: [R], w: [P] } }
+  - id: ap-left
+    sfen: '4k4/9/9/9/9/9/9/1KSG5/7+r1 b P 1'
+    moves: [P*6i, '2i6i', '6h6i']
+    verify: { kind: legal }
+    expect:
+      - { ply: 3, hand: { b: [R], w: [P] } }
+  - id: ap-center
+    sfen: '4k4/9/9/9/9/9/9/4GK3/+r8 b P 1'
+    moves: [P*5i, '9i5i', '5h5i']
+    verify: { kind: legal }
+    expect:
+      - { ply: 3, hand: { b: [R], w: [P] } }
+sources: []
+status: review

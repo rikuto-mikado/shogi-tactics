@@ -1,0 +1,88 @@
+# Bulk batch (strategy tree). Every line unsourced: TODO(verify).
+id: strategy/nakabisha/tsuno-gin-nakabisha
+category: strategy
+group: furibisha
+kind: line
+parent: strategy/nakabisha
+order: 13
+summary:
+  {
+    ja: '銀を<Sq sq="6g" />と<Sq sq="4g" />に構える中飛車です。',
+    en: 'A Central Rook with silvers on <Sq sq="6g" /> and <Sq sq="4g" />.',
+  }
+names:
+  ja: ツノ銀中飛車
+  kana: つのぎんなかびしゃ
+  romaji: Tsunogin nakabisha
+  en: 'Horned Silver Central Rook'
+  aliases:
+    ja: []
+    en: []
+difficulty: 3
+tags: [opening]
+features: [castle/mino-gakoi]
+chessAnalogy: none
+positions:
+  - id: start
+    from: { entry: strategy/nakabisha, position: order, ply: 0 }
+    view: sente
+  - id: main
+    from: { position: start, ply: 0 }
+    view: sente
+    name: { ja: '本線', en: 'Main line' }
+    moves:
+      [
+        '7g7f',
+        '3c3d',
+        '5g5f',
+        '8c8d',
+        '2h5h',
+        '8d8e',
+        '8h7g',
+        '7a6b',
+        '7i6h',
+        '5a4b',
+        '6g6f',
+        '4b3b',
+        '3i4h',
+        '6a5b',
+        '6h6g',
+        '9c9d',
+        '4g4f',
+        '1c1d',
+        '4h4g',
+      ]
+    verify: { kind: legal }
+  - id: var-a
+    from: { position: main, ply: 17 }
+    view: sente
+    name: { ja: '変化A：端歩などで手を渡す', en: 'Variation A: a waiting pawn move' }
+    moves: ['9d9e', '9g9f']
+    verify: { kind: legal }
+  - id: mistake-sente
+    from: { position: main, ply: 2 }
+    view: sente
+    moves: ['8h5e', '2b5e']
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, piece: { square: '5e', is: b } }
+    annotations:
+      - ply: 1
+        kind: bad-move
+  - id: mistake-gote
+    from: { position: main, ply: 3 }
+    view: sente
+    moves: ['3a3b', '8h2b+']
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, piece: { square: '2b', is: +B } }
+    annotations:
+      - ply: 1
+        kind: bad-move
+  - id: endgame
+    from: { entry: castle/mino-gakoi, position: break-knight, ply: 0 }
+    view: gote
+    moves: [N*7d, '7c7d', '8f7d', '8b7a', G*8b]
+    verify: { kind: mate, plies: 5, alternatives: allowed }
+sources: []
+status: review

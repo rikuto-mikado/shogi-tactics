@@ -1,0 +1,395 @@
+/* Board viewer styles (CLAUDE.md §9). Colours from tokens.css only. */
+.board-figure {
+  margin: var(--space-6) 0;
+}
+.board-viewer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-width: 32rem;
+}
+.board-focus {
+  border-radius: var(--radius-md);
+}
+.board-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-1);
+}
+.shogi-board {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+}
+.shogi-board .board-bg {
+  fill: var(--board-bg);
+}
+.shogi-board .grid {
+  stroke: var(--board-line);
+  stroke-width: 0.7;
+}
+/* the outer frame is heavier than the inner grid (§9.1) */
+.shogi-board .edge {
+  stroke: var(--board-edge);
+  stroke-width: 2.6;
+  stroke-linecap: square;
+}
+.shogi-board .edge-cut {
+  stroke: var(--board-line);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 3;
+}
+.shogi-board .star {
+  fill: var(--board-star);
+}
+.shogi-board .coords text {
+  fill: var(--board-coords);
+  font-size: 11px;
+  font-family: var(--font-sans);
+}
+/* pieces (Piece.tsx) — shared by the board, piece stands, ghost and chooser */
+.piece .piece-body {
+  fill: var(--piece-bg);
+  stroke: var(--piece-edge);
+  stroke-width: 0.9;
+  stroke-linejoin: round;
+}
+.piece .piece-shadow {
+  fill: var(--piece-shadow);
+}
+.piece .piece-glyph {
+  fill: var(--piece-text);
+}
+.piece .piece-letter {
+  fill: var(--piece-text);
+  font-family: var(--font-sans);
+  font-weight: 700;
+}
+.piece .piece-sublabel {
+  fill: var(--piece-text);
+  font-family: var(--font-sans);
+  font-size: 7px;
+  font-weight: 700;
+  opacity: 0.85;
+}
+.piece.promoted .piece-glyph,
+.piece.promoted .piece-letter,
+.piece.promoted .piece-sublabel {
+  fill: var(--piece-promoted);
+}
+/* move animation (§9.1): slide from the origin square, or settle in for a drop */
+.piece-slide {
+  animation: piece-slide 170ms cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+.piece-drop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: piece-drop 170ms ease-out;
+}
+@keyframes piece-slide {
+  from {
+    transform: translate(var(--sx, 0), var(--sy, 0));
+  }
+}
+@keyframes piece-drop {
+  from {
+    opacity: 0;
+    transform: scale(1.18);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .piece-slide,
+  .piece-drop {
+    animation: none;
+  }
+}
+.piece-icon {
+  display: block;
+  width: 2.125rem;
+  height: auto;
+  overflow: visible;
+}
+.shogi-board .last-move {
+  fill: var(--last-move);
+}
+.shogi-board .hl {
+  fill: none;
+  stroke-width: 2.5;
+}
+.shogi-board .hl-target {
+  stroke: var(--hl-target);
+}
+.shogi-board .hl-attack {
+  stroke: var(--hl-attack);
+  stroke-width: 1.5;
+}
+.shogi-board .hatch-line {
+  stroke: var(--hl-attack);
+  stroke-width: 1.5;
+  opacity: 0.45;
+}
+.shogi-board .hl-escape {
+  stroke: var(--hl-escape);
+  stroke-dasharray: 5 3;
+}
+.shogi-board .hl-weak line {
+  stroke: var(--hl-weak);
+  stroke-width: 2.5;
+}
+.shogi-board .hl-focus {
+  stroke: var(--hl-focus);
+  stroke-width: 3;
+}
+.shogi-board .arrow {
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  opacity: 0.85;
+}
+.shogi-board .arrow-move {
+  stroke: var(--arrow-move);
+  fill: var(--arrow-move);
+}
+.shogi-board .arrow-attack {
+  stroke: var(--arrow-attack);
+  fill: var(--arrow-attack);
+  stroke-width: 4.5;
+}
+.shogi-board .arrow-threat {
+  stroke: var(--arrow-threat);
+  fill: var(--arrow-threat);
+  stroke-dasharray: 6 4;
+}
+.shogi-board .arrow-alternative {
+  stroke: var(--arrow-alternative);
+  fill: var(--arrow-alternative);
+  stroke-dasharray: 1 5;
+}
+.shogi-board .arrowhead {
+  stroke: none;
+  stroke-dasharray: none;
+}
+
+/* hands */
+.board-hand {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.25rem;
+  padding: var(--space-1) var(--space-2);
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+}
+.hand-side {
+  font-weight: 600;
+  color: var(--color-text-muted);
+  display: inline-flex;
+  gap: 0.25em;
+}
+.hand-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hand-item {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 0.05em;
+}
+.hand-count {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  align-self: flex-end;
+}
+
+/* controls: 44px tap targets (§9.3) */
+.board-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+}
+.board-controls button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--text-base);
+  cursor: pointer;
+}
+.board-controls button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.board-controls button[aria-pressed='true'] {
+  background: var(--color-surface-2);
+  border-color: var(--color-text-muted);
+}
+.controls-spacer {
+  flex: 1;
+}
+.ply-counter {
+  min-width: 3.5em;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+.move-list ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.move-list button {
+  min-height: 44px;
+  padding: 0 var(--space-2);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+.move-list button[aria-current='step'] {
+  border-color: var(--color-accent);
+  background: var(--color-surface-2);
+  font-weight: 700;
+}
+.move-number {
+  margin-right: 0.25em;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+  font-weight: 400;
+}
+.board-from {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+.board-from a {
+  text-decoration: underline;
+}
+.board-caption {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+/* per-ply notes (from <Ply>) */
+.ply-notes {
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ply-note {
+  border-left: 3px solid var(--color-border);
+  padding: var(--space-1) var(--space-3);
+  margin: var(--space-1) 0;
+}
+.ply-note[aria-current='step'] {
+  border-left-color: var(--color-accent);
+  border-left-width: 5px;
+  background: var(--color-surface-2);
+}
+.ply-note-label {
+  font-weight: 700;
+  font-size: var(--text-sm);
+  margin-right: 0.5em;
+}
+
+/* Side-by-side hands on wide screens, stacked on phones (§9.4). */
+@media (min-width: 40rem) {
+  .board-viewer {
+    max-width: 40rem;
+  }
+  .board-layout {
+    grid-template-columns: 6.5rem 1fr 6.5rem;
+    align-items: stretch;
+  }
+  .board-hand-slot.top {
+    align-self: start;
+  }
+  .board-hand-slot.bottom {
+    align-self: end;
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .board-layout .shogi-board {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .board-hand {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .hand-list {
+    flex-direction: column;
+    gap: 0;
+  }
+}
+/* thumbnails (ThumbSvg): intrinsic whole-pixel size, constant 1px crisp grid, real pieces (§9.1) */
+.board-thumb {
+  width: 100%;
+}
+.thumb-board {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+.thumb-bg {
+  fill: var(--board-bg);
+}
+.thumb-grid line {
+  stroke: var(--thumb-line);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.thumb-board .last-move {
+  fill: var(--last-move);
+}
+
+/* influence overlay: Sente = square badge bottom-right, Gote = round badge top-left (shape, not just colour) */
+.shogi-board .inf-b {
+  fill: var(--inf-b-bg);
+  stroke: var(--inf-b-fg);
+  stroke-width: 0.8;
+}
+.shogi-board .inf-w {
+  fill: var(--inf-w-bg);
+  stroke: var(--inf-w-fg);
+  stroke-width: 0.8;
+}
+.shogi-board .inf-text-b,
+.shogi-board .inf-text-w {
+  font-family: var(--font-sans);
+  font-size: 9.5px;
+  font-weight: 700;
+}
+.shogi-board .inf-text-b {
+  fill: var(--inf-b-fg);
+}
+.shogi-board .inf-text-w {
+  fill: var(--inf-w-fg);
+}
+.board-tools button {
+  font-size: var(--text-sm);
+}
+.board-status {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  overflow-wrap: anywhere;
+}

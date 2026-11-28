@@ -1,0 +1,46 @@
+# Bulk batch. Name definition and usage: TODO(verify) against a source.
+id: endgame/hashigyoku-hisshi
+category: endgame
+group: hisshi
+names:
+  ja: 端玉の必至
+  kana: はしぎょくのひっし
+  romaji: Hashigyoku no hisshi
+  en: 'Edge King Hisshi'
+  aliases:
+    ja: []
+    en: []
+difficulty: 3
+tags: [pawn-drop, edge-attack]
+chessAnalogy: none
+positions:
+  # Edge pawn: P*1c against the king in the corner. Gote has no pieces in hand.
+  - id: basic
+    sfen: '8k/6S2/9/9/9/9/9/9/9 b GP 1'
+    moves: [P*1c]
+    verify: { kind: hisshi, mateWithin: 3 }
+    annotations:
+      - ply: 1
+        highlights: [{ square: '1b', style: target }]
+  # Condition fails: without the silver, the king escapes to 2b.
+  - id: cx-no-silver
+    sfen: '8k/9/9/9/9/9/9/9/9 b GP 1'
+    moves: [P*1c, '1a2b']
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, noMateWithin: 3 }
+    annotations:
+      - ply: 1
+        kind: bad-move
+  # Variation: the king on 1b, the pawn one rank further back.
+  - id: var-1b
+    sfen: '9/8k/6S2/9/9/9/9/9/9 b GP 1'
+    moves: [P*1d]
+    verify: { kind: hisshi, mateWithin: 5 }
+  # Variation: the king hemmed in by its own gold.
+  - id: var-gold
+    sfen: '7gk/9/7+P1/9/9/9/9/9/9 b GP 1'
+    moves: [P*1c]
+    verify: { kind: hisshi, mateWithin: 3 }
+sources: []
+status: review

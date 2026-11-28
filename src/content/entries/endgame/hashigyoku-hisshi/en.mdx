@@ -1,0 +1,48 @@
+## Overview
+
+Edge King Hisshi covers <Term id="hisshi" /> made with a pawn dropped on the edge file against a king on the edge. As the proverb *hashigyoku ni wa hashifu* ("against an edge king, an edge pawn") suggests, a king on the edge has few escapes and a single pawn can finish it.
+
+{/* TODO(verify): the proverb's wording and the name, against a source. */}
+
+## Pattern Diagram
+
+<Board position="basic" ply={1} />
+
+A pawn has been dropped on <Sq sq="1c" /> against Gote's king on <Sq sq="1a" />. Gote has no pieces in hand.
+
+## Sequence
+
+<Board position="basic">
+  <Ply n={1}>Drop the pawn on the edge. Next, a gold on <Sq sq="1b" /> (or the pawn promoting there) is mate, and Gote has no defense (checked by the solver).</Ply>
+</Board>
+
+## Conditions
+
+1. **The squares beside the king are covered.** Here the silver on <Sq sq="3b" /> covers <Sq sq="2a" />, and the follow-up covers <Sq sq="2b" />.
+
+<Board position="cx-no-silver">
+  <Ply n={1}>The same pawn drop without the silver.</Ply>
+  <Ply n={2}>The king runs to <Sq sq="2b" />. There is no mate within three moves here.</Ply>
+</Board>
+
+## Variations of the Pattern
+
+### Hemmed in by its own gold
+
+<Board position="var-gold" />
+
+Gote's own gold sits on <Sq sq="2a" />, and the tokin on <Sq sq="2c" /> covers <Sq sq="2b" />. <Move usi="P*1c" /> is hisshi here too.
+
+### A king on the second rank
+
+<Board position="var-1b" />
+
+With the king on <Sq sq="1b" />, the pawn goes one rank further back, on <Sq sq="1d" />.
+
+## How to Prevent It
+
+Get an edge king out to open space early, or keep your own pieces covering the edge file.
+
+## Related
+
+<EntryLink id="endgame/hisshi" />

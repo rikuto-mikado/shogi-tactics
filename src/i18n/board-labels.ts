@@ -1,0 +1,31 @@
+import type { BoardLabels } from '../components/board/types.ts';
+import { type Lang, t } from './utils.ts';
+
+export const boardLabels = (lang: Lang): BoardLabels => ({
+  board: t(lang, 'board.label'),
+  first: t(lang, 'board.first'),
+  prev: t(lang, 'board.prev'),
+  next: t(lang, 'board.next'),
+  last: t(lang, 'board.last'),
+  flip: t(lang, 'board.flip'),
+  coords: t(lang, 'board.coords'),
+  pieceStyle: t(lang, 'board.pieceStyle'),
+  moves: t(lang, 'board.moves'),
+  start: t(lang, 'board.start'),
+  hand: t(lang, 'board.hand'),
+  handNone: t(lang, 'board.handNone'),
+  handRest: t(lang, 'board.handRest'),
+  sente: t(lang, 'board.sente'),
+  gote: t(lang, 'board.gote'),
+  keyboardHint: t(lang, 'board.keyboardHint'),
+  continues: t(lang, 'board.continues'),
+  badMove: t(lang, 'board.badMove'),
+  tools: t(lang, 'board.tools'),
+  influence: t(lang, 'board.influence'),
+  influenceLegend: t(lang, 'board.influenceLegend'),
+  copySfen: t(lang, 'board.copySfen'),
+  copied: t(lang, 'board.copied'),
+  saveSvg: t(lang, 'board.saveSvg'),
+  savePng: t(lang, 'board.savePng'),
+  exportFailed: t(lang, 'board.exportFailed'),
+});

@@ -1,0 +1,66 @@
+## Overview
+
+The bottom pawn (*sokofu*) is a pawn dropped on your own back rank (rank i for Sente) to stop a sideways attack, typically from a dragon.
+
+## Basic Diagram
+
+<Board position="basic" ply={1} />
+
+Gote's dragon on rank i is eyeing the gold on <Sq sq="4i" />. Sente drops a pawn on <Sq sq="5i" />.
+
+## Sequence and Explanation
+
+<Board position="basic">
+  <Ply n={1}>A pawn on the back rank blocks the dragon's sideways line.</Ply>
+  <Ply n={2}>If the dragon takes it...</Ply>
+  <Ply n={3}>...the gold takes the dragon: a pawn for a dragon.</Ply>
+</Board>
+
+## Why It Works
+
+- A pawn on the back rank can't be struck from the front by a pawn, and if it's taken from the side, the gold behind it recaptures.
+- One cheap pawn blocks the dragon's whole line.
+
+## Conditions
+
+Above the back rank, the pawn does not stop the dragon.
+
+<Board position="cx-wrong-rank">
+  <Ply n={1}>The pawn goes on rank h by mistake.</Ply>
+  <Ply n={2}>The dragon slides along rank i and takes the gold.</Ply>
+</Board>
+
+## Applied Examples
+
+### On the other side
+
+<Board position="ap-left">
+  <Ply n={1}>The same idea on the left.</Ply>
+  <Ply n={3}>The dragon is won back.</Ply>
+</Board>
+
+### Blocking a check
+
+<Board position="ap-block-check">
+  <Ply n={1}>Against the dragon's check, drop the pawn next to the king.</Ply>
+  <Ply n={3}>If the dragon takes it, the gold recaptures.</Ply>
+</Board>
+
+### An unsupported bottom pawn
+
+<Board position="ap-far">
+  <Ply n={1}>Dropped on <Sq sq="6i" />, away from the gold...</Ply>
+  <Ply n={2}>...the dragon takes it for free. Put the bottom pawn where it is supported.</Ply>
+</Board>
+
+## Defending Against It
+
+A bottom pawn is hard to break head-on, so the attacker looks elsewhere or goes after the gold that supports it.
+
+## How It Differs From Similar Tesuji
+
+The <EntryLink id="tesuji/kinzoko-no-fu" /> is a bottom pawn directly under a gold, a shape known for being especially solid.
+
+## Related
+
+<EntryLink id="tesuji/kinzoko-no-fu" />

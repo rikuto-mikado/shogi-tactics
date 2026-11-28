@@ -1,0 +1,48 @@
+## Overview
+
+Pincer Attack (*kyogeki*) means attacking the king from both sides so it has nowhere to run. One side is sealed, typically by a major piece, while a piece in hand closes in from the other.
+
+{/* TODO(verify): the name's definition and usage against a source. */}
+
+## Pattern Diagram
+
+<Board position="basic" ply={1} />
+
+The dragon has moved to <Sq sq="9b" />, sealing rank b. Sente has a gold in hand; Gote has nothing.
+
+## Sequence
+
+<Board position="basic">
+  <Ply n={1}>Bring the dragon to the second rank. It isn't check, but the king can't come down and can't stop the gold drop next (hisshi, checked by the solver).</Ply>
+</Board>
+
+## Conditions
+
+1. **There is a piece sealing one side and another closing in from the other.**
+2. **The sealing piece is on the right rank.**
+
+<Board position="cx-no-gold">
+  <Ply n={1}>With nothing in hand, the dragon alone isn't enough.</Ply>
+  <Ply n={2}>There is no mate within three moves here.</Ply>
+</Board>
+
+<Board position="cx-wrong-rank">
+  <Ply n={1}>On the third rank, the dragon leaves rank b open.</Ply>
+  <Ply n={2}>The king steps to <Sq sq="5b" />. There is no mate within three moves here.</Ply>
+</Board>
+
+## Variations of the Pattern
+
+### A tokin and a piece in hand
+
+<Board position="var-tokin" />
+
+Moving the tokin to <Sq sq="6c" /> blocks the king's way forward and threatens a gold drop: hisshi.
+
+## How to Prevent It
+
+Get the king toward the center or open space before both sides are sealed.
+
+## Related
+
+<EntryLink id="endgame/hisshi" />, <EntryLink id="endgame/shibari" />

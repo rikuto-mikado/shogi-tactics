@@ -1,0 +1,35 @@
+# Bulk batch (strategy hubs). Every line unsourced: TODO(verify).
+id: strategy/bogin
+category: strategy
+group: ibisha
+kind: hub
+names:
+  ja: 棒銀
+  kana: ぼうぎん
+  romaji: Bogin
+  en: 'Climbing Silver'
+  aliases:
+    ja: []
+    en: []
+difficulty: 2
+tags: [opening]
+related: [strategy/shikenbisha/tai-bogin]
+chessAnalogy: none
+positions:
+  - id: order
+    sfen: 'lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1'
+    view: sente
+    name: { ja: '駒組みの手順', en: 'Move order' }
+    moves: ['2g2f', '3c3d', '2f2e', '2b3c', '3i3h', '8b4b', '3h2g', '5a6b', '2g2f', '6b7b', '2f1e', '7b8b']
+    verify: { kind: legal }
+  - id: formation
+    from: { position: order, ply: 12 }
+    view: sente
+  - id: plan-1
+    from: { position: order, ply: 6 }
+    view: sente
+  - id: plan-2
+    from: { position: order, ply: 12 }
+    view: sente
+sources: []
+status: review

@@ -1,0 +1,82 @@
+# Bulk batch (D8/D12). Castle shape, build order and evolvesTo edges: TODO(verify). Breaks/defense found by solver search on constructed positions.
+id: castle/diamond-mino
+category: castle
+group: furibisha
+names:
+  ja: ダイヤモンド美濃
+  kana: だいやもんどみの
+  romaji: Daiyamondo-mino
+  en: 'Diamond Mino'
+  aliases:
+    ja: []
+    en: []
+difficulty: 3
+tags: [king-safety, defense]
+related: [castle/mino-gakoi]
+chessAnalogy: none
+positions:
+  # How to build it (one order; TODO(verify) against a source). Gote's moves are fillers.
+  - id: build
+    sfen: 'lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1'
+    moves:
+      [
+        '7g7f',
+        '3c3d',
+        '6g6f',
+        '8c8d',
+        '4g4f',
+        '7a6b',
+        '2h6h',
+        '5a4b',
+        '6i5h',
+        '4b3b',
+        '3i3h',
+        '6a5b',
+        '7i7h',
+        '5c5d',
+        '7h6g',
+        '9c9d',
+        '6g5f',
+        '1c1d',
+        '5f4g',
+        '4c4d',
+        '5i4h',
+        '9d9e',
+        '4h3i',
+        '1d1e',
+        '3i2h',
+      ]
+    verify: { kind: legal }
+    expect:
+      - { ply: 25, piece: { square: '2h', is: K } }
+    annotations:
+      - ply: 25
+        highlights: [{ square: '2h', style: focus }]
+  - id: completed
+    from: { position: build, ply: 25 }
+  # Strength: Gote's castle (shown at the bottom) against a dragon and pieces in hand.
+  - id: strength
+    sfen: 'ln1g4+R/1ks1g4/ppps5/3p5/9/9/9/9/9 b GSN 1'
+    view: gote
+    expect:
+      - { ply: 0, noMateWithin: 7 }
+  # Break 1 (constructed, found by search).
+  - id: break-1
+    sfen: 'ln1g5/1ks+Rg4/ppps5/G2p5/1+P7/9/9/9/9 b BG 1'
+    view: gote
+    moves: ['9d8c', '8b8c', P*8d, '8c8b', G*8c]
+    verify: { kind: mate, plies: 5, alternatives: allowed }
+  # Break 2 (constructed, found by search).
+  - id: break-2
+    sfen: 'ln1g5/1ksBg4/ppps5/3p1+B3/9/9/9/9/9 b GSN 1'
+    view: gote
+    moves: [S*7a, '6a7a', '6b7a+', '8b9b', G*8b]
+    verify: { kind: mate, plies: 5, alternatives: allowed }
+  # Defense: one extra defender and the same attack no longer mates.
+  - id: defense
+    sfen: 'ln1g5/sks+Rg4/ppps5/G2p5/1+P7/9/9/9/9 b BG 1'
+    view: gote
+    expect:
+      - { ply: 0, noMateWithin: 5 }
+sources: []
+status: review

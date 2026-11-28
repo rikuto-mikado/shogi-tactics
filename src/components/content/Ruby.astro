@@ -1,0 +1,14 @@
+---
+interface Props {
+  base: string;
+  text: string;
+}
+const { base, text } = Astro.props;
+---
+
+<ruby>
+  {base}
+  <rp>（</rp>
+  <rt>{text}</rt>
+  <rp>）</rp>
+</ruby>

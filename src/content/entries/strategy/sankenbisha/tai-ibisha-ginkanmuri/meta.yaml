@@ -1,0 +1,64 @@
+# Bulk batch (strategy tree). Every line unsourced: TODO(verify).
+id: strategy/sankenbisha/tai-ibisha-ginkanmuri
+category: strategy
+group: furibisha
+kind: matchup
+parent: strategy/sankenbisha/tai-jikyusen
+order: 3
+summary: { ja: '三間飛車と居飛車の銀冠の持久戦です。', en: 'Third File Rook against a Static Rook Silver Crown.' }
+names:
+  ja: 対居飛車銀冠
+  kana: たいいびしゃぎんかんむり
+  romaji: Tai-ibisha-ginkanmuri
+  en: 'vs. Static Rook Silver Crown'
+  aliases:
+    ja: []
+    en: []
+difficulty: 3
+tags: [opening]
+opponents: [castle/ginkanmuri]
+features: [castle/mino-gakoi]
+chessAnalogy: none
+positions:
+  - id: start
+    from: { entry: strategy/sankenbisha/tai-jikyusen, position: order, ply: 10 }
+    view: gote
+  - id: main
+    from: { position: start, ply: 0 }
+    view: gote
+    name: { ja: '本線', en: 'Main line' }
+    moves: ['7h8h', '4a5b', '7i7h', '6c6d', '8g8f', '9c9d', '7h8g', '1c1d', '9g9f', '9d9e']
+    verify: { kind: legal }
+  - id: var-a
+    from: { position: main, ply: 6 }
+    view: gote
+    name: { ja: '変化A：端歩などで手を渡す', en: 'Variation A: a waiting pawn move' }
+    moves: ['9g9f', '1c1d']
+    verify: { kind: legal }
+  - id: mistake-sente
+    from: { position: main, ply: 10 }
+    view: gote
+    moves: ['8g9h', '9e9f']
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, piece: { square: '9f', is: p } }
+    annotations:
+      - ply: 1
+        kind: bad-move
+  - id: mistake-gote
+    from: { position: main, ply: 1 }
+    view: gote
+    moves: ['2a3c', '7g4d']
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, piece: { square: '4d', is: B } }
+    annotations:
+      - ply: 1
+        kind: bad-move
+  - id: endgame
+    from: { entry: castle/mino-gakoi, position: break-knight, ply: 0 }
+    view: gote
+    moves: [N*7d, '7c7d', '8f7d', '8b7a', G*8b]
+    verify: { kind: mate, plies: 5, alternatives: allowed }
+sources: []
+status: review

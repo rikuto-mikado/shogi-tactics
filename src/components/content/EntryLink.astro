@@ -1,0 +1,16 @@
+---
+/** <EntryLink id="castle/mino-gakoi" /> — title + URL in the current language. */
+import { getEntry } from 'astro:content';
+import { entryTitle, entryUrl } from '../../lib/entries.ts';
+
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+const lang = Astro.locals.entry?.lang ?? 'ja';
+const target = await getEntry('entryMeta', id);
+if (!target) throw new Error(`<EntryLink id="${id}"> does not exist`);
+const hasSlot = Astro.slots.has('default');
+---
+
+<a href={entryUrl(lang, id)}>{hasSlot ? <slot /> : entryTitle(target.data, lang)}</a>

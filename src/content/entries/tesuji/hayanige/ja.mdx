@@ -1,0 +1,61 @@
+## 概要
+
+相手の攻めが届く前に、玉を安全な場所へ逃がしておく手筋です。格言「玉の早逃げ八手の得」で知られています。
+
+## 基本図
+
+<Board position="basic" ply={1} />
+
+後手のと金と持ち駒の金で、先手玉に詰めろがかかっています。先手は玉を<Sq sq="2h" />へ逃がしました。
+
+## 手順と解説
+
+<Board position="basic">
+  <Ply n={1}>王手をかけられる前に玉を逃がします。これで詰めろが消えました（後手に3手以内の詰みはありません）。</Ply>
+</Board>
+
+{/* TODO(verify): the proverb's wording against a source. */}
+
+## なぜ効くのか
+
+詰めろを受けるのに、守りの駒を足すより玉を動かすほうが早いことがあります。早めに逃げておくと、相手は攻めをやり直さなければなりません。
+
+## 成立条件
+
+玉を動かさずに別の手を指すと、詰まされます。
+
+<Board position="cx">
+  <Ply n={1}>端歩を突いて、玉を逃がしませんでした。</Ply>
+</Board>
+
+## 応用例
+
+### 反対側で
+
+<Board position="ap-mirror">
+  <Ply n={1}>反対側の玉でも同じです。</Ply>
+</Board>
+
+### 馬で守る場合と比べる
+
+<Board position="ap-horse">
+  <Ply n={1}>玉を逃がす代わりに馬を引いて守る方法もあります（<EntryLink id="tesuji/uma-jijin-biki" />）。</Ply>
+</Board>
+
+### 盤全体の例
+
+<Board position="ap-fullboard">
+  <Ply n={1}>盤全体の例です（説明用の局面）。</Ply>
+</Board>
+
+## 受け方
+
+攻める側は、玉が逃げる先にあらかじめ駒の利きを用意しておきます。
+
+## 似た手筋との違い
+
+<EntryLink id="tesuji/uma-jijin-biki" />は守りの駒を足す受け、玉の早逃げは玉そのものを動かす受けです。
+
+## 関連
+
+<EntryLink id="tesuji/uma-jijin-biki" />

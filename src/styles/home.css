@@ -1,0 +1,191 @@
+/* Home page (CLAUDE.md §12 Home page). Colours from tokens.css only; emerald is the single
+   accent (primary CTA, hover/focus rings), surfaces are neutral zinc. */
+@layer components {
+  .home-hero {
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+    padding: 0.5rem 0 2.5rem;
+  }
+  @media (min-width: 56rem) {
+    .home-hero {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+      gap: 3rem;
+      padding: 1.5rem 0 3.5rem;
+    }
+  }
+  .home-hero-title {
+    font-size: clamp(1.75rem, 1.2rem + 2.6vw, 2.75rem);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  .home-accent {
+    color: var(--color-study);
+  }
+  .home-hero-lead {
+    margin-top: 1rem;
+    max-width: 38rem;
+    font-size: var(--text-lg);
+    color: var(--color-text-muted);
+  }
+  .home-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+  .btn {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.625rem;
+    padding: 0 1.125rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+      background-color 0.15s,
+      box-shadow 0.15s;
+  }
+  .btn-primary {
+    background: var(--color-study-solid);
+    color: var(--color-study-on);
+  }
+  .btn-primary:hover {
+    box-shadow: 0 0 0 3px var(--color-study-ring);
+  }
+  .btn-neutral {
+    background: var(--color-surface);
+    color: var(--color-text);
+    box-shadow: inset 0 0 0 1px var(--color-border-strong);
+  }
+  .btn-neutral:hover {
+    background: var(--color-surface-2);
+  }
+
+  /* stats */
+  .home-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 2rem;
+    margin-top: 1.75rem;
+  }
+  .home-stats div {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  .home-stats dd {
+    font-size: var(--text-2xl);
+    font-weight: 700;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+  }
+  .home-stats dt {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  /* hero board: below the text on small screens (smaller), right column on wide ones */
+  .home-hero-board {
+    justify-self: center;
+    width: min(100%, 20rem);
+  }
+  @media (min-width: 56rem) {
+    .home-hero-board {
+      width: 100%;
+    }
+  }
+  .home-hero-board figcaption {
+    margin-top: 0.5rem;
+    text-align: center;
+    font-size: var(--text-sm);
+  }
+
+  /* sections */
+  .home-section {
+    margin-top: 2.5rem;
+  }
+  .home-h2 {
+    margin-bottom: 1rem;
+    font-size: var(--text-xl);
+    font-weight: 700;
+  }
+  .home-section-desc {
+    margin: -0.5rem 0 1rem;
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+  /* category pillars: neutral ring, emerald only on hover/focus; 1 column, 2×2 from 48rem */
+  .pillar-grid {
+    display: grid;
+    gap: 0.75rem;
+  }
+  @media (min-width: 48rem) {
+    .pillar-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  /* landscape like the entry cards: the 9×9 thumbnail left, text right, 3 : 7 */
+  .pillar-card {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 7fr);
+    align-items: start;
+    height: 100%;
+    gap: 0.875rem;
+    border-radius: 0.75rem;
+    padding: 0.875rem;
+    color: var(--color-text);
+    text-decoration: none;
+    background: var(--color-surface);
+    box-shadow: inset 0 0 0 1px var(--color-border);
+    transition:
+      box-shadow 0.15s,
+      background-color 0.15s;
+  }
+  .pillar-card:hover,
+  .pillar-card:focus-visible {
+    background: var(--color-surface-solid);
+    box-shadow: inset 0 0 0 1px var(--color-study-ring);
+  }
+  .pillar-body {
+    display: flex;
+    min-width: 0;
+    align-self: stretch;
+    flex-direction: column;
+  }
+  .pillar-thumb {
+    min-width: 0;
+  }
+  .pillar-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  .pillar-drills {
+    flex-shrink: 0;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-text-muted);
+  }
+  .pillar-title {
+    font-size: var(--text-lg);
+    font-weight: 700;
+  }
+  .pillar-desc {
+    margin-top: 0.25rem;
+    font-size: var(--text-sm);
+    line-height: 1.5;
+    color: var(--color-text-muted);
+  }
+  .pillar-count {
+    margin-top: auto;
+    padding-top: 0.625rem;
+    font-size: var(--text-sm);
+    font-variant-numeric: tabular-nums;
+    color: var(--color-text-subtle);
+  }
+}

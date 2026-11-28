@@ -1,0 +1,49 @@
+## 概要
+
+飛車を盤の中央、５筋に移す振り飛車です。先手なら<Sq sq="5h" />、後手なら<Sq sq="5b" />に飛車を振ります。
+
+{/* TODO(verify): every move order on this page is reconstructed from general knowledge, not from a source (plan §4.2 G1). */}
+
+## 目標の形
+
+<Board position="formation" />
+
+駒組みが進んだ局面です。飛車は<Sq sq="5b" />にいます。
+
+## 駒組みの手順
+
+<Board position="order">
+  <Ply n={10}>ここまでが駒組みの一例です。</Ply>
+</Board>
+
+相手の指し方によって、手順は入れ替わります。
+
+## 狙いと構想
+
+### 囲いを先に固める
+
+<Board position="plan-1" />
+
+飛車を振った後は、玉を飛車と反対側へ移して囲います。
+
+### ５筋に振った飛車の働き
+
+<Board position="plan-2" />
+
+飛車は<Sq sq="5b" />から中央の歩を支え、中央からの攻めをねらいます。
+
+## 対抗策と変化の一覧
+
+<ChildMap />
+
+## 囲いと終盤
+
+四間飛車と同じく、<EntryLink id="castle/mino-gakoi" />などの美濃系の囲いと組み合わせることが多い戦法です。
+
+## よくある間違い
+
+角道を止めないまま飛車を振ると、角を交換されて隙を突かれることがあります。また、囲いが完成する前に戦いを始めないよう注意します。
+
+## 関連
+
+<EntryLink id="strategy/shikenbisha" />

@@ -1,0 +1,114 @@
+## Overview
+
+Head Gold (*atamakin*) is a mate where you put a gold directly in front of the enemy king, on its "head", with another piece protecting that gold. A gold controls the squares ahead of it, diagonally ahead, and to both sides, so one gold covers almost every square the king could run to. It is one of the most common mating shapes, and many attacking techniques are really ways of setting it up.
+
+## Pattern Diagram
+
+<Board position="basic" ply={1} />
+
+Sente has just dropped a gold on <Sq sq="5b" />, in front of Gote's king on <Sq sq="5a" />. The pawn on <Sq sq="5c" /> protects the gold. As in a mating problem (<Term id="tsume-shogi" />), Gote holds every remaining piece in hand.
+
+## Sequence
+
+<Board position="basic">
+  <Ply n={1}>Drop the gold on the king's head, protected by the pawn on <Sq sq="5c" />. That's <Term id="checkmate" text="checkmate" />.</Ply>
+</Board>
+
+After <Move usi="G*5b" />, Gote has no legal reply:
+
+- **Capture the gold**: the pawn on <Sq sq="5c" /> protects it, and a king can never move onto a square that is under attack.
+- **Run to <Sq sq="4a" /> or <Sq sq="6a" />**: the gold covers both diagonally.
+- **Run to <Sq sq="4b" /> or <Sq sq="6b" />**: the gold covers both sideways.
+- **Block**: the gold is checking from the square right next to the king, so there is no gap to drop a piece into. It doesn't matter how many pieces Gote has in hand.
+
+## Conditions
+
+Head Gold mates when two things are true. Take either one away and it fails, as the diagrams below show (for both, the solver confirms there is no mate within three moves).
+
+1. **The gold is protected.** Something else must attack the gold's square so the king can't just take it. Here, that's the pawn on <Sq sq="5c" />.
+2. **The king has nowhere to go behind it.** A gold only reaches one square, so it can't cover the squares behind the king. If any of them is free, the king escapes. Here the king is on the edge of the board (rank a), so there is nothing behind it.
+
+<Callout type="point">
+  A gold moves one square in six directions: forward, diagonally forward, sideways, and straight back. Placed on the king's head, it covers both squares beside the king (diagonally ahead of the gold) and both squares beside the gold itself. That's the whole trick.
+</Callout>
+
+Without protection, the king simply takes the gold.
+
+<Board position="unsupported">
+  <Ply n={1}>The gold goes to <Sq sq="5b" />, but nothing protects it.</Ply>
+  <Ply n={2}>The king takes it, and Sente has given away a gold for nothing.</Ply>
+</Board>
+
+Head Gold also fails when the king is not on the edge.
+
+<Board position="not-on-edge">
+  <Ply n={1}>The gold on <Sq sq="5c" /> gives check, but it doesn't cover <Sq sq="4a" />, <Sq sq="5a" /> or <Sq sq="6a" /> behind the king.</Ply>
+  <Ply n={2}>The king steps back and escapes.</Ply>
+</Board>
+
+## Variations of the Pattern
+
+As long as both conditions hold, it doesn't matter which piece does the protecting or where it stands. Here is the same idea in different clothes.
+
+### Protected by a Silver
+
+<Board position="var-silver" />
+
+The silver on <Sq sq="4c" /> covers <Sq sq="5b" /> diagonally, so it does the pawn's job: <Move usi="G*5b" /> is mate.
+
+### Protected by a Knight
+
+<Board position="var-knight" />
+
+The knight on <Sq sq="4d" /> can jump to <Sq sq="5b" />, so the gold is protected again. A knight's jump can't be blocked by pieces in between.
+
+### Protected From a Distance
+
+<Board position="var-rook" />
+
+The rook on <Sq sq="1b" /> reaches all the way along the rank to <Sq sq="5b" />. Long-range pieces can protect the gold from far away, but only if nothing stands in the way, so always check that the line is open.
+
+### In the Corner
+
+<Board position="var-corner">
+  <Ply n={1}>A king in the corner has even fewer squares, and one gold covers both <Sq sq="2a" /> and <Sq sq="2b" />.</Ply>
+</Board>
+
+### Hemmed In by Its Own Pieces
+
+<Board position="var-own-pieces">
+  <Ply n={1}>The king is on the second rank, but Gote's own golds and silver fill all three squares behind it. That works just like the edge of the board, and <Move usi="G*5c" /> is mate.</Ply>
+</Board>
+
+So the second condition covers more than the edge: squares filled by the defender's own pieces count too. A king left on its starting square tends to end up in exactly this shape.
+
+### No Piece in Hand Needed
+
+<Board position="var-board-gold">
+  <Ply n={1}>A gold already on the board can step onto <Sq sq="5b" /> just as well. You don't need a gold in hand to deliver Head Gold.</Ply>
+</Board>
+
+In this diagram, pushing the pawn from <Sq sq="5c" /> to <Sq sq="5b" /> and promoting also mates: a tokin moves like a gold, so it makes a Head Gold of its own.
+
+## How to Prevent It
+
+The defender stops Head Gold by breaking either condition. The most direct way is to keep one of your own pieces covering the square in front of your king.
+
+<Board position="defended">
+  <Ply n={1}>The gold drops in, but the gold on <Sq sq="4a" /> also covers <Sq sq="5b" />.</Ply>
+  <Ply n={2}>Gote simply recaptures, and Sente is a gold down. There is no mate within three moves here.</Ply>
+</Board>
+
+The other way is to keep an escape square open behind or beside the king. Conversely, a king on the edge with nothing guarding its head is an easy Head Gold target.
+
+## Practice Positions
+
+<Board position="practice-1" />
+
+Sente has two golds in hand. Mate in three moves (step through the board to check your answer).
+
+Hint: you can't play Head Gold straight away. Drive the king to the edge first.
+
+## Related
+
+Head Gold is the most basic checkmate shape. For the underlying ideas, see <Term id="checkmate" text="checkmate" /> and <Term id="tsume-shogi" />.

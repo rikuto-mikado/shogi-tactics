@@ -1,0 +1,57 @@
+# Bulk batch (D10). Constructed positions; name and definition TODO(verify) against a source.
+id: tesuji/lance-rocket
+category: tesuji
+group: lance
+names:
+  ja: 香の二段ロケット
+  kana: きょうのにだんろけっと
+  romaji: Kyo no nidan roketto
+  en: 'Lance Rocket'
+  aliases:
+    ja: []
+    en: []
+difficulty: 2
+tags: [lance, edge-attack]
+related: [tesuji/dengakuzashi]
+chessAnalogy: none
+positions:
+  - id: basic
+    sfen: '8l/7k1/8p/9/8L/8L/9/9/9 b - 1'
+    gotehandRest: true
+    moves: ['1e1c+', '1a1c', '1f1c+']
+    verify: { kind: legal }
+    expect:
+      - { ply: 3, piece: { square: '1c', is: +L } }
+      - { ply: 3, check: true }
+  - id: cx
+    sfen: '8l/7k1/8p/9/8L/9/9/9/9 b - 1'
+    gotehandRest: true
+    moves: ['1e1c+', '1a1c']
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, piece: { square: '1c', is: l } }
+    annotations:
+      - ply: 1
+        kind: bad-move
+  - id: ap-9
+    sfen: 'l8/1k7/p8/9/L8/L8/9/9/9 b - 1'
+    gotehandRest: true
+    moves: ['9e9c+', '9a9c', '9f9c+']
+    verify: { kind: legal }
+    expect:
+      - { ply: 3, check: true }
+  - id: ap-5
+    sfen: '4l4/5k3/4p4/9/4L4/4L4/9/9/9 b - 1'
+    gotehandRest: true
+    moves: ['5e5c+', '5a5c', '5f5c+']
+    verify: { kind: legal }
+    expect:
+      - { ply: 3, check: true }
+  - id: ap-fullboard
+    sfen: '8l/7k1/8p/9/8L/8L/9/9/4K4 b - 1'
+    moves: ['1e1c+', '1a1c', '1f1c+']
+    verify: { kind: legal }
+    expect:
+      - { ply: 3, check: true }
+sources: []
+status: review

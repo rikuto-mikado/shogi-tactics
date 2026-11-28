@@ -1,0 +1,64 @@
+## Overview
+
+The lance skewer (*dengakuzashi*) is a lance dropped to attack two enemy pieces lined up on the same file. When the front piece moves, the one behind it is taken.
+
+## Basic Diagram
+
+<Board position="basic" ply={1} />
+
+Gote's silver and rook stand one behind the other on the 2-file. Sente drops a lance on <Sq sq="2e" />.
+
+## Sequence and Explanation
+
+<Board position="basic">
+  <Ply n={1}>Drop the lance, attacking the silver.</Ply>
+  <Ply n={2}>If the silver steps aside...</Ply>
+  <Ply n={3}>...the lance runs up the file and takes the rook.</Ply>
+</Board>
+
+## Why It Works
+
+A lance reaches all the way along its file, so when the front piece moves, the line opens to the piece behind. Either the front piece or the one behind it is lost.
+
+## Conditions
+
+If the two pieces aren't on the same file, the front piece simply moves away.
+
+<Board position="cx">
+  <Ply n={1}>Here the rook is on another file.</Ply>
+  <Ply n={2}>The silver steps aside and nothing is won.</Ply>
+</Board>
+
+## Applied Examples
+
+### On the 5-file
+
+<Board position="ap-file5">
+  <Ply n={3}>After the gold moves, the rook falls.</Ply>
+</Board>
+
+### From further away
+
+<Board position="ap-file3">
+  <Ply n={1}>Dropping it further back, on <Sq sq="3f" />, works the same.</Ply>
+  <Ply n={3}>The rook falls.</Ply>
+</Board>
+
+### Skewering a piece in front of the king
+
+<Board position="ap-pin">
+  <Ply n={1}>Attack the gold in front of the king. Stepping sideways would expose the king to the lance, so it can't move (a constructed position).</Ply>
+  <Ply n={3}>The gold falls.</Ply>
+</Board>
+
+## Defending Against It
+
+Don't line up valuable pieces on one file, and keep a pawn drop available on files where a lance could land.
+
+## How It Differs From Similar Tesuji
+
+The <EntryLink id="tesuji/fundoshi-no-kei" /> forks two pieces side by side with a knight; the lance skewer hits two pieces lined up on a file.
+
+## Related
+
+<EntryLink id="tesuji/fundoshi-no-kei" />

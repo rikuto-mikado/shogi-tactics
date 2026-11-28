@@ -1,0 +1,60 @@
+# Bulk batch (D10). Constructed positions; name and definition TODO(verify) against a source.
+id: tesuji/tataki-no-fu
+category: tesuji
+group: pawn
+names:
+  ja: 叩きの歩
+  kana: たたきのふ
+  romaji: Tataki no fu
+  en: 'Striking Pawn'
+  aliases:
+    ja: []
+    en: []
+difficulty: 2
+tags: [pawn-drop]
+related: [tesuji/tarefu, tesuji/shoten-no-fu]
+chessAnalogy: none
+positions:
+  - id: basic
+    sfen: '4k1n2/9/3+Pg4/9/9/9/9/9/9 b GP 1'
+    gotehandRest: true
+    moves: [P*5d, '5c5d', G*5b]
+    verify: { kind: legal }
+    expect:
+      - { ply: 0, noMateWithin: 3 }
+      - { ply: 2, mateWithin: 1 }
+    annotations:
+      - ply: 1
+        arrows: [{ from: '5d', to: '5c', style: attack }]
+  - id: cx-nothing-follows
+    sfen: '4k1n2/9/4g4/9/9/9/9/9/9 b GP 1'
+    gotehandRest: true
+    moves: [P*5d, '5c5d']
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, noMateWithin: 3 }
+    annotations:
+      - ply: 1
+        kind: bad-move
+  - id: ap-silver
+    sfen: '3sk4/9/5+P3/9/9/9/9/9/9 b GP 1'
+    gotehandRest: true
+    moves: [P*6b, '6a6b', G*5b]
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, mateWithin: 1 }
+  - id: ap-bishop
+    sfen: '3Bks3/9/9/5s3/9/9/9/9/9 b GSP 1'
+    gotehandRest: true
+    moves: [P*4b, '4a4b', G*5b]
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, mateWithin: 1 }
+  - id: ap-fullboard
+    sfen: '4k1g2/3s5/4gS3/9/9/9/9/9/8K b 2GP 1'
+    moves: [P*6c, '5c6c', G*5b]
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, mateWithin: 1 }
+sources: []
+status: review

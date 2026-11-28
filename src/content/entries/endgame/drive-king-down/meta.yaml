@@ -1,0 +1,44 @@
+# Bulk batch. Proverb wording: TODO(verify) against a source.
+id: endgame/drive-king-down
+category: endgame
+group: yose
+names:
+  ja: 玉は下段に落とせ
+  kana: ぎょくはげだんにおとせ
+  romaji: Gyoku wa gedan ni otose
+  en: 'Drive the King Down'
+  aliases:
+    ja: []
+    en: []
+difficulty: 2
+tags: [basic, gold]
+related: [endgame/atamakin, endgame/setchinzume]
+chessAnalogy: none
+positions:
+  # Check from above to push the king down to rank a, then Head Gold.
+  - id: basic
+    from: { entry: endgame/atamakin, position: practice-1, ply: 0 }
+    moves: [G*5c, '5b5a', G*5b]
+    verify: { kind: mate, plies: 3, alternatives: forbidden }
+  # Wrong direction: a check from behind lets the king climb up.
+  - id: cx-up
+    from: { entry: endgame/atamakin, position: practice-1, ply: 0 }
+    moves: [G*5a, '5b4c']
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, noMateWithin: 3 }
+    annotations:
+      - ply: 1
+        kind: bad-move
+  # Variation: driven down into the corner.
+  - id: var-corner
+    from: { entry: endgame/setchinzume, position: basic, ply: 0 }
+    moves: [G*2c, '2b1a', S*2b]
+    verify: { kind: mate, plies: 3, alternatives: allowed }
+  # The pattern it leads to: Head Gold on the bottom rank.
+  - id: var-atamakin
+    from: { entry: endgame/atamakin, position: basic, ply: 0 }
+    moves: [G*5b]
+    verify: { kind: mate, plies: 1 }
+sources: []
+status: review

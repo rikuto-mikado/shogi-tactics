@@ -1,0 +1,62 @@
+## Overview
+
+The bottom lance (*sokokyo*) is a lance dropped on your own back rank, where it covers the whole file. From there it can hold off an enemy piece that comes down that file.
+
+## Basic Diagram
+
+<Board position="basic" ply={1} />
+
+Gote's dragon is on <Sq sq="5c" />. Sente drops a lance on its own back rank, <Sq sq="5i" />.
+
+## Sequence and Explanation
+
+<Board position="basic">
+  <Ply n={1}>Drop the lance on the back rank, hitting the dragon up the 5-file.</Ply>
+  <Ply n={2}>If the dragon takes it...</Ply>
+  <Ply n={3}>...the gold takes the dragon.</Ply>
+</Board>
+
+## Why It Works
+
+A back-rank lance reaches up the whole file and sits where your own pieces protect it. It can threaten a distant piece from a square where a capture is answered.
+
+## Conditions
+
+Higher up, it may lose its support.
+
+<Board position="cx">
+  <Ply n={1}>Dropped on <Sq sq="5f" />...</Ply>
+  <Ply n={2}>...the dragon takes it for free.</Ply>
+</Board>
+
+## Applied Examples
+
+### On the left
+
+<Board position="ap-left">
+  <Ply n={3}>The gold recaptures the dragon.</Ply>
+</Board>
+
+### On the 3-file
+
+<Board position="ap-file3">
+  <Ply n={3}>The gold recaptures the dragon.</Ply>
+</Board>
+
+### If the dragon runs
+
+<Board position="ap-stays">
+  <Ply n={2}>If the dragon leaves the file, the lance has driven it off the 5-file.</Ply>
+</Board>
+
+## Defending Against It
+
+Move the major piece off that file, or put something in the lance's path.
+
+## How It Differs From Similar Tesuji
+
+The <EntryLink id="tesuji/sokofu" /> blocks a sideways line with a pawn; the bottom lance controls a file with a lance.
+
+## Related
+
+<EntryLink id="tesuji/sokofu" />, <EntryLink id="tesuji/dengakuzashi" />

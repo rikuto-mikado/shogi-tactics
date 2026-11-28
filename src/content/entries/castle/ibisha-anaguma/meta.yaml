@@ -1,0 +1,76 @@
+# Bulk batch (D8/D12). Castle shape, build order and evolvesTo edges: TODO(verify). Breaks/defense found by solver search on constructed positions.
+id: castle/ibisha-anaguma
+category: castle
+group: ibisha
+names:
+  ja: 居飛車穴熊
+  kana: いびしゃあなぐま
+  romaji: Ibisha-anaguma
+  en: 'Static Rook Anaguma'
+  aliases:
+    ja: []
+    en: []
+difficulty: 3
+tags: [king-safety, defense]
+related: [castle/anaguma]
+chessAnalogy: none
+positions:
+  # How to build it (one order; TODO(verify) against a source). Gote's moves are fillers.
+  - id: build
+    sfen: 'lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1'
+    moves:
+      [
+        '7g7f',
+        '3c3d',
+        '8h7g',
+        '8c8d',
+        '5i6h',
+        '7a6b',
+        '6h7h',
+        '5a4b',
+        '9i9h',
+        '4b3b',
+        '7h8h',
+        '6a5b',
+        '8h9i',
+        '5c5d',
+        '7i8h',
+        '9c9d',
+        '6i7i',
+        '1c1d',
+        '4i5h',
+      ]
+    verify: { kind: legal }
+    expect:
+      - { ply: 19, piece: { square: '9i', is: K } }
+    annotations:
+      - ply: 19
+        highlights: [{ square: '9i', style: focus }]
+  - id: completed
+    from: { position: build, ply: 19 }
+  # Strength: Gote's castle (shown at the bottom) against a dragon and pieces in hand.
+  - id: strength
+    sfen: '5+Rgnk/4g2sl/5pbpp/6p2/9/9/9/9/9 b GSN 1'
+    view: gote
+    expect:
+      - { ply: 0, noMateWithin: 7 }
+  # Break 1 (constructed, found by search).
+  - id: break-1
+    sfen: '6gnk/4g1+Rsl/5pbpp/6pNS/9/9/9/9/9 b BG 1'
+    view: gote
+    moves: ['2d1b+', '1a1b', '1d2c+', '1b1a', L*1b]
+    verify: { kind: mate, plies: 5, alternatives: allowed }
+  # Break 2 (constructed, found by search).
+  - id: break-2
+    sfen: '+R5gnk/4g+P+Psl/5pbpp/6p2/9/9/9/9/9 b GS 1'
+    view: gote
+    moves: ['3b2a', '3a2a', '9a2a', '1a2a', S*3b, '2a1a', G*2a]
+    verify: { kind: mate, plies: 7, alternatives: allowed }
+  # Defense: one extra defender and the same attack no longer mates.
+  - id: defense
+    sfen: '+R4ggnk/4g+P+Psl/5pbpp/6p2/9/9/9/9/9 b GS 1'
+    view: gote
+    expect:
+      - { ply: 0, noMateWithin: 5 }
+sources: []
+status: review

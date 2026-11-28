@@ -1,0 +1,68 @@
+# Bulk batch (strategy tree). Every line unsourced: TODO(verify).
+id: strategy/nakabisha/tai-55fu-dome
+category: strategy
+group: furibisha
+kind: matchup
+parent: strategy/nakabisha/tai-kyusen
+order: 3
+summary:
+  {
+    ja: '居飛車が中央の歩を止めて構える作戦との戦いです。',
+    en: 'Central Rook against Static Rook blocking the central pawn.',
+  }
+names:
+  ja: 対５五歩止め
+  kana: たいごごふどめ
+  romaji: Tai-gogofu-dome
+  en: 'vs. 5-5 Pawn Block'
+  aliases:
+    ja: []
+    en: []
+difficulty: 3
+tags: [opening]
+opponents: [strategy/taifuri-kyusen]
+features: [castle/mino-gakoi]
+chessAnalogy: none
+positions:
+  - id: start
+    from: { entry: strategy/nakabisha/tai-kyusen, position: order, ply: 2 }
+    view: gote
+  - id: main
+    from: { position: start, ply: 0 }
+    view: gote
+    name: { ja: '本線', en: 'Main line' }
+    moves: ['5g5f', '6c6d', '3i4h', '9c9d', '4h5g', '1c1d']
+    verify: { kind: legal }
+  - id: var-a
+    from: { position: main, ply: 4 }
+    view: gote
+    name: { ja: '変化A：端歩などで手を渡す', en: 'Variation A: a waiting pawn move' }
+    moves: ['9g9f', '1c1d']
+    verify: { kind: legal }
+  - id: mistake-sente
+    from: { position: main, ply: 0 }
+    view: gote
+    moves: ['8h5e', '2b5e']
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, piece: { square: '5e', is: b } }
+    annotations:
+      - ply: 1
+        kind: bad-move
+  - id: mistake-gote
+    from: { position: main, ply: 1 }
+    view: gote
+    moves: ['2b5e', '5f5e', '5d5e']
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, piece: { square: '5e', is: P } }
+    annotations:
+      - ply: 1
+        kind: bad-move
+  - id: endgame
+    from: { entry: castle/mino-gakoi, position: break-knight, ply: 0 }
+    view: gote
+    moves: [N*7d, '7c7d', '8f7d', '8b7a', G*8b]
+    verify: { kind: mate, plies: 5, alternatives: allowed }
+sources: []
+status: review

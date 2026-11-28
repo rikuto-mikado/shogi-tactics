@@ -1,0 +1,94 @@
+id: strategy/shikenbisha
+category: strategy
+group: furibisha
+kind: hub
+# Batch D3 (docs/deep-content-plan.md §3.1). Lines are reconstructed from general knowledge:
+# TODO(verify) every move order against sources before publishing (plan §4.2 G1).
+names:
+  ja: 四間飛車
+  kana: しけんびしゃ
+  romaji: Shikenbisha
+  en: Fourth File Rook
+  aliases:
+    ja: []
+    en: []
+difficulty: 1
+tags: [opening, rook]
+related: [castle/mino-gakoi]
+chessAnalogy: none
+positions:
+  # Sente plays Fourth File Rook and builds a Mino Castle (one common order; TODO(verify)).
+  - id: order-sente
+    sfen: 'lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1'
+    moves:
+      [
+        '7g7f',
+        '3c3d',
+        '6g6f',
+        '8c8d',
+        '2h6h',
+        '7a6b',
+        '5i4h',
+        '5a4b',
+        '4h3h',
+        '4b3b',
+        '3h2h',
+        '5c5d',
+        '3i3h',
+        '6a5b',
+        '6i5h',
+        '8d8e',
+        '8h7g',
+      ]
+    name: { ja: 先手四間飛車の駒組み, en: Sente's Fourth File Rook setup }
+    expect:
+      - { ply: 3, piece: { square: 6f, is: P } }
+      - { ply: 5, piece: { square: 6h, is: R } }
+    annotations:
+      - ply: 3
+        arrows: [{ from: 8h, to: 2b, style: alternative }]
+      - ply: 5
+        highlights: [{ square: 6h, style: focus }]
+  # The target formation on the full board (file counting: the rook stands on 6h for Sente).
+  - id: formation
+    from: { position: order-sente, ply: 17 }
+    expect:
+      - { ply: 0, piece: { square: 6h, is: R } }
+      - { ply: 0, piece: { square: 2h, is: K } }
+    annotations:
+      - ply: 0
+        highlights:
+          - { square: 6h, style: focus }
+          - { square: 2h, style: focus }
+  # Gote plays Fourth File Rook against Sente's Static Rook (the order used by the matchups).
+  - id: order-gote
+    sfen: 'lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1'
+    view: gote
+    moves:
+      ['7g7f', '3c3d', '2g2f', '4c4d', '2f2e', '2b3c', '3i4h', '8b4b', '5i6h', '5a6b', '6h7h', '6b7b', '4i5h', '7b8b']
+    name: { ja: 後手四間飛車の駒組み, en: Gote's Fourth File Rook setup }
+    expect:
+      - { ply: 4, piece: { square: 4d, is: p } }
+      - { ply: 6, piece: { square: 3c, is: b } }
+      - { ply: 8, piece: { square: 4b, is: r } }
+      - { ply: 14, piece: { square: 8b, is: k } }
+    annotations:
+      - ply: 6
+        arrows: [{ from: 3c, to: 2d, style: attack }]
+      - ply: 8
+        highlights: [{ square: 4b, style: focus }]
+  # Plan: wait in the castle, then open lines when Static Rook attacks (bishop exchange).
+  - id: plan-counter
+    from: { entry: strategy/shikenbisha/tai-migi-shikenbisha, position: main, ply: 13 }
+    view: gote
+    moves: ['3c8h+', '7i8h']
+    expect:
+      - { ply: 2, hand: { b: [B, P], w: [B, P] } }
+  # Plan: the slow game, with Static Rook in Anaguma.
+  - id: plan-slow
+    from: { entry: strategy/shikenbisha/tai-jikyusen, position: order, ply: 10 }
+    view: gote
+    expect:
+      - { ply: 0, piece: { square: 4b, is: r } }
+sources: []
+status: review

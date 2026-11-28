@@ -1,0 +1,31 @@
+---
+/**
+ * <Assess value="sente-slightly-better" source="src-id" /> or <Assess position="var-x" />
+ * — a sourced, dated assessment (docs/deep-content-plan.md §2.1-2). With no source,
+ * an assessment is not written at all; the validator enforces this.
+ */
+import type { Assessment } from '../../content/schema.ts';
+import { assessLabel } from '../../lib/assess.ts';
+import { t } from '../../i18n/utils.ts';
+
+interface Props {
+  value?: Assessment;
+  source?: string;
+  position?: string;
+}
+const ctx = Astro.locals.entry;
+if (!ctx) throw new Error('<Assess> used outside an entry page');
+const { position } = Astro.props;
+const fromPos = position ? ctx.meta.positions.find((p) => p.id === position)?.assess : undefined;
+if (position && !fromPos) throw new Error(`<Assess position="${position}">: no assess on that position`);
+const value = fromPos?.value ?? Astro.props.value;
+const sourceId = fromPos?.source ?? Astro.props.source;
+const src = ctx.meta.sources.find((s) => s.id !== undefined && s.id === sourceId);
+if (!value || !src || src.year === undefined)
+  throw new Error(`<Assess> in ${ctx.meta.id} needs a value and a dated source`);
+---
+
+<span class="assess" data-assess={value}>
+  <strong>{assessLabel(ctx.lang, value)}</strong>
+  <span class="assess-source">{t(ctx.lang, 'assess.source', { title: src.title, year: src.year })}</span>
+</span>

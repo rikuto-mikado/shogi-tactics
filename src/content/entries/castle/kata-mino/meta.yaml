@@ -1,0 +1,57 @@
+# Bulk batch (D8/D12). Castle shape, build order and evolvesTo edges: TODO(verify). Breaks/defense found by solver search on constructed positions.
+id: castle/kata-mino
+category: castle
+group: furibisha
+names:
+  ja: 片美濃囲い
+  kana: かたみのがこい
+  romaji: Kata-mino-gakoi
+  en: 'Half Mino'
+  aliases:
+    ja: []
+    en: []
+difficulty: 2
+tags: [king-safety, defense]
+related: [castle/mino-gakoi]
+evolvesTo: [castle/mino-gakoi]
+pairsWith: [strategy/shikenbisha]
+chessAnalogy: none
+positions:
+  # How to build it (one order; TODO(verify) against a source). Gote's moves are fillers.
+  - id: build
+    sfen: 'lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1'
+    moves: ['7g7f', '3c3d', '6g6f', '8c8d', '2h6h', '7a6b', '3i3h', '5a4b', '5i4h', '4b3b', '4h3i', '6a5b', '3i2h']
+    verify: { kind: legal }
+    expect:
+      - { ply: 13, piece: { square: '2h', is: K } }
+    annotations:
+      - ply: 13
+        highlights: [{ square: '2h', style: focus }]
+  - id: completed
+    from: { position: build, ply: 13 }
+  # Strength: Gote's castle (shown at the bottom) against a dragon and pieces in hand.
+  - id: strength
+    sfen: 'ln1g4+R/1ks6/pppp5/9/9/9/9/9/9 b GSN 1'
+    view: gote
+    expect:
+      - { ply: 0, noMateWithin: 7 }
+  # Break 1 (constructed, found by search).
+  - id: break-1
+    sfen: 'ln1g5/1ks4R1/pppp5/1GG6/9/9/9/9/9 b S 1'
+    view: gote
+    moves: ['8d8c', '8b7a', S*8b]
+    verify: { kind: mate, plies: 3, alternatives: allowed }
+  # Break 2 (constructed, found by search).
+  - id: break-2
+    sfen: 'ln1g5/1ks4+R1/pppp5/2G6/N8/9/9/9/9 b BG 1'
+    view: gote
+    moves: ['7d8c', '8b7a', G*8b]
+    verify: { kind: mate, plies: 3, alternatives: allowed }
+  # Defense: one extra defender and the same attack no longer mates.
+  - id: defense
+    sfen: 'ln1g5/gks4R1/pppp5/1GG6/9/9/9/9/9 b S 1'
+    view: gote
+    expect:
+      - { ply: 0, noMateWithin: 5 }
+sources: []
+status: review

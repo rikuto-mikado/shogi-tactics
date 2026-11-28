@@ -1,0 +1,52 @@
+# Bulk batch (surprise / single-page strategies). Every line unsourced: TODO(verify).
+id: strategy/sujichigai-kaku
+category: strategy
+group: surprise
+names:
+  ja: 筋違い角
+  kana: すじちがいかく
+  romaji: Sujichigai kaku
+  en: 'Sujichigai Bishop'
+  aliases:
+    ja: []
+    en: []
+difficulty: 2
+tags: [opening]
+related: [strategy/kakugawari]
+chessAnalogy: none
+positions:
+  - id: order
+    sfen: 'lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1'
+    view: sente
+    moves: ['7g7f', '3c3d', '8h2b+', '3a2b', B*6e]
+    verify: { kind: legal }
+  - id: formation
+    from: { position: order, ply: 5 }
+    view: sente
+  - id: defense
+    from: { position: order, ply: 5 }
+    view: sente
+    moves: ['7a6b']
+    verify: { kind: legal }
+  - id: mistake-sente
+    from: { position: defense, ply: 1 }
+    view: sente
+    moves: ['6e5d', '5c5d']
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, piece: { square: '5d', is: p } }
+    annotations:
+      - ply: 1
+        kind: bad-move
+  - id: mistake-gote
+    from: { position: defense, ply: 0 }
+    view: sente
+    moves: ['4c4d', '6e2a+']
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, piece: { square: '2a', is: +B } }
+    annotations:
+      - ply: 1
+        kind: bad-move
+sources: []
+status: review

@@ -1,0 +1,52 @@
+# Bulk batch (strategy hubs). Every line unsourced: TODO(verify).
+id: strategy/taifuri-kyusen
+category: strategy
+group: ibisha
+kind: hub
+names:
+  ja: 対振り飛車急戦
+  kana: たいふりびしゃきゅうせん
+  romaji: Taifuri kyusen
+  en: 'Static Rook Rapid Attacks'
+  aliases:
+    ja: []
+    en: []
+difficulty: 2
+tags: [opening]
+related: [strategy/shikenbisha/tai-kyusen]
+chessAnalogy: none
+positions:
+  - id: order
+    sfen: 'lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1'
+    view: sente
+    name: { ja: '駒組みの手順', en: 'Move order' }
+    moves:
+      [
+        '7g7f',
+        '3c3d',
+        '2g2f',
+        '4c4d',
+        '2f2e',
+        '2b3c',
+        '3i4h',
+        '8b4b',
+        '5i6h',
+        '5a6b',
+        '6h7h',
+        '6b7b',
+        '4i5h',
+        '7b8b',
+        '4g4f',
+      ]
+    verify: { kind: legal }
+  - id: formation
+    from: { position: order, ply: 15 }
+    view: sente
+  - id: plan-1
+    from: { position: order, ply: 7 }
+    view: sente
+  - id: plan-2
+    from: { position: order, ply: 15 }
+    view: sente
+sources: []
+status: review

@@ -1,0 +1,57 @@
+# Bulk batch (D10). Constructed positions; name and definition TODO(verify) against a source.
+id: tesuji/hayanige
+category: tesuji
+group: king
+names:
+  ja: 玉の早逃げ
+  kana: ぎょくのはやにげ
+  romaji: Gyoku no hayanige
+  en: 'Early King Escape'
+  aliases:
+    ja: []
+    en: []
+difficulty: 2
+tags: [king-safety, defense]
+related: [tesuji/uma-jijin-biki]
+chessAnalogy: none
+positions:
+  - id: basic
+    sfen: '1k7/9/9/9/9/9/5+p3/8P/6K2 b g 1'
+    moves: ['3i2h']
+    verify: { kind: legal }
+    expect:
+      - { ply: 0, tsumero: true }
+      - { ply: 1, noMateWithin: 3 }
+    annotations:
+      - ply: 1
+        highlights: [{ square: '2h', style: focus }]
+  - id: cx
+    sfen: '1k7/9/9/9/9/9/5+p3/8P/6K2 b g 1'
+    moves: ['1h1g']
+    verify: { kind: legal }
+    expect:
+      - { ply: 1, mateWithin: 3 }
+    annotations:
+      - ply: 1
+        kind: bad-move
+  - id: ap-mirror
+    sfen: '7k1/9/9/9/9/9/3+p5/P8/2K6 b g 1'
+    moves: ['7i8h']
+    verify: { kind: legal }
+    expect:
+      - { ply: 0, tsumero: true }
+      - { ply: 1, noMateWithin: 3 }
+  - id: ap-horse
+    from: { entry: tesuji/uma-jijin-biki, position: basic, ply: 0 }
+    moves: ['6d2h']
+    verify: { kind: legal }
+    expect:
+      - { ply: 1, noMateWithin: 3 }
+  - id: ap-fullboard
+    sfen: '1k7/9/p8/9/9/9/5+p3/8P/6K2 b g 1'
+    moves: ['3i2h']
+    verify: { kind: legal }
+    expect:
+      - { ply: 1, noMateWithin: 3 }
+sources: []
+status: review

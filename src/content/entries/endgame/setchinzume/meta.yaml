@@ -1,0 +1,50 @@
+# Bulk batch. Name definition and usage: TODO(verify) against a source.
+id: endgame/setchinzume
+category: endgame
+group: mate
+names:
+  ja: 雪隠詰め
+  kana: せっちんづめ
+  romaji: Setchinzume
+  en: 'Corner Mate'
+  aliases:
+    ja: []
+    en: []
+difficulty: 3
+tags: [mate-in-3, gold, silver]
+chessAnalogy: none
+positions:
+  # Drive the king into the corner and mate it there.
+  - id: basic
+    sfen: '9/6Sk1/9/9/9/9/9/9/9 b GS 1'
+    gotehandRest: true
+    moves: [G*2c, '2b1a', S*2b]
+    verify: { kind: mate, plies: 3, alternatives: allowed }
+    annotations:
+      - ply: 3
+        highlights: [{ square: '1a', style: target }]
+  # Variation: a gold drop from the side pushes the king into the corner.
+  - id: var-side
+    sfen: '7S+P/7k1/9/8S/9/9/9/9/9 b GS 1'
+    gotehandRest: true
+    moves: [G*3b, '2b1a', S*2b]
+    verify: { kind: mate, plies: 3, alternatives: allowed }
+  # Variation: the king hemmed in by its own pawn on 2a.
+  - id: var-pawn
+    sfen: '7p1/6Sk1/9/9/9/9/9/9/9 b GS 1'
+    gotehandRest: true
+    moves: [G*2c, '2b1a', S*1b]
+    verify: { kind: mate, plies: 3, alternatives: allowed }
+  # Condition fails: a check from the wrong side lets the king out.
+  - id: cx-wrong
+    sfen: '9/6Sk1/9/9/9/9/9/9/9 b GS 1'
+    gotehandRest: true
+    moves: [S*3a, '2b3b']
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, noMateWithin: 3 }
+    annotations:
+      - ply: 1
+        kind: bad-move
+sources: []
+status: review

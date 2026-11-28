@@ -1,0 +1,60 @@
+# Bulk batch (D10). Constructed positions; name and definition TODO(verify) against a source.
+id: tesuji/fundoshi-no-kei
+category: tesuji
+group: knight
+names:
+  ja: ふんどしの桂
+  kana: ふんどしのけい
+  romaji: Fundoshi no kei
+  en: 'Knight Fork'
+  aliases:
+    ja: []
+    en: []
+difficulty: 2
+tags: [knight, fork, drop]
+related: [tesuji/wariuchi-no-gin, tesuji/ryotori]
+chessAnalogy: none
+positions:
+  - id: basic
+    sfen: '3gkg3/9/9/9/9/9/9/9/9 b N 1'
+    gotehandRest: true
+    moves: [N*5c, '6a6b', '5c4a+']
+    verify: { kind: legal }
+    expect:
+      - { ply: 3, hand: { b: [G] } }
+    annotations:
+      - ply: 1
+        arrows: [{ from: '5c', to: '4a', style: attack }, { from: '5c', to: '6a', style: attack }]
+  - id: cx
+    sfen: '3gkg3/4s4/9/9/9/9/9/9/9 b N 1'
+    gotehandRest: true
+    moves: [N*5c, '5b5c']
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, hand: { b: [] } }
+    annotations:
+      - ply: 1
+        kind: bad-move
+  - id: ap-king-rook
+    sfen: '2r1k4/9/9/9/9/9/9/9/9 b N 1'
+    gotehandRest: true
+    moves: [N*6c, '5a4b', '6c7a+']
+    verify: { kind: legal }
+    expect:
+      - { ply: 1, check: true }
+      - { ply: 3, hand: { b: [R] } }
+  - id: ap-silvers
+    sfen: '1k3s1s1/9/9/9/9/9/9/9/9 b N 1'
+    gotehandRest: true
+    moves: [N*3c, '4a4b', '3c2a+']
+    verify: { kind: legal }
+    expect:
+      - { ply: 3, hand: { b: [S] } }
+  - id: ap-fullboard
+    sfen: '2r1k4/9/9/9/9/9/9/9/4K4 b N 1'
+    moves: [N*6c, '5a4b', '6c7a+']
+    verify: { kind: legal }
+    expect:
+      - { ply: 3, hand: { b: [R] } }
+sources: []
+status: review

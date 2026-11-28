@@ -1,0 +1,60 @@
+## Overview
+
+The back-rank rook (*gedan bisha*) is a rook dropped on the enemy's back rank (rank a against Gote), attacking the king from the side.
+
+## Basic Diagram
+
+<Board position="basic" ply={1} />
+
+A rook has been dropped on <Sq sq="9a" />. Gote has no pieces in hand.
+
+## Sequence and Explanation
+
+<Board position="basic">
+  <Ply n={1}>Drop the rook on rank a, checking from the side. The king's own lance and knight block its way forward, and there is nothing to interpose. Mate.</Ply>
+</Board>
+
+## Why It Works
+
+A king on its back rank has nowhere to go behind it. A rook check from the side mates if the way forward is blocked.
+
+## Conditions
+
+With a way forward, it isn't mate.
+
+<Board position="cx">
+  <Ply n={1}>The rook drop without the lance in front.</Ply>
+  <Ply n={2}>The king steps to <Sq sq="1b" />. There is no mate within three moves here.</Ply>
+</Board>
+
+## Applied Examples
+
+### On the other side
+
+<Board position="ap-mirror">
+  <Ply n={1}>The same in the other corner.</Ply>
+</Board>
+
+### With a dragon
+
+<Board position="ap-dragon">
+  <Ply n={1}>A dragon arriving on rank a works the same.</Ply>
+</Board>
+
+### A full-board example
+
+<Board position="ap-fullboard">
+  <Ply n={1}>The same with both kings on the board (constructed for illustration).</Ply>
+</Board>
+
+## Defending Against It
+
+Leave a back-rank king a way forward, and keep a piece in hand to interpose.
+
+## How It Differs From Similar Tesuji
+
+<EntryLink id="endgame/ikken-ryu" /> checks with a dragon across one empty square; the back-rank rook checks along the back rank from the side.
+
+## Related
+
+<EntryLink id="endgame/ikken-ryu" />

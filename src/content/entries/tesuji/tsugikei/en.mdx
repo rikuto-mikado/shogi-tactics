@@ -1,0 +1,64 @@
+## Overview
+
+The follow-up knight (*tsugikei*) means dropping another knight on the same square after the first one jumps in and is captured, to repeat the jump.
+
+## Basic Diagram
+
+<Board position="basic" ply={3} />
+
+After the knight on <Sq sq="2e" /> jumped to <Sq sq="1c" /> and was taken, a new knight has been dropped on <Sq sq="2e" />.
+
+## Sequence and Explanation
+
+<Board position="basic">
+  <Ply n={1}>The knight takes the pawn and promotes.</Ply>
+  <Ply n={2}>The lance takes it.</Ply>
+  <Ply n={3}>Drop another knight on the same <Sq sq="2e" />.</Ply>
+  <Ply n={4}>Gote's king steps back.</Ply>
+  <Ply n={5}>Jump again, taking the lance and promoting.</Ply>
+</Board>
+
+## Why It Works
+
+When one jump isn't enough to break the defense, a second knight hits the same spot again.
+
+## Conditions
+
+Without a second knight there is no follow-up.
+
+<Board position="cx">
+  <Ply n={1}>Here Sente has no knight in hand.</Ply>
+  <Ply n={2}>After the capture there is no follow-up; it ends as a knight for a pawn.</Ply>
+</Board>
+
+## Applied Examples
+
+### On the other side
+
+<Board position="ap-mirror">
+  <Ply n={5}>The same on the other side.</Ply>
+</Board>
+
+### A full-board example
+
+<Board position="ap-fullboard">
+  <Ply n={5}>The same with both kings on the board (constructed for illustration).</Ply>
+</Board>
+
+### A full-board example, other side
+
+<Board position="ap-fullboard-mirror">
+  <Ply n={5}>The other side with both kings on the board (constructed for illustration).</Ply>
+</Board>
+
+## Defending Against It
+
+Make sure the landing square can be retaken a second time.
+
+## How It Differs From Similar Tesuji
+
+The <EntryLink id="tesuji/hikae-no-kei" /> is dropped in reserve; the follow-up knight repeats a jump.
+
+## Related
+
+<EntryLink id="tesuji/hikae-no-kei" />

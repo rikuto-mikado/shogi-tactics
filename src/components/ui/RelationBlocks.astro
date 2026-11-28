@@ -1,0 +1,67 @@
+---
+/**
+ * Relationship blocks for an entry page (CLAUDE.md §12): related, counters, evolutions,
+ * castle ↔ strategy pairings, opponents and features (docs/deep-content-plan.md §1.4),
+ * plus reverse links computed from other entries ("Matchups against this", "Appears in").
+ * Only entries visible in this build are shown (unpublished targets are hidden).
+ */
+import { type EntryMeta, entryTitle, entryUrl } from '../../lib/entries.ts';
+import { type Lang, type UiKey, t } from '../../i18n/utils.ts';
+
+interface Props {
+  meta: EntryMeta;
+  entries: EntryMeta[];
+  lang: Lang;
+}
+const { meta, entries, lang } = Astro.props;
+const byId = new Map(entries.map((e) => [e.id, e]));
+const pick = (ids: readonly string[]): EntryMeta[] =>
+  [...new Set(ids)].map((id) => byId.get(id)).filter((e): e is EntryMeta => e !== undefined && e.id !== meta.id);
+const others = entries.filter((e) => e.id !== meta.id);
+
+const pairs = pick([...meta.pairsWith, ...others.filter((e) => e.pairsWith.includes(meta.id)).map((e) => e.id)]);
+const pairsKey: UiKey = meta.category === 'castle' ? 'entry.pairsWith.strategy' : 'entry.pairsWith.castle';
+const explicit = new Set([
+  ...meta.related,
+  ...meta.counters,
+  ...meta.evolvesTo,
+  ...meta.opponents,
+  ...meta.features,
+  ...pairs.map((p) => p.id),
+]);
+
+const all: { key: UiKey; items: EntryMeta[] }[] = [
+  { key: 'entry.related', items: pick(meta.related) },
+  { key: pairsKey, items: pairs },
+  { key: 'entry.counters', items: pick(meta.counters) },
+  { key: 'entry.counterTo', items: pick(others.filter((e) => e.counters.includes(meta.id)).map((e) => e.id)) },
+  { key: 'entry.opponents', items: pick(meta.opponents) },
+  { key: 'entry.seenAgainst', items: pick(others.filter((e) => e.opponents.includes(meta.id)).map((e) => e.id)) },
+  { key: 'entry.features', items: pick(meta.features) },
+  { key: 'entry.appearsIn', items: pick(others.filter((e) => e.features.includes(meta.id)).map((e) => e.id)) },
+  { key: 'entry.evolvesTo', items: pick(meta.evolvesTo) },
+  { key: 'entry.evolvesFrom', items: pick(others.filter((e) => e.evolvesTo.includes(meta.id)).map((e) => e.id)) },
+  {
+    key: 'entry.linkedFrom',
+    items: pick(others.filter((e) => e.related.includes(meta.id) && !explicit.has(e.id)).map((e) => e.id)),
+  },
+];
+const blocks = all.filter((b) => b.items.length > 0);
+---
+
+{blocks.length > 0 && (
+  <section class="mt-10 grid gap-6 sm:grid-cols-2" data-pagefind-ignore>
+    {blocks.map((b) => (
+      <div>
+        <h2 class="mb-2 text-lg font-bold">{t(lang, b.key)}</h2>
+        <ul class="list-disc pl-6">
+          {b.items.map((e) => (
+            <li>
+              <a href={entryUrl(lang, e.id)}>{entryTitle(e, lang)}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </section>
+)}

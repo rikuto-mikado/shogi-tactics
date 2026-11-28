@@ -1,0 +1,56 @@
+## Overview
+
+Tail Gold (*shirikin*) is a mate with a gold dropped directly behind the king, on the side of its own back rank. It works against a king that cannot run forward.
+
+{/* TODO(verify): the name's definition and usage against a source. */}
+
+## Pattern Diagram
+
+<Board position="basic" ply={1} />
+
+Gote's king is on <Sq sq="5b" />, and the gold has just been dropped behind it on <Sq sq="5a" />. The squares in front of the king, <Sq sq="4c" />, <Sq sq="5c" /> and <Sq sq="6c" />, are filled with Gote's own pawns. Gote holds every remaining piece in hand.
+
+## Sequence
+
+<Board position="basic">
+  <Ply n={1}>Drop the gold behind the king. The tokins on <Sq sq="4a" /> and <Sq sq="6a" /> protect it and also cover <Sq sq="4b" /> and <Sq sq="6b" /> beside the king. That's <Term id="checkmate" />.</Ply>
+</Board>
+
+A gold also moves straight back, so it gives check from behind. The king's own pawns block its way forward, and the tokins cover both sides, so it has nowhere to go.
+
+## Conditions
+
+1. **The squares beside the king are covered.** A gold doesn't reach diagonally backward, so other pieces must cover them.
+2. **The king can't run forward.** The gold's reach doesn't extend past the king.
+
+<Board position="cx-side">
+  <Ply n={1}>The gold is dropped with nothing covering <Sq sq="4b" />.</Ply>
+  <Ply n={2}>The king steps aside. There is no mate within three moves here.</Ply>
+</Board>
+
+<Board position="cx-front">
+  <Ply n={1}>This time <Sq sq="5c" /> is empty.</Ply>
+  <Ply n={2}>The king runs forward. Again, no mate within three moves.</Ply>
+</Board>
+
+## Variations of the Pattern
+
+### A silver and a gold cover the sides
+
+<Board position="var-silver" />
+
+The silver on <Sq sq="7a" /> covers <Sq sq="6b" /> diagonally backward, and the gold on <Sq sq="4a" /> covers <Sq sq="4b" /> straight back. <Move usi="G*5a" /> mates.
+
+### Support from a distant horse
+
+<Board position="var-horse" />
+
+The horse on <Sq sq="2d" /> reaches <Sq sq="4b" /> and <Sq sq="5a" /> along its diagonal. A distant piece does the same job as long as its line is open.
+
+## How to Prevent It
+
+Leave the king a way forward, and keep your own pieces covering the squares beside it. Note how, in this pattern, the king's own pawns are what trap it.
+
+## Related
+
+Compare <EntryLink id="endgame/atamakin" /> (a gold on the king's head) and <EntryLink id="endgame/harakin" /> (a gold beside the king).

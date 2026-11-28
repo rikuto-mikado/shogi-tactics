@@ -1,0 +1,64 @@
+## Overview
+
+Anaguma is the family of castles that put the king in a corner (<Sq sq="9i" /> or <Sq sq="1i" /> for Sente) and pack golds and silvers around it. Built by Static Rook it is the <EntryLink id="castle/ibisha-anaguma" />; by Ranging Rook, the <EntryLink id="castle/furibisha-anaguma" />.
+
+{/* TODO(verify): general claims about Anaguma against a source; never claim it "can never be mated" (CLAUDE.md §2-5). */}
+
+## Completed Diagram
+
+<Board position="completed" />
+
+A completed Static Rook Anaguma, with the king in the corner on <Sq sq="9i" />.
+
+## How to Build It
+
+<Board position="build">
+  <Ply n={1}>The last stage of putting the king into the corner (Ranging Rook Anaguma).</Ply>
+  <Ply n={4}>The Anaguma is complete.</Ply>
+</Board>
+
+## Strengths
+
+A cornered king surrounded by its own pieces is hard even to give check.
+
+<Board position="strength" />
+
+Here there is no mate within nine moves even with many pieces in the attacker's hand (checked by the solver; a constructed position). That doesn't mean it can never be mated.
+
+## Weaknesses and How to Break It
+
+It falls apart when the defenders are stripped one by one, or when knights and lances go for the corner.
+
+### Knight and horse at the corner
+
+<Board position="break-knight">
+  <Ply n={1}>The knight takes the lance and promotes.</Ply>
+  <Ply n={5}>A lance drop mates (mate within five moves, checked by the solver).</Ply>
+</Board>
+
+### From the side
+
+<Board position="break-side">
+  <Ply n={1}>The attack comes from the side.</Ply>
+  <Ply n={3}>Mate (checked by the solver; a constructed position).</Ply>
+</Board>
+
+## Defensive Technique
+
+One extra defender can be enough to keep the same attack out.
+
+<Board position="defense" />
+
+Here there is no mate within five moves (checked by the solver; a constructed position).
+
+## Evolutions and Variants
+
+Besides the <EntryLink id="castle/ibisha-anaguma" /> and <EntryLink id="castle/furibisha-anaguma" />, it is often compared with the <EntryLink id="castle/millennium" />.
+
+## Strategies It Pairs With
+
+It appears in slow games on both the Static Rook and the Ranging Rook side.
+
+## Related
+
+<EntryLink id="endgame/breaking-anaguma" />

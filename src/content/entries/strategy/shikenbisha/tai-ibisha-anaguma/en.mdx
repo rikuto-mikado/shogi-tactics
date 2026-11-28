@@ -1,0 +1,85 @@
+## Overview
+
+Here Sente plays Static Rook and tucks the king into the corner on <Sq sq="9i" />, building a <Term id="ibisha-anaguma" /> before fighting Gote's Fourth File Rook. Sente wants to fight with the extra safety of the castle. Gote uses the many moves the Anaguma takes to improve its own position and to find the right place to start the fight.
+
+{/* TODO(verify): every line on this page is reconstructed from general knowledge; sources are needed before publishing (plan §4.2 G1). */}
+
+## Starting Position
+
+<Board position="start" />
+
+This position continues from the branch point in <EntryLink id="strategy/shikenbisha/tai-jikyusen" />, with Sente to move. Sente's bishop is on <Sq sq="7g" />, so the king can head for the corner. The board shows Gote's Fourth File Rook at the bottom.
+
+## Main Line
+
+<Board position="main">
+  <Ply n={1}>The lance moves up to <Sq sq="9h" />, making room for the king.</Ply>
+  <Ply n={2}>Gote moves the gold to <Sq sq="5b" />, completing the Mino.</Ply>
+  <Ply n={5}>The king goes into <Sq sq="9i" />.</Ply>
+  <Ply n={7}>The silver steps to <Sq sq="8h" />, closing the lid on the king.</Ply>
+  <Ply n={9}>The gold comes to <Sq sq="7i" />, and the Anaguma takes shape.</Ply>
+  <Ply n={10}>Gote's silver moves up to <Sq sq="4c" />.</Ply>
+  <Ply n={11}>Sente pushes the 2-file pawn.</Ply>
+  <Ply n={12}>Gote's bishop comes to <Sq sq="3c" /> to guard <Sq sq="2d" />. The main line on this page stops here; from now on both sides build their attacking setups.</Ply>
+</Board>
+
+## Key Variations
+
+### Variation A: Gote skips the bishop move
+
+<Board position="var-no-bishop">
+  <Ply n={1}>Gote doesn't guard <Sq sq="2d" /> and pushes the 6-file pawn instead.</Ply>
+  <Ply n={2}>Sente pushes the 2-file pawn.</Ply>
+  <Ply n={3}>Gote takes with the pawn.</Ply>
+  <Ply n={4}>Sente recaptures with the rook. Sente has a pawn in hand, and the rook stands on <Sq sq="2d" />.</Ply>
+</Board>
+
+## Mistakes and Refutations
+
+### Sente: recapturing with the rook
+
+<Board position="mistake-sente">
+  <Ply n={1}>After the main line, Sente pushes the 2-file pawn.</Ply>
+  <Ply n={2}>Gote takes with the pawn.</Ply>
+  <Ply n={3}>Recapturing with the rook is a mistake. The bishop on <Sq sq="3c" /> covers <Sq sq="2d" />.</Ply>
+  <Ply n={4}>The bishop takes the rook.</Ply>
+</Board>
+
+### Gote: opening the bishop diagonal before the silver comes up
+
+<Board position="mistake-gote">
+  <Ply n={1}>Pushing <Move usi="4d4e" /> before the silver reaches <Sq sq="4c" /> opens the diagonal, so the two bishops face each other.</Ply>
+  <Ply n={2}>Sente's bishop takes the bishop on <Sq sq="2b" /> and promotes. Nothing of Gote's covers <Sq sq="2b" />, so Gote cannot recapture.</Ply>
+</Board>
+
+## Counter-Strategies and Deviations
+
+Instead of Anaguma, Sente can choose a rapid attack. See <EntryLink id="strategy/shikenbisha/tai-kyusen" />.
+
+{/* TODO(verify): Gote's known ways to fight before the Anaguma is complete, and Gote's castle choices, with sources. */}
+
+## Middlegame and Endgame Connections
+
+An Anaguma king sits in the corner surrounded by its own pieces, so it is hard even to give check.
+
+<Board position="endgame-strength" />
+
+Here Gote holds a rook, bishop, gold, silver, knight, lance and pawns, yet there is no mate against Sente's king within nine moves (checked by the solver; a position constructed for illustration).
+
+Once the defenders are stripped away one by one, though, it can collapse quickly.
+
+<Board position="endgame-break">
+  <Ply n={1}>The knight takes the lance on <Sq sq="9h" /> and promotes, with check.</Ply>
+  <Ply n={2}>The king takes it.</Ply>
+  <Ply n={3}>Another knight drop on <Sq sq="8f" /> gives check.</Ply>
+  <Ply n={4}>The king can only go back to <Sq sq="9i" />.</Ply>
+  <Ply n={5}>A lance drop mates. The horse on <Sq sq="7f" /> covers the escape squares. The solver confirms mate within five moves against every defense.</Ply>
+</Board>
+
+## Summary
+
+<VariationSummary />
+
+## Related
+
+For the Mino Castle, see <EntryLink id="castle/mino-gakoi" />.

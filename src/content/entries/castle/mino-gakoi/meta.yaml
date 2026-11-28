@@ -1,0 +1,110 @@
+id: castle/mino-gakoi
+category: castle
+group: furibisha
+# Batch D2 (docs/deep-content-plan.md §2.2 castle template). Constructed positions only (§6 D7).
+names:
+  ja: 美濃囲い
+  kana: みのがこい
+  romaji: Mino-gakoi
+  en: Mino Castle
+  aliases:
+    ja: [本美濃囲い]
+    en: [Mino]
+difficulty: 1
+tags: [king-safety, defense, opening]
+related: [endgame/atamakin, tesuji/tarefu, castle/kata-mino, endgame/breaking-mino]
+evolvesTo: [castle/takamino]
+pairsWith: [strategy/shikenbisha]
+chessAnalogy: castling
+positions:
+  # How to build it, with Sente playing Fourth File Rook.
+  # TODO(verify): one common move order; Gote's moves are just one plausible Static Rook setup.
+  - id: build
+    sfen: 'lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1'
+    moves:
+      [
+        '7g7f',
+        '3c3d',
+        '6g6f',
+        '8c8d',
+        '2h6h',
+        '7a6b',
+        '5i4h',
+        '5a4b',
+        '4h3h',
+        '4b3b',
+        '3h2h',
+        '5c5d',
+        '3i3h',
+        '6a5b',
+        '6i5h',
+        '8d8e',
+        '8h7g',
+      ]
+    verify: { kind: legal }
+    expect:
+      - { ply: 5, piece: { square: 6h, is: R } }
+      - { ply: 17, piece: { square: 2h, is: K } }
+      - { ply: 17, piece: { square: 3h, is: S } }
+      - { ply: 17, piece: { square: 4i, is: G } }
+      - { ply: 17, piece: { square: 5h, is: G } }
+    annotations:
+      - ply: 11
+        highlights: [{ square: 2h, style: focus }]
+      - ply: 17
+        highlights:
+          - { square: 2h, style: focus }
+          - { square: 3h, style: focus }
+          - { square: 4i, style: focus }
+          - { square: 5h, style: focus }
+  # The completed castle on the whole board.
+  - id: completed-full
+    from: { position: build, ply: 17 }
+  # Strength: a dragon in from the side and three pieces in hand are still not enough to mate.
+  # Shown with Gote's Mino at the bottom (view: gote), so the shape matches the diagrams above.
+  - id: strength-side
+    sfen: 'ln1g5/1ks1g1+R2/ppp6/3p5/9/9/9/9/9 b GSN 1'
+    gotehandRest: true
+    view: gote
+    crop: { files: [1, 9], ranks: [1, 4] }
+    expect:
+      - { ply: 0, noMateWithin: 9 }
+  # Break 1: a tokin against the gold on 5b, then a silver sacrifice at the castle's side.
+  - id: break-silver
+    sfen: 'ln1g2+R2/1ks+Pg4/ppp6/3p5/9/9/9/9/9 b GS 1'
+    gotehandRest: true
+    view: gote
+    crop: { files: [1, 9], ranks: [1, 4] }
+    moves: ['S*7a', '6a7a', '3a7a', '8b9b', 'G*8b']
+    verify: { kind: mate, plies: 5, alternatives: allowed }
+  # Break 2: a knight drop on the head of the 7c pawn.
+  - id: break-knight
+    sfen: 'ln1g5/1ks1g4/ppp2+R3/3p5/9/1N7/9/9/9 b GN 1'
+    gotehandRest: true
+    view: gote
+    crop: { files: [1, 9], ranks: [1, 6] }
+    moves: ['N*7d', '7c7d', '8f7d', '8b7a', 'G*8b']
+    verify: { kind: mate, plies: 5, alternatives: allowed }
+  # Defense: which gold takes the tokin matters.
+  - id: def-right-gold
+    sfen: 'ln1g2+R2/1ks1g4/ppp+P5/3p5/9/9/9/9/9 b GS 1'
+    gotehandRest: true
+    view: gote
+    crop: { files: [1, 9], ranks: [1, 4] }
+    moves: ['6c6b', '5b6b']
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, noMateWithin: 9 }
+  - id: def-wrong-gold
+    from: { position: def-right-gold, ply: 1 }
+    view: gote
+    crop: { files: [1, 9], ranks: [1, 4] }
+    moves: ['6a6b', 'S*7a', '8b9b', 'G*8b']
+    verify: { kind: legal }
+    expect:
+      - { ply: 1, mateWithin: 3 }
+    annotations:
+      - ply: 1
+        kind: bad-move
+sources: []
+status: review

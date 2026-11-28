@@ -1,0 +1,49 @@
+# Bulk batch (D8c). Concept entry on the castle template (NEEDS_CHECK: template fit, plan §3.9).
+id: castle/igyoku
+category: castle
+group: shared
+names:
+  ja: 居玉
+  kana: いぎょく
+  romaji: Igyoku
+  en: 'Sitting King'
+  aliases:
+    ja: []
+    en: []
+difficulty: 1
+tags: [king-safety]
+related: [castle/funa-gakoi, castle/mino-gakoi]
+chessAnalogy: none
+positions:
+  - id: completed
+    sfen: 'lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1'
+    expect:
+      - { ply: 0, piece: { square: '5i', is: K } }
+  - id: build
+    sfen: 'lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1'
+    moves: ['7g7f', '3c3d', '2g2f', '8c8d', '2f2e', '8d8e']
+    verify: { kind: legal }
+    expect:
+      - { ply: 6, piece: { square: '5i', is: K } }
+  - id: strength
+    sfen: 'lnsgkgsnl/8+R/2ppppp2/9/9/9/9/9/9 b GSN 1'
+    view: gote
+    expect:
+      - { ply: 0, noMateWithin: 7 }
+  - id: break-pawn
+    sfen: 'lnsgkgsnl/+R4P3/2ppppp2/9/9/9/9/9/9 b SP 1'
+    view: gote
+    moves: ['4b4a+', '5a4a', S*3b, '4a5a', G*4a]
+    verify: { kind: mate, plies: 5, alternatives: allowed }
+  - id: break-gold
+    sfen: 'lnsgkgsnl/+R5G2/2ppppp2/9/9/9/9/9/9 b GN 1'
+    view: gote
+    moves: ['3b4a', '5a4a', G*3b, '4a5a', G*4a]
+    verify: { kind: mate, plies: 5, alternatives: allowed }
+  - id: defense
+    sfen: 'lnsgkgsnl/+Rg3P3/2ppppp2/9/9/9/9/9/9 b SP 1'
+    view: gote
+    expect:
+      - { ply: 0, noMateWithin: 5 }
+sources: []
+status: review

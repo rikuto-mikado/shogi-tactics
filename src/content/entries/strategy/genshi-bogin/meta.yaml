@@ -1,0 +1,52 @@
+# Bulk batch (surprise / single-page strategies). Every line unsourced: TODO(verify).
+id: strategy/genshi-bogin
+category: strategy
+group: ibisha
+names:
+  ja: 原始棒銀
+  kana: げんしぼうぎん
+  romaji: Genshi bogin
+  en: 'Primitive Climbing Silver'
+  aliases:
+    ja: []
+    en: []
+difficulty: 1
+tags: [opening]
+related: [strategy/bogin]
+chessAnalogy: none
+positions:
+  - id: order
+    sfen: 'lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1'
+    view: sente
+    moves: ['2g2f', '8c8d', '2f2e', '8d8e', '3i3h', '4a3b', '3h2g', '8e8f', '8g8f', '8b8f', '2g2f', P*8g]
+    verify: { kind: legal }
+  - id: formation
+    from: { position: order, ply: 12 }
+    view: sente
+  - id: defense
+    from: { position: order, ply: 12 }
+    view: sente
+    moves: ['2f1e', '1c1d']
+    verify: { kind: legal }
+  - id: mistake-sente
+    from: { position: defense, ply: 0 }
+    view: sente
+    moves: ['2f1e', '8g8h+', '2h8h']
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, piece: { square: '8h', is: +p } }
+    annotations:
+      - ply: 1
+        kind: bad-move
+  - id: mistake-gote
+    from: { position: defense, ply: 1 }
+    view: sente
+    moves: ['8f7f', '7g7f']
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, piece: { square: '7f', is: P } }
+    annotations:
+      - ply: 1
+        kind: bad-move
+sources: []
+status: review

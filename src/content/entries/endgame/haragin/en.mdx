@@ -1,0 +1,54 @@
+## Overview
+
+Belly Silver (*haragin*) is a silver dropped right beside the king. A silver can't move sideways, so it isn't check, but its diagonal-back reach covers the square in front of the king and creates a <Term id="tsumero" />.
+
+{/* TODO(verify): the name's definition and usage against a source. */}
+
+## Pattern Diagram
+
+<Board position="basic" ply={1} />
+
+The silver has been dropped on <Sq sq="4a" />, beside Gote's king on <Sq sq="5a" />. The tokin on <Sq sq="3a" /> protects it, and its diagonal-back reach covers <Sq sq="5b" />.
+
+## Sequence
+
+<Board position="threat">
+  <Ply n={1}>Suppose Gote ignores it and drops a pawn far away.</Ply>
+  <Ply n={2}>Drop a gold on the king's head.</Ply>
+  <Ply n={3}>The gold takes it.</Ply>
+  <Ply n={4}>The silver captures on <Sq sq="5b" /> and promotes. Mate.</Ply>
+</Board>
+
+Before the silver drop, Sente has no mate within five moves. The belly silver turns it into a three-move tsumero.
+
+## Conditions
+
+1. **The silver is protected.** It lands next to the king, so the king takes it otherwise.
+2. **The silver covers the square in front of the king.**
+
+<Board position="cx-unprotected">
+  <Ply n={1}>Without the tokin, the silver is dropped unprotected.</Ply>
+  <Ply n={2}>The king takes it.</Ply>
+</Board>
+
+The defender can escape the threat by moving the king to <Sq sq="4b" />.
+
+<Board position="defense">
+  <Ply n={1}>The king steps to <Sq sq="4b" />. There is no mate within three moves here.</Ply>
+</Board>
+
+## Variations of the Pattern
+
+### A belly silver that is hisshi
+
+<Board position="var-hisshi" />
+
+In some positions the belly silver is <Term id="hisshi" />. See <EntryLink id="endgame/haragin-hisshi" />.
+
+## How to Prevent It
+
+Keep a defender covering the squares beside the king. Once the silver lands, check whether you can capture it or move the king away.
+
+## Related
+
+<EntryLink id="endgame/haragin-hisshi" />, <EntryLink id="endgame/harakin" />

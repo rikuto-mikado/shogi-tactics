@@ -1,0 +1,50 @@
+# Bulk batch. Built from verified positions of other entries (cross-entry `from`). TODO(verify): wording of the concept against a source.
+id: endgame/tsumero
+category: endgame
+group: yose
+names:
+  ja: 詰めろ
+  kana: つめろ
+  romaji: Tsumero
+  en: 'Tsumero (Mate Threat)'
+  aliases:
+    ja: []
+    en: []
+difficulty: 2
+tags: [basic]
+related: [endgame/hisshi, tesuji/tarefu]
+chessAnalogy: none
+positions:
+  # A dangling pawn threatens mate in one.
+  - id: basic
+    from: { entry: tesuji/tarefu, position: ap-endgame, ply: 0 }
+    moves: [P*2c]
+    verify: { kind: legal }
+    expect:
+      - { ply: 0, noMateWithin: 5 }
+      - { ply: 1, tsumero: true }
+  # Ignoring a tsumero: the threat is carried out.
+  - id: ignored
+    from: { entry: endgame/haragin, position: basic, ply: 0 }
+    moves: [S*4a, P*9e, G*5b, '6a5b', '4a5b+']
+    verify: { kind: legal }
+    expect:
+      - { ply: 1, tsumero: 3 }
+      - { ply: 2, mateWithin: 3 }
+    annotations:
+      - ply: 2
+        kind: bad-move
+  # Answering it: the king steps away and the threat is gone.
+  - id: answered
+    from: { entry: endgame/haragin, position: basic, ply: 0 }
+    moves: [S*4a, '5a4b']
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, noMateWithin: 3 }
+  # A stronger threat: hisshi.
+  - id: var-hisshi
+    from: { entry: endgame/kyogeki, position: basic, ply: 0 }
+    moves: ['9d9b']
+    verify: { kind: hisshi, mateWithin: 3 }
+sources: []
+status: review

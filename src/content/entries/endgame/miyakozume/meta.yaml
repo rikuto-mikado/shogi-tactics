@@ -1,0 +1,55 @@
+# Bulk batch. Name definition and usage: TODO(verify) against a source.
+id: endgame/miyakozume
+category: endgame
+group: mate
+names:
+  ja: 都詰め
+  kana: みやこづめ
+  romaji: Miyakozume
+  en: 'Center Mate (Miyakozume)'
+  aliases:
+    ja: []
+    en: []
+difficulty: 3
+tags: [mate-in-1, gold]
+chessAnalogy: none
+positions:
+  # The king on 5e, mated by a gold drop with a dragon and silver covering the rest.
+  - id: basic
+    sfen: '9/9/3+R5/9/4kS3/9/9/9/9 b 2G 1'
+    gotehandRest: true
+    moves: [G*5f]
+    verify: { kind: mate, plies: 1 }
+    annotations:
+      - ply: 1
+        highlights: [{ square: '5e', style: target }]
+  # Condition fails: without the silver, the gold is unprotected.
+  - id: cx-no-silver
+    sfen: '9/9/3+R5/9/4k4/9/9/9/9 b 2G 1'
+    gotehandRest: true
+    moves: [G*5f, '5e5f']
+    verify: { kind: legal }
+    expect:
+      - { ply: 0, noMateWithin: 3 }
+    annotations:
+      - ply: 1
+        kind: bad-move
+  # Condition fails: without the dragon, 6d is open.
+  - id: cx-no-dragon
+    sfen: '9/9/9/9/4kS3/9/9/9/9 b 2G 1'
+    gotehandRest: true
+    moves: [G*5f, '5e6d']
+    verify: { kind: legal }
+    expect:
+      - { ply: 0, noMateWithin: 3 }
+    annotations:
+      - ply: 1
+        kind: bad-move
+  # Variation: two dragons and a silver.
+  - id: var-dragons
+    sfen: '9/9/4g+R3/2+Ps5/4k4/1+R7/4S4/9/9 b 2G 1'
+    gotehandRest: true
+    moves: ['8f6f']
+    verify: { kind: mate, plies: 1, alternatives: allowed }
+sources: []
+status: review

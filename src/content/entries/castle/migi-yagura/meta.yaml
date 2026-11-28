@@ -1,0 +1,80 @@
+# Bulk batch (D8/D12). Castle shape, build order and evolvesTo edges: TODO(verify). Breaks/defense found by solver search on constructed positions.
+id: castle/migi-yagura
+category: castle
+group: shared
+names:
+  ja: 右矢倉
+  kana: みぎやぐら
+  romaji: Migi-yagura
+  en: 'Right Yagura'
+  aliases:
+    ja: []
+    en: []
+difficulty: 3
+tags: [king-safety, defense]
+related: [castle/yagura-gakoi]
+chessAnalogy: none
+positions:
+  # How to build it (one order; TODO(verify) against a source). Gote's moves are fillers.
+  - id: build
+    sfen: 'lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1'
+    moves:
+      [
+        '7g7f',
+        '3c3d',
+        '4g4f',
+        '8c8d',
+        '3g3f',
+        '7a6b',
+        '2h7h',
+        '5a4b',
+        '4i3h',
+        '4b3b',
+        '6i5h',
+        '6a5b',
+        '5h4g',
+        '5c5d',
+        '5i4h',
+        '9c9d',
+        '4h3g',
+        '1c1d',
+        '3g2h',
+        '4c4d',
+        '3i4h',
+        '9d9e',
+        '4h3g',
+      ]
+    verify: { kind: legal }
+    expect:
+      - { ply: 23, piece: { square: '2h', is: K } }
+    annotations:
+      - ply: 23
+        highlights: [{ square: '2h', style: focus }]
+  - id: completed
+    from: { position: build, ply: 23 }
+  # Strength: Gote's castle (shown at the bottom) against a dragon and pieces in hand.
+  - id: strength
+    sfen: 'ln6+R/1kg6/ppsg5/2pp5/9/9/9/9/9 b GSN 1'
+    view: gote
+    expect:
+      - { ply: 0, noMateWithin: 7 }
+  # Break 1 (constructed, found by search).
+  - id: break-1
+    sfen: 'ln7/1kg4R1/ppsg5/GPpp5/9/9/9/9/9 b RG 1'
+    view: gote
+    moves: ['9d8c', '8b7a', '2b7b+']
+    verify: { kind: mate, plies: 3, alternatives: allowed }
+  # Break 2 (constructed, found by search).
+  - id: break-2
+    sfen: 'lnG4+R1/1kg6/ppsg5/P1pp5/9/9/9/9/9 b RG 1'
+    view: gote
+    moves: ['7a7b', '8b7b', R*7a, '7b6b', '2a5a']
+    verify: { kind: mate, plies: 5, alternatives: allowed }
+  # Defense: one extra defender and the same attack no longer mates.
+  - id: defense
+    sfen: 'ln1s5/1kg4R1/ppsg5/GPpp5/9/9/9/9/9 b RG 1'
+    view: gote
+    expect:
+      - { ply: 0, noMateWithin: 5 }
+sources: []
+status: review

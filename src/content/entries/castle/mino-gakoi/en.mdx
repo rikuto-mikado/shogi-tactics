@@ -1,0 +1,100 @@
+## Overview
+
+The Mino Castle is the castle most often seen in Ranging Rook games. After the rook swings to the left, the king walks over to <Sq sq="2h" /> on the right, guarded by a silver on <Sq sq="3h" /> and golds on <Sq sq="4i" /> and <Sq sq="5h" /> (for Sente). With the gold, gold and silver lined up side by side, it is well suited to absorbing attacks that come in from the side.
+
+## Completed Diagram
+
+<Board position="completed-full" />
+
+Sente's Mino Castle: king on <Sq sq="2h" />, silver on <Sq sq="3h" />, golds on <Sq sq="4i" /> and <Sq sq="5h" />. The silver and both golds protect one another, so every defender is backed up by another.
+
+On the full board, the rook sits on <Sq sq="6h" /> (the fourth file from Sente's left) and the king is on the far side, away from it. Keeping the king away from the side where the fighting usually starts is the whole idea of pairing Ranging Rook with the Mino.
+
+<ChessAnalogy>
+  Like castling in chess, a castle tucks the king away from the center behind a wall of defenders. The differences: there is no special castling move, so the king walks there one step at a time (here it takes three king moves), and the wall is made of golds and silvers rather than pawns. Because captured pieces can be dropped back in, a castle also has to cope with attackers appearing right next to it.
+</ChessAnalogy>
+
+## How to Build It
+
+<Board position="build">
+  <Ply n={5}>The rook swings to <Sq sq="6h" />. This is Fourth File Rook.</Ply>
+  <Ply n={7}>The king starts walking right.</Ply>
+  <Ply n={11}>The king arrives on <Sq sq="2h" />.</Ply>
+  <Ply n={13}>The silver steps up to <Sq sq="3h" />, right next to the king.</Ply>
+  <Ply n={15}>The left gold comes to <Sq sq="5h" />, and the castle is complete.</Ply>
+  <Ply n={17}>The bishop moves up to <Sq sq="7g" />, getting ready for Gote's rook-file pawn.</Ply>
+</Board>
+
+This is one way to build it with Sente playing Fourth File Rook (Gote's moves are just one possible Static Rook setup). The castle pieces move in this order: king to <Sq sq="2h" />, silver to <Sq sq="3h" />, gold to <Sq sq="5h" />. The gold on <Sq sq="4i" /> never moves from its starting square.
+
+{/* TODO(verify): standard move orders per Ranging Rook strategy, and what to do if attacked mid-build, need sources (plan §2.2 castle "How to build it"). */}
+
+## Strengths
+
+Because the three generals stick together, an attack from the side doesn't break through easily. The next diagram shows Gote's Mino with the board flipped, so the castle is at the bottom.
+
+<Board position="strength-side" />
+
+Sente has a dragon on <Sq sq="3b" /> and a gold, silver and knight in hand. Even so, the solver finds no mate within nine moves here. The golds on <Sq sq="5b" /> and <Sq sq="6a" /> block the dragon's lines from the side, while the silver and king sit safely behind them.
+
+## Weaknesses and How to Break It
+
+The flip side is that once one gold or silver is pried away, or the attack comes from above the king, the castle can fall apart faster than you'd expect. Here are two ways to break it, both shown with Gote's Mino at the bottom.
+
+### From the side: a silver sacrifice drags the king out
+
+<Board position="break-silver">
+  <Ply n={1}>Drop a silver on <Sq sq="7a" />, next to the gold. A silver moves diagonally backward too, so this is check on the king on <Sq sq="8b" />.</Ply>
+  <Ply n={2}>The gold takes the silver.</Ply>
+  <Ply n={3}>With the gold gone, the dragon's path to <Sq sq="7a" /> is open. It captures with check.</Ply>
+  <Ply n={4}>The king runs to the edge, <Sq sq="9b" />.</Ply>
+  <Ply n={5}>A gold on <Sq sq="8b" />, protected by the dragon, is mate.</Ply>
+</Board>
+
+The tokin on <Sq sq="6b" /> was tying down the gold on <Sq sq="5b" />, so the defenders could no longer work together. Gote has other replies along the way, but the solver confirms every one of them is mated within five moves.
+
+### From above: a knight on the pawn's head
+
+<Board position="break-knight">
+  <Ply n={1}>Drop a knight on <Sq sq="7d" />. Check.</Ply>
+  <Ply n={2}>The pawn takes the knight.</Ply>
+  <Ply n={3}>The other knight recaptures, and it's check again.</Ply>
+  <Ply n={4}>The king steps to <Sq sq="7a" />.</Ply>
+  <Ply n={5}>A gold on <Sq sq="8b" />, protected by the knight, is mate.</Ply>
+</Board>
+
+Here there are few defenders above the king, around the pawn on <Sq sq="7c" />, and a knight attack from above breaks the castle. Again, the solver confirms a mate within five moves against every defense.
+
+## Defensive Technique
+
+When a tokin attacks one of the golds, which gold takes it makes a big difference.
+
+<Board position="def-right-gold">
+  <Ply n={1}>A tokin comes in to <Sq sq="6b" />.</Ply>
+  <Ply n={2}>Take it with the gold on <Sq sq="5b" />. Now the solver finds no mate for Sente within nine moves.</Ply>
+</Board>
+
+Taking with the gold on <Sq sq="6a" /> instead strips the guard from beside the king.
+
+<Board position="def-wrong-gold">
+  <Ply n={1}>Capturing with the gold next to the king is a mistake.</Ply>
+  <Ply n={2}>A silver drop on the empty <Sq sq="7a" /> gives check.</Ply>
+  <Ply n={3}>The king runs to <Sq sq="9b" />.</Ply>
+  <Ply n={4}>A gold drop mates.</Ply>
+</Board>
+
+A good rule when defending the Mino: move the gold next to the king as little as you can.
+
+## Evolutions and Variants
+
+The Mino can be rebuilt into shapes that reinforce the area above the king, notably the <Term id="takamino" /> and the <Term id="ginkanmuri" />. The version with only one gold is called the <Term id="kata-mino" />. Each will get its own entry.
+
+{/* TODO(verify): the exact piece placement of each variant and the transition move orders, before the family chart is built (plan §3.5). */}
+
+## Strategies It Pairs With
+
+The Mino is used with many Ranging Rook openings, such as Fourth File Rook, Third File Rook, Central Rook and Opposing Rook. Swinging the rook to the left empties the right side, and the king can castle there in just a few moves.
+
+## Related
+
+For the final mating shape when a Mino falls apart, see <EntryLink id="endgame/atamakin" />.

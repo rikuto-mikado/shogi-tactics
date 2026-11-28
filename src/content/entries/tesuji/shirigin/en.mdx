@@ -1,0 +1,62 @@
+## Overview
+
+The tail silver (*shirigin*) is a silver dropped directly behind the king (on the side of its own camp). Its diagonal-back moves cover the squares beside the king.
+
+## Basic Diagram
+
+<Board position="basic" ply={1} />
+
+A silver has been dropped on <Sq sq="5a" />, behind Gote's king on <Sq sq="5b" />.
+
+## Sequence and Explanation
+
+<Board position="basic">
+  <Ply n={1}>Drop the silver behind the king. It isn't check, but it covers <Sq sq="4b" /> and <Sq sq="6b" /> and threatens mate: a tsumero.</Ply>
+</Board>
+
+Before the drop, Sente has no mate within three moves.
+
+## Why It Works
+
+A silver can't move straight back, so it doesn't give check, but it covers the two diagonal-back squares beside the king and narrows its escapes.
+
+## Conditions
+
+Unprotected, the silver is taken by the king.
+
+<Board position="cx">
+  <Ply n={1}>Here the tokin on <Sq sq="4d" /> is missing.</Ply>
+  <Ply n={2}>The king takes the silver.</Ply>
+</Board>
+
+## Applied Examples
+
+### With a silver
+
+<Board position="ap-silver">
+  <Ply n={1}>A tail silver working with the silver on <Sq sq="4b" />.</Ply>
+</Board>
+
+### With a gold
+
+<Board position="ap-gold">
+  <Ply n={1}>A tail silver working with the gold on <Sq sq="4d" />.</Ply>
+</Board>
+
+### A full-board example
+
+<Board position="ap-fullboard">
+  <Ply n={1}>The same shape with both kings on the board (constructed for illustration).</Ply>
+</Board>
+
+## Defending Against It
+
+Keep the square directly behind the king filled with a defender.
+
+## How It Differs From Similar Tesuji
+
+<EntryLink id="endgame/shirikin" /> is a mate with a gold behind the king; the tail silver is an attacking move with a silver.
+
+## Related
+
+<EntryLink id="endgame/shirikin" />, <EntryLink id="endgame/haragin" />

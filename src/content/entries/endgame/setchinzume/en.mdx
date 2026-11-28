@@ -1,0 +1,50 @@
+## Overview
+
+Corner Mate (*setchinzume*) means driving the king into a corner of the board and mating it there. A cornered king has few escapes, so few pieces are needed.
+
+{/* TODO(verify): the name's definition and usage against a source. */}
+
+## Pattern Diagram
+
+<Board position="basic" ply={3} />
+
+The king has been driven into the corner on <Sq sq="1a" /> and mated.
+
+## Sequence
+
+<Board position="basic">
+  <Ply n={1}>Drop a gold below the king with check, pushing it toward the corner.</Ply>
+  <Ply n={2}>The king runs into the corner (the solver confirms mate in three against every defense).</Ply>
+  <Ply n={3}>A silver drop mates.</Ply>
+</Board>
+
+## Conditions
+
+1. **Check from the side that pushes the king toward the corner.** Check from the wrong side and it runs into open space.
+
+<Board position="cx-wrong">
+  <Ply n={1}>This silver check comes from the wrong side.</Ply>
+  <Ply n={2}>The king runs toward open space. There is no mate within three moves here.</Ply>
+</Board>
+
+## Variations of the Pattern
+
+### A gold from the side
+
+<Board position="var-side" />
+
+A check from the side with <Move usi="G*3b" /> also leaves the king only the corner, and <Move usi="S*2b" /> mates.
+
+### Hemmed in by its own pawn
+
+<Board position="var-pawn" />
+
+With Gote's own pawn on <Sq sq="2a" />, the finish is <Move usi="S*1b" />.
+
+## How to Prevent It
+
+Get the king toward open space before it is driven into a corner.
+
+## Related
+
+<EntryLink id="endgame/drive-king-down" />

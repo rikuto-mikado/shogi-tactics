@@ -1,0 +1,23 @@
+---
+/**
+ * Site mark: a shogi piece built from three stacked blocks (the same outline as
+ * public/favicon.svg). Emerald from the tokens; decorative next to the site name.
+ */
+interface Props {
+  size?: number;
+}
+const { size = 24 } = Astro.props;
+---
+
+<svg class="site-logo" viewBox="0 0 32 32" width={size} height={size} aria-hidden="true" focusable="false">
+  <defs>
+    <clipPath id="site-logo-piece">
+      <path d="M16 2.5 25.5 6.5 28 29.5H4L6.5 6.5Z"></path>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#site-logo-piece)">
+    <rect x="0" y="0" width="32" height="10.5" class="site-logo-a"></rect>
+    <rect x="0" y="12.5" width="32" height="7.5" class="site-logo-b"></rect>
+    <rect x="0" y="22" width="32" height="8" class="site-logo-c"></rect>
+  </g>
+</svg>

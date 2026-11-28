@@ -1,0 +1,203 @@
+---
+/**
+ * Language home (CLAUDE.md §12 Home page): hero (copy, CTAs, stats, the completed
+ * Mino Castle on the full-quality board), the four category pillars, "Continue where you
+ * left off" and "Start here". The page is static; a small script fills in local progress.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EntryCard from '../../components/ui/EntryCard.astro';
+import { BoardSvg } from '../../components/board/BoardSvg.tsx';
+import { CardThumb } from '../../components/board/CardThumb.tsx';
+import { makeLayout } from '../../components/board/geometry.ts';
+import { cardThumb } from '../../components/board/card-thumb.ts';
+import { CATEGORIES, allEntries, allMetas, categoryUrl, entryTitle, entryUrl, metaLookup } from '../../lib/entries.ts';
+import { resolveLine } from '../../lib/line.ts';
+import { startOrder } from '../../lib/home.ts';
+import { drillIdsOf } from '../../lib/studio/drill-ids.ts';
+import { drillKey } from '../../lib/studio/progress.ts';
+import { describePosition } from '../../lib/shogi/index.ts';
+import { LOCALES, isLang, t } from '../../i18n/utils.ts';
+
+export function getStaticPaths() {
+  return LOCALES.map((lang) => ({ params: { lang } }));
+}
+const { lang } = Astro.params;
+if (!isLang(lang)) throw new Error(`bad lang ${lang}`);
+
+const visible = await allEntries();
+const metas = await allMetas();
+const lookup = await metaLookup();
+const byId = new Map(metas.map((m) => [m.id, m]));
+const isVisible = new Set(visible.map((m) => m.id));
+const drillKeys = (id: string): string[] => {
+  const m = byId.get(id);
+  return m ? drillIdsOf(m).map((x) => drillKey(id, x)) : [];
+};
+const totalDrills = visible.reduce((n, m) => n + drillIdsOf(m).length, 0);
+
+// --- Hero diagram: the completed Mino Castle, from its validated meta.yaml position.
+const HERO = { entry: 'castle/mino-gakoi', position: 'completed-full' } as const;
+const heroMeta = byId.get(HERO.entry);
+const heroPos = heroMeta?.positions.find((p) => p.id === HERO.position);
+if (!heroMeta || !heroPos) throw new Error(`home hero: ${HERO.entry}#${HERO.position} not found`);
+const heroLine = resolveLine(heroMeta, heroPos, lookup);
+const heroBoard = heroLine.positions[0];
+if (!heroBoard) throw new Error('home hero: empty line');
+// Its own ply-0 annotation, else the trunk's annotation at the branch point.
+const trunkPos = heroLine.trunk
+  ? byId.get(heroLine.trunk.entry)?.positions.find((p) => p.id === heroLine.trunk?.position)
+  : undefined;
+const heroAnn =
+  heroPos.annotations.find((a) => a.ply === 0) ?? trunkPos?.annotations.find((a) => a.ply === heroLine.trunk?.ply);
+const heroName = entryTitle(heroMeta, lang);
+// `*…*` in the headline marks the accent (emerald) phrase.
+const heroTitle = t(lang, 'home.hero.title').split('*');
+const heroLabel = t(lang, 'home.hero.boardLabel', {
+  name: heroName,
+  position: describePosition(heroBoard, { locale: lang, gotehandRest: heroLine.gotehandRest }),
+});
+
+// --- Category pillars: a representative validated diagram per category, on the full board.
+const PILLAR_ENTRY = {
+  strategy: 'strategy/shikenbisha',
+  castle: 'castle/yagura-gakoi',
+  tesuji: 'tesuji/tarefu',
+  endgame: 'endgame/atamakin',
+} as const;
+const pillars = CATEGORIES.map((c) => {
+  const rep = byId.get(PILLAR_ENTRY[c]) ?? visible.find((e) => e.category === c && e.parent === undefined);
+  const thumb = rep ? cardThumb(rep, lookup) : null;
+  const inCat = visible.filter((e) => e.category === c);
+  return {
+    c,
+    thumb,
+    count: inCat.length,
+    keys: inCat.flatMap((e) => drillKeys(e.id)),
+  };
+});
+
+// --- Start here: difficulty-1 top-level entries with drills, round-robin by category.
+const starters = startOrder(
+  visible.filter((e) => e.parent === undefined && e.difficulty === 1 && drillIdsOf(e).length > 0),
+  CATEGORIES,
+);
+
+const homeData = {
+  cards: `/${lang}/cards/`,
+  entries: Object.fromEntries(visible.map((m) => [m.id, drillKeys(m.id)])),
+  start: starters.map((e) => ({ id: e.id, category: e.category, drills: drillKeys(e.id) })),
+  pillars: Object.fromEntries(pillars.map((p) => [p.c, p.keys])),
+};
+---
+
+<BaseLayout pieces lang={lang} title={t(lang, 'site.name')} description={t(lang, 'site.tagline')} path="">
+  <section class="home-hero" aria-labelledby="hero-title">
+    <div class="home-hero-text">
+      <h1 id="hero-title" class="home-hero-title">
+        {heroTitle.map((part, i) => (i % 2 === 1 ? <span class="home-accent">{part}</span> : part))}
+      </h1>
+      <p class="home-hero-lead">{t(lang, 'home.hero.lead')}</p>
+      <div class="home-cta">
+        <a href={categoryUrl(lang, 'castle')} class="btn btn-primary" data-cta-start>
+          {t(lang, 'home.cta.start')}
+        </a>
+        <a href={categoryUrl(lang, 'strategy')} class="btn btn-neutral" data-cta-strategy>
+          {t(lang, 'home.cta.strategy')}
+        </a>
+      </div>
+      <dl class="home-stats" aria-label={t(lang, 'home.stats.label')}>
+        <div>
+          <dt>{t(lang, 'home.stats.entries')}</dt>
+          <dd>{visible.length}</dd>
+        </div>
+        <div>
+          <dt>{t(lang, 'home.stats.drills')}</dt>
+          <dd>{totalDrills}</dd>
+        </div>
+        <div>
+          <dt>{t(lang, 'home.stats.saved')}</dt>
+          <dd data-stat-saved>0</dd>
+        </div>
+      </dl>
+    </div>
+    <figure class="home-hero-board">
+      <BoardSvg
+        position={heroBoard}
+        layout={makeLayout(undefined, heroPos.view === 'gote')}
+        ariaLabel={heroLabel}
+        coordStyle={lang}
+        pieceStyle="kanji"
+        lastMove={heroLine.prevMove ?? null}
+        highlights={heroAnn?.highlights}
+        arrows={heroAnn?.arrows}
+      />
+      {isVisible.has(heroMeta.id) && (
+        <figcaption>
+          <a href={entryUrl(lang, heroMeta.id)}>{t(lang, 'home.hero.position', { name: heroName })} →</a>
+        </figcaption>
+      )}
+    </figure>
+  </section>
+
+  <section class="home-section" aria-labelledby="cats">
+    <h2 id="cats" class="home-h2">
+      {t(lang, 'home.categories')}
+    </h2>
+    <ul class="pillar-grid">
+      {pillars.map((p) => (
+        <li>
+          <a href={categoryUrl(lang, p.c)} class="pillar-card">
+            {p.thumb && (
+              <div class="pillar-thumb" aria-hidden="true">
+                <CardThumb thumb={p.thumb} />
+              </div>
+            )}
+            <div class="pillar-body">
+              <span class="pillar-head">
+                <span class="pillar-title">{t(lang, `category.${p.c}`)}</span>
+                <span
+                  class="pillar-drills"
+                  data-pillar={p.c}
+                  data-template={t(lang, 'home.pillar.drills', { solved: '{solved}', total: p.keys.length })}
+                >
+                  {t(lang, 'home.pillar.drills', { solved: 0, total: p.keys.length })}
+                </span>
+              </span>
+              <span class="pillar-desc">{t(lang, `category.${p.c}.desc`)}</span>
+              <span class="pillar-count">{t(lang, 'home.pillar.entries', { n: p.count })}</span>
+            </div>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="home-section" aria-labelledby="continue" data-continue hidden>
+    <h2 id="continue" class="home-h2">
+      {t(lang, 'home.continue')}
+    </h2>
+    <ul class="card-grid" data-continue-list></ul>
+  </section>
+
+  {starters.length > 0 && (
+    <section class="home-section" aria-labelledby="start-here">
+      <h2 id="start-here" class="home-h2">
+        {t(lang, 'home.startHere')}
+      </h2>
+      <p class="home-section-desc">{t(lang, 'home.startHere.desc')}</p>
+      <ul class="card-grid" data-start-list>
+        {starters.map((m, i) => (
+          <EntryCard meta={m} lang={lang} hidden={i >= 3} />
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <script type="application/json" id="home-data" set:html={JSON.stringify(homeData).replace(/</g, '\\u003c')} />
+</BaseLayout>
+
+<script>
+  import { initHome } from '../../components/home/home.ts';
+
+  initHome();
+</script>

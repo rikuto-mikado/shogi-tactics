@@ -1,0 +1,61 @@
+## Overview
+
+A hostage piece (*shichigoma*) is an enemy piece you can capture whenever you like. You leave it there and take it when you need it, as if it were pawned.
+
+## Basic Diagram
+
+<Board position="basic" ply={1} />
+
+Gote's lance on <Sq sq="1a" /> can be taken by the dragon on <Sq sq="2b" /> at any time, and it has nowhere to go.
+
+## Sequence and Explanation
+
+<Board position="basic">
+  <Ply n={1}>Take it when you need it.</Ply>
+</Board>
+
+## Why It Works
+
+A hostage works almost like an extra piece in hand: the capture is always available, so you can play other moves first.
+
+## Conditions
+
+A piece that captures back when you go for it is no hostage.
+
+<Board position="cx">
+  <Ply n={1}>The dragon moves where the silver covers it...</Ply>
+  <Ply n={2}>...and the silver takes it.</Ply>
+</Board>
+
+## Applied Examples
+
+### A knight hostage
+
+<Board position="ap-knight">
+  <Ply n={1}>The knight on <Sq sq="1a" /> can't escape the dragon either; the dragon steps back and keeps it pinned.</Ply>
+</Board>
+
+### Taking it later
+
+<Board position="ap-later">
+  <Ply n={1}>Play something else first,</Ply>
+  <Ply n={3}>then take the lance.</Ply>
+</Board>
+
+### Taken by a gold
+
+<Board position="ap-gold">
+  <Ply n={1}>It doesn't need a major piece; any piece that can take it at will makes it a hostage.</Ply>
+</Board>
+
+## Defending Against It
+
+Avoid leaving your own pieces on squares with no way out.
+
+## How It Differs From Similar Tesuji
+
+A <EntryLink id="tesuji/ryotori" /> attacks two pieces now; a hostage is a capture you keep in reserve.{/* NEEDS_CHECK(user): concept entry on the tesuji template (plan §3.9). */}
+
+## Related
+
+<EntryLink id="tesuji/ryotori" />

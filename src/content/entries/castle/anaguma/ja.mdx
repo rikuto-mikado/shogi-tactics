@@ -1,0 +1,64 @@
+## 概要
+
+玉を盤の隅（先手なら<Sq sq="9i" />か<Sq sq="1i" />）に入れ、まわりを金銀で固める囲いの総称です。居飛車が組めば<EntryLink id="castle/ibisha-anaguma" />、振り飛車が組めば<EntryLink id="castle/furibisha-anaguma" />と呼ばれます。
+
+{/* TODO(verify): general claims about Anaguma against a source; never claim it "can never be mated" (CLAUDE.md §2-5). */}
+
+## 完成図
+
+<Board position="completed" />
+
+居飛車穴熊の完成形です。玉が<Sq sq="9i" />の隅にいます。
+
+## 組み方
+
+<Board position="build">
+  <Ply n={1}>玉を隅に入れる最後の段階です（振り飛車穴熊の例）。</Ply>
+  <Ply n={4}>穴熊の完成です。</Ply>
+</Board>
+
+## 長所
+
+隅の玉は、まわりを駒に囲まれていて、王手そのものがかかりにくくなります。
+
+<Board position="strength" />
+
+この図では、相手が多くの駒を持っていても9手以内の詰みはありません（ソルバーで確認、説明用の局面）。ただし、どんな場合でも詰まないわけではありません。
+
+## 短所と崩し方
+
+守りの駒を1枚ずつはがされたり、桂や香で隅をねらわれたりすると崩れます。
+
+### 桂と馬で隅をねらう
+
+<Board position="break-knight">
+  <Ply n={1}>桂で香を取って成ります。</Ply>
+  <Ply n={5}>香を打って詰みです（5手以内の詰みをソルバーで確認）。</Ply>
+</Board>
+
+### 横から崩す
+
+<Board position="break-side">
+  <Ply n={1}>横から攻めます。</Ply>
+  <Ply n={3}>詰みです（ソルバーで確認、説明用の局面）。</Ply>
+</Board>
+
+## 受けの技術
+
+守りの駒を1枚足すだけで、同じ攻めが届かなくなることがあります。
+
+<Board position="defense" />
+
+この図では5手以内の詰みはありません（ソルバーで確認、説明用の局面）。
+
+## 発展形・バリエーション
+
+<EntryLink id="castle/ibisha-anaguma" />と<EntryLink id="castle/furibisha-anaguma" />のほか、<EntryLink id="castle/millennium" />と比べられることもあります。
+
+## 相性の良い戦法
+
+居飛車・振り飛車のどちらでも、持久戦で使われます。
+
+## 関連
+
+<EntryLink id="endgame/breaking-anaguma" />

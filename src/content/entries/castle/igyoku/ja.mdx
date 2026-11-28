@@ -1,0 +1,63 @@
+## 概要
+
+玉を最初の位置（先手なら<Sq sq="5i" />）から動かさずに戦うことです。囲いを組まないので手数はかかりませんが、戦いが始まると玉の近くで駒がぶつかりやすく、危険な形とされます。{/* TODO(verify): evaluative wording against a source. */}
+
+## 完成図
+
+<Board position="completed" />
+
+平手の初期配置です。玉は<Sq sq="5i" />にいます。
+
+## 組み方
+
+<Board position="build">
+  <Ply n={6}>飛車先の歩を伸ばしましたが、玉はまだ<Sq sq="5i" />のままです。</Ply>
+</Board>
+
+囲いを組まずに攻めを始めると、この形のまま戦うことになります。
+
+## 長所
+
+囲いに手数をかけない分、攻めの準備を早く進められます。
+
+<Board position="strength" />
+
+後手の居玉の例です。竜が離れた場所にいるだけなら、この図では7手以内の詰みはありません（ソルバーで確認、説明用の局面）。
+
+## 短所と崩し方
+
+竜や大駒が自陣に入ってくると、金銀が玉の左右に並んでいるだけでは守りきれません。どちらも後手の居玉を下にして表示しています。
+
+### 竜とと金で崩す
+
+<Board position="break-pawn">
+  <Ply n={1}>歩が成って金を取ります。</Ply>
+  <Ply n={5}>詰みです（5手以内の詰みをソルバーで確認、説明用の局面）。</Ply>
+</Board>
+
+### 竜と金で崩す
+
+<Board position="break-gold">
+  <Ply n={1}>金で金を取ります。</Ply>
+  <Ply n={5}>詰みです（ソルバーで確認）。</Ply>
+</Board>
+
+## 受けの技術
+
+玉の近くに守りの駒を1枚足すと、同じ攻めが届かなくなります。
+
+<Board position="defense" />
+
+<Sq sq="8b" />に金があれば、この図では5手以内の詰みはありません（ソルバーで確認、説明用の局面）。
+
+## 発展形・バリエーション
+
+居玉から玉を動かして囲いを組むと、<EntryLink id="castle/funa-gakoi" />や<EntryLink id="castle/mino-gakoi" />などになります。
+
+## 相性の良い戦法
+
+急戦の序盤や力戦で見られます。
+
+## 関連
+
+<EntryLink id="castle/funa-gakoi" />、<EntryLink id="castle/mino-gakoi" />

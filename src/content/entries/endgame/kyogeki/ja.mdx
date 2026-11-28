@@ -1,0 +1,48 @@
+## 概要
+
+玉を両側からはさむように攻めて、逃げ道をなくす寄せ方です。片側を大駒などで押さえ、反対側から持ち駒で迫ります。
+
+{/* TODO(verify): the name's definition and usage against a source. */}
+
+## パターン図
+
+<Board position="basic" ply={1} />
+
+竜が<Sq sq="9b" />に入り、二段目を横に押さえた局面です。先手は金を持っていて、後手の持ち駒はありません。
+
+## 手順
+
+<Board position="basic">
+  <Ply n={1}>竜を二段目に入れます。王手ではありませんが、玉は下へ逃げられず、次の金打ちを防げません（ソルバーで必至を確認）。</Ply>
+</Board>
+
+## 成立条件
+
+1. **片側を押さえる駒と、反対側から迫る駒の両方があること。**
+2. **押さえる駒が正しい段にいること。**
+
+<Board position="cx-no-gold">
+  <Ply n={1}>持ち駒がないと、竜だけでは詰ませられません。</Ply>
+  <Ply n={2}>この図では3手以内の詰みはありません。</Ply>
+</Board>
+
+<Board position="cx-wrong-rank">
+  <Ply n={1}>竜が三段目だと、二段目が空いてしまいます。</Ply>
+  <Ply n={2}>玉が<Sq sq="5b" />へ逃げます。この図では3手以内の詰みはありません。</Ply>
+</Board>
+
+## パターンの変化
+
+### と金と持ち駒ではさむ
+
+<Board position="var-tokin" />
+
+と金を<Sq sq="6c" />に寄せると、玉の前をふさぎつつ、金打ちをねらう必至になります。
+
+## 防ぎ方
+
+玉を盤の中央や広いほうへ早めに逃がし、両側から押さえられる前に逃げ道を確保します。
+
+## 関連
+
+<EntryLink id="endgame/hisshi" />、<EntryLink id="endgame/shibari" />

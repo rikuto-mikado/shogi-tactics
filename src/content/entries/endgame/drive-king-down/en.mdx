@@ -1,0 +1,50 @@
+## Overview
+
+The proverb *gyoku wa gedan ni otose* means "drive the king down": a king pushed back to its own back ranks is easier to mate, because it has nothing behind it.
+
+{/* TODO(verify): the proverb's wording against a source. */}
+
+## Pattern Diagram
+
+<Board position="basic" ply={3} />
+
+A check from above has pushed the king down to rank a, where Head Gold mates.
+
+## Sequence
+
+<Board position="basic">
+  <Ply n={1}>Check with a gold from in front of the king.</Ply>
+  <Ply n={2}>The king drops back to rank a.</Ply>
+  <Ply n={3}>Now Head Gold mates the king on the bottom rank.</Ply>
+</Board>
+
+## Conditions
+
+1. **Check from the side that pushes the king down.** A check from behind lets it climb toward open space.
+
+<Board position="cx-up">
+  <Ply n={1}>The gold is dropped behind the king.</Ply>
+  <Ply n={2}>The king climbs up. There is no mate within three moves here.</Ply>
+</Board>
+
+## Variations of the Pattern
+
+### Down into the corner
+
+<Board position="var-corner" />
+
+A king driven into a bottom corner has even fewer escapes (<EntryLink id="endgame/setchinzume" />).
+
+### What it leads to
+
+<Board position="var-atamakin" />
+
+A king on the bottom rank is an easy target for <EntryLink id="endgame/atamakin" />.
+
+## How to Prevent It
+
+The defender keeps an escape route upward so the king isn't pushed down.
+
+## Related
+
+<EntryLink id="endgame/atamakin" />, <EntryLink id="endgame/setchinzume" />

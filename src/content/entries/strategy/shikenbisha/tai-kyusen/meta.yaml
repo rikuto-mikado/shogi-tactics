@@ -1,0 +1,54 @@
+id: strategy/shikenbisha/tai-kyusen
+category: strategy
+group: furibisha
+kind: hub
+parent: strategy/shikenbisha
+order: 1
+# Batch D3: grouping sub-hub for Static Rook's rapid attacks (plan §3.1). TODO(verify) all lines.
+summary:
+  ja: 居飛車が囲いを簡単にすませて、早めに攻めてくる作戦への対応です。
+  en: Answering Static Rook setups that castle lightly and attack early.
+names:
+  ja: 対急戦
+  kana: たいきゅうせん
+  romaji: Tai-kyusen
+  en: vs. Rapid Attacks
+  aliases:
+    ja: []
+    en: []
+difficulty: 2
+tags: [opening, rook]
+chessAnalogy: none
+positions:
+  # The shared trunk: Sente's 4-6 pawn after a light castle (one common branch point; TODO(verify)).
+  - id: order
+    from: { entry: strategy/shikenbisha, position: order-gote, ply: 14 }
+    view: gote
+    moves: ['4g4f', '7a7b']
+    name: { ja: 急戦の分岐点, en: Branch point for rapid attacks }
+    expect:
+      - { ply: 0, piece: { square: 7h, is: K } }
+      - { ply: 2, piece: { square: 7b, is: s } }
+    annotations:
+      - ply: 1
+        highlights: [{ square: 4f, style: focus }]
+  # Formation: Right Fourth File Rook against Gote's Fourth File Rook and Mino.
+  - id: formation
+    from: { entry: strategy/shikenbisha/tai-migi-shikenbisha, position: main, ply: 9 }
+    view: gote
+    expect:
+      - { ply: 0, piece: { square: 4h, is: R } }
+      - { ply: 0, piece: { square: 4b, is: r } }
+  # Static Rook's castle in these lines: the Boat Castle, left light so the attack comes fast.
+  - id: plan-funa
+    from: { position: order, ply: 2 }
+    view: gote
+    crop: { files: [5, 9], ranks: [6, 9] }
+    annotations:
+      - ply: 0
+        highlights:
+          - { square: 7h, style: weak }
+          - { square: 5h, style: focus }
+          - { square: 6i, style: focus }
+sources: []
+status: review

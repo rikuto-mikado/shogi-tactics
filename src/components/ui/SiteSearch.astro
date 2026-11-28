@@ -1,0 +1,68 @@
+---
+/**
+ * Header search (CLAUDE.md §12): a combobox over entry names (`/{lang}/search-names.json`,
+ * exact/prefix matches on kanji, kana, romaji, English and aliases first) and the
+ * per-language Pagefind index for full text, both loaded lazily on first focus or input.
+ * Submitting goes to `/{lang}/search?q=…`; without JS it is a plain GET form.
+ * On phones it is a sheet at the top of the screen, opened from the tab bar's search button.
+ */
+import { type Lang, t } from '../../i18n/utils.ts';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+---
+
+<form
+  role="search"
+  id="site-search"
+  action={`/${lang}/search`}
+  method="get"
+  class="site-search"
+  data-site-search
+  data-names={`/${lang}/search-names.json`}
+  data-count-template={t(lang, 'search.count')}
+>
+  <label for="site-q" class="sr-only">
+    {t(lang, 'search.label')}
+  </label>
+  <div class="site-search-field">
+    <svg class="site-search-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"></circle>
+      <path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+    </svg>
+    <input
+      id="site-q"
+      name="q"
+      type="search"
+      role="combobox"
+      aria-autocomplete="list"
+      aria-expanded="false"
+      aria-controls="site-q-list"
+      autocomplete="off"
+      enterkeyhint="search"
+      placeholder={t(lang, 'search.placeholder')}
+    />
+    <button type="button" class="site-search-close" data-search-close>
+      {t(lang, 'search.close')}
+    </button>
+  </div>
+  <div class="site-search-pop" data-pop hidden>
+    <ul id="site-q-list" role="listbox" aria-label={t(lang, 'search.results')}></ul>
+    <p class="site-search-note" data-none hidden>
+      {t(lang, 'search.none')}
+    </p>
+    <a class="site-search-all" data-all href={`/${lang}/search`}>
+      {t(lang, 'search.all')} →
+    </a>
+  </div>
+  <p class="sr-only" aria-live="polite" data-live></p>
+</form>
+
+<script>
+  import { initSiteSearch } from './site-search.ts';
+
+  const form = document.querySelector<HTMLFormElement>('[data-site-search]');
+  if (form) initSiteSearch(form);
+</script>

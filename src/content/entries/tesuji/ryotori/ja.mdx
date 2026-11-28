@@ -1,0 +1,65 @@
+## 概要
+
+1手で相手の駒を2枚同時にねらう手です。相手は1手で片方しか助けられないので、もう片方を取れます。駒の種類ごとに名前のついた形があります。
+
+## 基本図
+
+<Board position="basic" ply={1} />
+
+桂の両取りの例です。<Sq sq="5c" />の桂が<Sq sq="6a" />と<Sq sq="4a" />の金を同時にねらっています。
+
+## 手順と解説
+
+<Board position="basic">
+  <Ply n={1}>2枚に同時に当てます。</Ply>
+  <Ply n={2}>片方を逃がしても……</Ply>
+  <Ply n={3}>もう片方を取れます。</Ply>
+</Board>
+
+## なぜ効くのか
+
+1手でできるのは駒1枚の移動か打つことだけです。2か所が同時にねらわれると、両方は守れません。
+
+## 成立条件
+
+両取りをかけた駒そのものが取られる場所では成立しません。
+
+<Board position="cx">
+  <Ply n={1}><Sq sq="5b" />の銀が桂の着地点に利いています。</Ply>
+  <Ply n={2}>桂が取られて終わりです。</Ply>
+</Board>
+
+## 応用例
+
+### 銀の両取り
+
+<Board position="ap-silver">
+  <Ply n={1}>銀の斜め後ろの利きで金2枚をねらいます（<EntryLink id="tesuji/wariuchi-no-gin" />）。</Ply>
+  <Ply n={3}>金を取りました。</Ply>
+</Board>
+
+### 飛車の両取り
+
+<Board position="ap-rook">
+  <Ply n={1}>飛車の縦と横の利きでねらいます（<EntryLink id="tesuji/juji-bisha" />）。</Ply>
+  <Ply n={3}>銀を取りました。</Ply>
+</Board>
+
+### 角の両取り（盤全体）
+
+<Board position="ap-bishop">
+  <Ply n={1}>角の斜めの利きで遠くの2枚をねらいます（<EntryLink id="tesuji/tomi-no-kaku" />、説明用の局面）。</Ply>
+  <Ply n={3}>金を取りました。</Ply>
+</Board>
+
+## 受け方
+
+両取りを防ぐ基本は、ねらわれやすい位置関係に駒を並べないことです。かけられた後は、片方を逃がしつつもう片方に利きを足す手や、両取りをかけた駒を取る手を探します。
+
+## 似た手筋との違い
+
+王手と組み合わせたものは<EntryLink id="tesuji/ote-bisha" />です。
+
+## 関連
+
+<EntryLink id="tesuji/fundoshi-no-kei" />、<EntryLink id="tesuji/wariuchi-no-gin" />、<EntryLink id="tesuji/juji-bisha" />、<EntryLink id="tesuji/tomi-no-kaku" />、<EntryLink id="tesuji/ote-bisha" />

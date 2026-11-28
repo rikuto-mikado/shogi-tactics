@@ -1,0 +1,50 @@
+## 概要
+
+玉を盤の隅に追い込んで詰ませる形です。隅の玉は逃げ道が少ないので、少ない駒で詰ませられます。
+
+{/* TODO(verify): the name's definition and usage against a source. */}
+
+## パターン図
+
+<Board position="basic" ply={3} />
+
+玉が<Sq sq="1a" />の隅に追い込まれ、詰んだ局面です。
+
+## 手順
+
+<Board position="basic">
+  <Ply n={1}>下から金を打って王手をかけ、玉を隅のほうへ追います。</Ply>
+  <Ply n={2}>玉は隅に逃げるしかありません（ほかの応じ方も含めて3手で詰むことをソルバーで確認）。</Ply>
+  <Ply n={3}>銀を打って詰みです。</Ply>
+</Board>
+
+## 成立条件
+
+1. **王手で玉を隅の方向へ追うこと。** 向きを誤ると、玉は広いほうへ逃げます。
+
+<Board position="cx-wrong">
+  <Ply n={1}>隅と反対側から銀で王手をかけてしまいました。</Ply>
+  <Ply n={2}>玉は広いほうへ逃げます。この図では3手以内の詰みはありません。</Ply>
+</Board>
+
+## パターンの変化
+
+### 横からの金打ち
+
+<Board position="var-side" />
+
+<Move usi="G*3b" />と横から王手をかけても、玉は隅に逃げるしかなく、<Move usi="S*2b" />で詰みます。
+
+### 自分の歩が逃げ道をふさぐ形
+
+<Board position="var-pawn" />
+
+<Sq sq="2a" />に後手自身の歩があると、最後は<Move usi="S*1b" />で詰みます。
+
+## 防ぎ方
+
+玉が隅に追い込まれる前に、広いほうへ早めに逃がすことが大切です。
+
+## 関連
+
+<EntryLink id="endgame/drive-king-down" />

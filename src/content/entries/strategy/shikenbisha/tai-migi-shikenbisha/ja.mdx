@@ -1,0 +1,88 @@
+## 概要
+
+先手が居飛車で<Term id="migi-shikenbisha" />を選び、後手の四間飛車と４筋で正面からぶつかる戦いです。先手は飛車・銀・桂を４筋に集めて<Move usi="4f4e" />から攻めます。後手は美濃囲いに組み、先手の攻めを受け止めながら、角の交換などをきっかけに反撃をねらいます。
+
+{/* TODO(verify): every line on this page is reconstructed from general knowledge; sources are needed before publishing (plan §4.2 G1). */}
+
+## 基本図（分岐局面）
+
+<Board position="start" />
+
+<EntryLink id="strategy/shikenbisha/tai-kyusen" />の分岐点から続く局面で、後手番です。先手は４筋の歩を<Sq sq="4f" />まで突いていて、後手の飛車は<Sq sq="4b" />にいます。盤は後手の四間飛車を下にして表示しています。
+
+## 主な手順
+
+<Board position="main">
+  <Ply n={1}>先手は銀を<Sq sq="4g" />に上がり、４筋の攻めに加えます。</Ply>
+  <Ply n={2}>後手は金を<Sq sq="5b" />に寄せて、美濃囲いを完成させます。</Ply>
+  <Ply n={5}>先手の銀が<Sq sq="5f" />へ出ました。</Ply>
+  <Ply n={6}>後手は銀を<Sq sq="4c" />に上がり、<Sq sq="4d" />の歩を支えます。</Ply>
+  <Ply n={7}>先手は桂を<Sq sq="3g" />に跳ね、<Sq sq="4e" />に利かせます。</Ply>
+  <Ply n={9}>先手は飛車を<Sq sq="4h" />に回しました。右四間飛車の形の完成です。</Ply>
+  <Ply n={11}>先手が<Move usi="4f4e" />と仕掛けました。</Ply>
+  <Ply n={13}>桂が<Sq sq="4e" />に跳ね、<Sq sq="3c" />の角と<Sq sq="5c" />の歩に当たっています。</Ply>
+  <Ply n={14}>後手は角を交換します。</Ply>
+  <Ply n={15}>おたがいに角と歩を1枚ずつ持ち駒にした局面で、この項目の本線はここまでです。この後は、持ち駒の角をどこに打つかが焦点になります。</Ply>
+</Board>
+
+## 主な変化
+
+### 変化A：銀で桂に当てる
+
+<Board position="var-silver">
+  <Ply n={1}>角を交換せずに、銀を<Sq sq="4d" />に上がって桂に当てる手です。</Ply>
+  <Ply n={2}>先手は桂で角を取って成ります。</Ply>
+  <Ply n={3}>後手は桂で取り返します。先手は角と歩、後手は桂と歩を持ち駒にしました。</Ply>
+</Board>
+
+本線との違いは、角と桂の交換になっていることです。
+
+### 変化B：桂を跳ねる前に歩を突く
+
+<Board position="var-early-push">
+  <Ply n={1}>先手が桂を跳ねる前に<Move usi="4f4e" />と突いた形です。</Ply>
+  <Ply n={2}>後手は歩で取ります。</Ply>
+  <Ply n={3}>先手は銀で取り返しました。<Sq sq="4e" />の銀が先頭に立つ形です。</Ply>
+</Board>
+
+## 間違えやすい手と咎め方
+
+### 先手：桂を早く跳ねる
+
+<Board position="mistake-sente">
+  <Ply n={1}>歩を突く前に桂を跳ねるのは間違いです。<Sq sq="4e" />には後手の歩が利いています。</Ply>
+  <Ply n={2}>歩でただで取られます。</Ply>
+  <Ply n={3}>先手は歩で取り返しますが、桂と歩の交換で先手が損をしています。</Ply>
+</Board>
+
+### 後手：歩を打って桂を追う
+
+<Board position="mistake-gote">
+  <Ply n={1}>角を交換せずに歩を打って桂を追うのは間違いです。</Ply>
+  <Ply n={2}>桂が<Sq sq="3c" />の角を取って成ります。</Ply>
+  <Ply n={3}>後手は桂で取り返しますが、角と桂の交換になって後手が損をしています。</Ply>
+</Board>
+
+## 対策・別の選択肢
+
+先手は４筋以外の急戦や、持久戦を選ぶこともできます。ほかの急戦は<EntryLink id="strategy/shikenbisha/tai-kyusen" />、持久戦は<EntryLink id="strategy/shikenbisha/tai-jikyusen" />の一覧を参照してください。
+
+{/* TODO(verify): known ways for Gote to avoid this matchup in the opening, with sources. */}
+
+## 中盤・終盤とのつながり
+
+右四間飛車の攻めが成功すると、後手の美濃囲いは上から崩されることがあります。次の図は、美濃囲いが桂で上から崩される一例です（<EntryLink id="castle/mino-gakoi" />の項目と同じ形です）。
+
+<Board position="endgame-knight">
+  <Ply n={1}><Sq sq="7d" />に桂を打って王手です。</Ply>
+  <Ply n={3}>取られてももう一枚の桂で取り返し、また王手になります。</Ply>
+  <Ply n={5}>金を打って詰みです。後手のほかの応じ方も含めて、5手以内に詰むことをソルバーで確認しています。</Ply>
+</Board>
+
+## まとめ
+
+<VariationSummary />
+
+## 関連
+
+美濃囲いの崩し方は<EntryLink id="castle/mino-gakoi" />で詳しく扱っています。

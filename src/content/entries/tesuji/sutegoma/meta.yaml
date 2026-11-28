@@ -1,0 +1,50 @@
+# Bulk batch (D10). Constructed positions; name and definition TODO(verify) against a source.
+id: tesuji/sutegoma
+category: tesuji
+group: combined
+names:
+  ja: 捨て駒
+  kana: すてごま
+  romaji: Sutegoma
+  en: 'Sacrifice'
+  aliases:
+    ja: []
+    en: []
+difficulty: 2
+tags: [sacrifice]
+related: [castle/mino-gakoi]
+chessAnalogy: none
+positions:
+  - id: basic
+    sfen: '7nk/8B/9/8B/9/9/9/9/9 b GS 1'
+    gotehandRest: true
+    moves: [S*2b, '1a2b', '1b2c+', '2b1a', G*2b]
+    verify: { kind: mate, plies: 5, alternatives: allowed }
+    annotations:
+      - ply: 1
+        highlights: [{ square: '2b', style: target }]
+  - id: cx
+    sfen: '7nk/8B/9/9/9/9/9/9/9 b GS 1'
+    gotehandRest: true
+    moves: [S*2b, '1a2b']
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, noMateWithin: 3 }
+    annotations:
+      - ply: 1
+        kind: bad-move
+  - id: ap-mino
+    from: { entry: castle/mino-gakoi, position: break-silver, ply: 0 }
+    view: gote
+    moves: [S*7a, '6a7a', '3a7a', '8b9b', G*8b]
+    verify: { kind: mate, plies: 5, alternatives: allowed }
+  - id: ap-corner
+    from: { entry: endgame/setchinzume, position: basic, ply: 0 }
+    moves: [G*2c, '2b1a', S*2b]
+    verify: { kind: mate, plies: 3, alternatives: allowed }
+  - id: ap-fullboard
+    sfen: '7nk/8B/9/8B/9/9/9/9/4K4 b GS 1'
+    moves: [S*2b, '1a2b', '1b2c+', '2b1a', G*2b]
+    verify: { kind: mate, plies: 5, alternatives: allowed }
+sources: []
+status: review

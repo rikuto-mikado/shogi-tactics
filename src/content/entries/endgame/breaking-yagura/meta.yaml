@@ -1,0 +1,35 @@
+# Bulk batch (D12). Catalogue hub built from castle/yagura-gakoi positions.
+id: endgame/breaking-yagura
+category: endgame
+group: yose
+kind: hub
+names:
+  ja: 矢倉囲いの崩し方
+  kana: やぐらがこいのくずしかた
+  romaji: Yagura-gakoi no kuzushikata
+  en: 'Breaking the Yagura Castle'
+  aliases:
+    ja: []
+    en: []
+difficulty: 3
+tags: [king-safety]
+related: [castle/yagura-gakoi]
+chessAnalogy: none
+positions:
+  - id: strength
+    from: { entry: castle/yagura-gakoi, position: strength, ply: 0 }
+    view: gote
+    expect:
+      - { ply: 0, noMateWithin: 7 }
+  - id: break-1
+    from: { entry: castle/yagura-gakoi, position: break-1, ply: 0 }
+    view: gote
+    moves: ['4b3b', '2b1b', '3b2c']
+    verify: { kind: mate, plies: 3, alternatives: allowed }
+  - id: break-2
+    from: { entry: castle/yagura-gakoi, position: break-2, ply: 0 }
+    view: gote
+    moves: ['9b3b', '2b3b', '5c3a']
+    verify: { kind: mate, plies: 3, alternatives: allowed }
+sources: []
+status: review

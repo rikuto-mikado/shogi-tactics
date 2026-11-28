@@ -1,0 +1,67 @@
+# Bulk batch (strategy tree). Every line unsourced: TODO(verify).
+id: strategy/sankenbisha/hongumi
+category: strategy
+group: furibisha
+kind: line
+parent: strategy/sankenbisha/ishidaryu
+order: 1
+summary:
+  {
+    ja: '石田流の完成形を目指す手順です。',
+    en: 'The line toward the completed Ishida: rook on <Sq sq="7f" />, knight on <Sq sq="7g" />, bishop on <Sq sq="9g" />.',
+  }
+names:
+  ja: 石田流本組み
+  kana: いしだりゅうほんぐみ
+  romaji: Ishidaryu hongumi
+  en: 'Ishida Full Setup'
+  aliases:
+    ja: []
+    en: []
+difficulty: 3
+tags: [opening]
+features: [castle/mino-gakoi]
+chessAnalogy: none
+positions:
+  - id: start
+    from: { entry: strategy/sankenbisha/ishidaryu, position: order, ply: 14 }
+    view: sente
+  - id: main
+    from: { position: start, ply: 0 }
+    view: sente
+    name: { ja: '本線', en: 'Main line' }
+    moves: ['9g9f', '9c9d', '8h9g', '1c1d', '7h7f', '6c6d', '8i7g', '5c5d']
+    verify: { kind: legal }
+  - id: var-a
+    from: { position: main, ply: 6 }
+    view: sente
+    name: { ja: '変化A：端歩などで手を渡す', en: 'Variation A: a waiting pawn move' }
+    moves: ['1g1f', '9d9e']
+    verify: { kind: legal }
+  - id: mistake-sente
+    from: { position: main, ply: 0 }
+    view: sente
+    moves: ['8h5e', '2b5e']
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, piece: { square: '5e', is: b } }
+    annotations:
+      - ply: 1
+        kind: bad-move
+  - id: mistake-gote
+    from: { position: main, ply: 1 }
+    view: sente
+    moves: ['2b5e', '8h5e']
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, piece: { square: '5e', is: B } }
+    annotations:
+      - ply: 1
+        kind: bad-move
+  - id: endgame
+    from: { entry: castle/mino-gakoi, position: break-knight, ply: 0 }
+    view: gote
+    moves: [N*7d, '7c7d', '8f7d', '8b7a', G*8b]
+    verify: { kind: mate, plies: 5, alternatives: allowed }
+sources: []
+status: review

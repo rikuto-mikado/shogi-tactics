@@ -1,0 +1,60 @@
+# Bulk batch (D10). Constructed positions; name and definition TODO(verify) against a source.
+id: tesuji/juji-bisha
+category: tesuji
+group: rook
+names:
+  ja: 十字飛車
+  kana: じゅうじびしゃ
+  romaji: Juji bisha
+  en: 'Cross Rook'
+  aliases:
+    ja: []
+    en: []
+difficulty: 2
+tags: [rook, fork, drop]
+related: [tesuji/ryotori]
+chessAnalogy: none
+positions:
+  - id: basic
+    sfen: '4k4/9/7g1/9/1s7/9/9/9/9 b R 1'
+    gotehandRest: true
+    moves: [R*2e, '2c3c', '2e8e']
+    verify: { kind: legal }
+    expect:
+      - { ply: 3, hand: { b: [S] } }
+    annotations:
+      - ply: 1
+        arrows: [{ from: '2e', to: '2c', style: attack }, { from: '2e', to: '8e', style: attack }]
+  - id: cx
+    sfen: '4k4/9/7g1/9/1s2p4/9/9/9/9 b R 1'
+    gotehandRest: true
+    moves: [R*2e, '2c3c']
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, hand: { b: [] } }
+    annotations:
+      - ply: 1
+        kind: bad-move
+  - id: ap-check
+    sfen: '4k4/9/9/9/s8/9/9/9/9 b R 1'
+    gotehandRest: true
+    moves: [R*5e, '5a4b', '5e9e']
+    verify: { kind: legal }
+    expect:
+      - { ply: 1, check: true }
+      - { ply: 3, hand: { b: [S] } }
+  - id: ap-file-down
+    sfen: 'k8/9/9/9/7g1/9/9/4s4/9 b R 1'
+    gotehandRest: true
+    moves: [R*5e, '2e2d', '5e5h']
+    verify: { kind: legal }
+    expect:
+      - { ply: 3, hand: { b: [S] } }
+  - id: ap-fullboard
+    sfen: '4k4/9/7g1/9/1s7/9/9/9/4K4 b R 1'
+    moves: [R*2e, '2c3c', '2e8e']
+    verify: { kind: legal }
+    expect:
+      - { ply: 3, hand: { b: [S] } }
+sources: []
+status: review

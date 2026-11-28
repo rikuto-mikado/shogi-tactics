@@ -1,0 +1,63 @@
+# Bulk batch (strategy tree). Every line unsourced: TODO(verify).
+id: strategy/kakugawari/bogin
+category: strategy
+group: ibisha
+kind: line
+parent: strategy/kakugawari
+order: 3
+summary:
+  { ja: '角換わりで、銀を２筋に進める棒銀の戦型です。', en: 'Bishop Exchange with a climbing silver on the 2-file.' }
+names:
+  ja: 角換わり棒銀
+  kana: かくがわりぼうぎん
+  romaji: Kakugawari bogin
+  en: 'Bishop Exchange Climbing Silver'
+  aliases:
+    ja: []
+    en: []
+difficulty: 3
+tags: [opening]
+chessAnalogy: none
+positions:
+  - id: start
+    from: { entry: strategy/kakugawari, position: order, ply: 8 }
+    view: sente
+  - id: main
+    from: { position: start, ply: 0 }
+    view: sente
+    name: { ja: '本線', en: 'Main line' }
+    moves: ['3i3h', '7a7b', '2f2e', '6c6d', '3h2g', '7b6c', '2g2f', '6c5d']
+    verify: { kind: legal }
+  - id: var-a
+    from: { position: main, ply: 6 }
+    view: sente
+    name: { ja: '変化A：端歩などで手を渡す', en: 'Variation A: a waiting pawn move' }
+    moves: ['9g9f', '9c9d']
+    verify: { kind: legal }
+  - id: mistake-sente
+    from: { position: main, ply: 8 }
+    view: sente
+    moves: ['2f3e', '3d3e']
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, piece: { square: '3e', is: p } }
+    annotations:
+      - ply: 1
+        kind: bad-move
+  - id: mistake-gote
+    from: { position: main, ply: 3 }
+    view: sente
+    moves: ['3c2d', '2e2d', '2c2d']
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, piece: { square: '2d', is: P } }
+    annotations:
+      - ply: 1
+        kind: bad-move
+  - id: endgame
+    from: { entry: castle/yagura-gakoi, position: break-1, ply: 0 }
+    view: gote
+    moves: ['4b3b', '2b1b', '3b2c']
+    verify: { kind: mate, plies: 3, alternatives: allowed }
+sources: []
+status: review

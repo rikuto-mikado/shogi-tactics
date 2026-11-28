@@ -1,0 +1,25 @@
+---
+/** Entry list card: the shared `EntryCardView` markup plus the progress fill-in script. */
+import { EntryCardView } from './EntryCardView.tsx';
+import { cardThumb } from '../board/card-thumb.ts';
+import { type EntryMeta, metaLookup } from '../../lib/entries.ts';
+import type { Lang } from '../../i18n/utils.ts';
+
+interface Props {
+  meta: EntryMeta;
+  lang: Lang;
+  hidden?: boolean;
+  searchKeys?: string;
+}
+const { meta, lang, hidden, searchKeys } = Astro.props;
+const thumb = cardThumb(meta, await metaLookup());
+---
+
+<EntryCardView meta={meta} lang={lang} thumb={thumb} hidden={hidden} searchKeys={searchKeys} />
+
+<script>
+  import { fillCards } from '../../lib/studio/cards.ts';
+  import { loadProgress } from '../../lib/studio/progress.ts';
+
+  fillCards(document, loadProgress());
+</script>

@@ -1,0 +1,63 @@
+## Overview
+
+The check and rook fork (*ote bisha tori*) gives check while also attacking the opponent's rook. The defender must answer the check, so the rook is lost.
+
+## Basic Diagram
+
+<Board position="basic" ply={1} />
+
+A bishop has been dropped on <Sq sq="7c" />, hitting both the king on <Sq sq="5a" /> and the rook on <Sq sq="9e" />.
+
+## Sequence and Explanation
+
+<Board position="basic">
+  <Ply n={1}>Drop the bishop with check. The same bishop attacks the rook.</Ply>
+  <Ply n={2}>It's check, so the king has to move.</Ply>
+  <Ply n={3}>Take the rook and promote.</Ply>
+</Board>
+
+## Why It Works
+
+A check must be answered, so there is no time to save the rook.
+
+## Conditions
+
+It fails if the king can capture the checking piece.
+
+<Board position="cx">
+  <Ply n={1}>The bishop is dropped right next to the king...</Ply>
+  <Ply n={2}>...and the king takes it.</Ply>
+</Board>
+
+## Applied Examples
+
+### From the other side
+
+<Board position="ap-right">
+  <Ply n={3}>The rook falls.</Ply>
+</Board>
+
+### With a knight
+
+<Board position="ap-knight">
+  <Ply n={1}>A knight can also fork king and rook (<EntryLink id="tesuji/fundoshi-no-kei" />).</Ply>
+  <Ply n={3}>The rook falls.</Ply>
+</Board>
+
+### A full-board example
+
+<Board position="ap-fullboard">
+  <Ply n={3}>The same with both kings on the board (constructed for illustration).</Ply>
+</Board>
+
+## Defending Against It
+
+Avoid placing king and rook where one bishop or knight could hit both.
+
+## How It Differs From Similar Tesuji
+
+The <EntryLink id="tesuji/juji-bisha" /> is a rook fork; the check and rook fork combines check with an attack on the rook.
+
+## Related
+
+<EntryLink id="tesuji/ryotori" />, <EntryLink id="tesuji/juji-bisha" />

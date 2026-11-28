@@ -1,0 +1,74 @@
+## 概要
+
+四間飛車は、飛車を自分から見て左から4筋目に移す<Term id="furibisha" />です。先手なら<Sq sq="6h" />、後手なら<Sq sq="4b" />に飛車を振ります。飛車を振った後は、玉を右側へ移して<EntryLink id="castle/mino-gakoi" />などに囲い、相手の攻めを受け止めてから反撃するのが基本の考え方です。
+
+## 目標の形
+
+<Board position="formation" />
+
+先手が四間飛車に振り、美濃囲いを完成させた局面です。飛車は<Sq sq="6h" />（左から4筋目）、玉は<Sq sq="2h" />にいます。角は<Sq sq="7g" />に上がり、角道は<Sq sq="6f" />の歩で止まっています。
+
+## 駒組みの手順
+
+### 先手の四間飛車
+
+<Board position="order-sente">
+  <Ply n={3}><Move usi="6g6f" />で角道を止めます。角の交換を避けて、落ち着いて駒組みを進めるための一手です。</Ply>
+  <Ply n={5}>飛車を<Sq sq="6h" />に振りました。</Ply>
+  <Ply n={7}>ここから玉を右へ移動させます。</Ply>
+  <Ply n={11}>玉が<Sq sq="2h" />に着きました。</Ply>
+  <Ply n={15}>金が<Sq sq="5h" />に上がって、美濃囲いの完成です。</Ply>
+</Board>
+
+これは駒組みの一例です。飛車を振る、玉を囲う、角を上がる、の順番は相手の指し方によって入れ替わります。
+
+{/* TODO(verify): standard move orders for Sente Fourth File Rook, and which order is safest against which Static Rook setup, need sources. */}
+
+### 後手の四間飛車
+
+<Board position="order-gote">
+  <Ply n={4}>後手は<Move usi="4c4d" />で角道を止めます。</Ply>
+  <Ply n={6}>先手が２筋の歩を伸ばしてきたので、角を<Sq sq="3c" />に上がって<Sq sq="2d" />を守ります。</Ply>
+  <Ply n={8}>飛車を<Sq sq="4b" />に振りました。後手の四間飛車は４筋です（後手から見て左から4筋目）。</Ply>
+  <Ply n={14}>玉が<Sq sq="8b" />まで来ました。</Ply>
+</Board>
+
+この盤は後手の四間飛車を下にして表示しています。この後、先手（居飛車）がどんな作戦を選ぶかで、急戦（早い攻め）と持久戦（堅く囲ってからの戦い）に大きく分かれます。それぞれの戦い方は下の一覧の各項目で解説します。
+
+## 狙いと構想
+
+### 囲ってから、相手の攻めに合わせて反撃する
+
+<Board position="plan-counter">
+  <Ply n={1}>先手の桂が<Sq sq="4e" />に跳ねてきたところで、後手は角を交換します。</Ply>
+  <Ply n={2}>おたがいに角を持ち駒にしました。</Ply>
+</Board>
+
+四間飛車は、自分から攻めるよりも、相手の攻めを受け止めて駒を交換し、飛車や角を働かせる展開を目指すことが多い戦法です。この図は<EntryLink id="strategy/shikenbisha/tai-migi-shikenbisha" />の一場面です。
+
+### 持久戦では、囲いと駒組みの比べ合いになる
+
+<Board position="plan-slow" />
+
+居飛車が急いで攻めずに、<EntryLink id="strategy/shikenbisha/tai-ibisha-anaguma" />のような堅い囲いを目指すこともあります。この場合、四間飛車側も囲いを固めたり、攻めの形を作ったりしながら、どこで戦いを始めるかを考えることになります。
+
+## 対抗策と変化の一覧
+
+<ChildMap />
+
+## 囲いと終盤
+
+四間飛車は<EntryLink id="castle/mino-gakoi" />と組み合わせるのが基本です。美濃囲いは横からの攻めを受け止めやすい一方で、玉の上部から攻められると崩れやすい面があります。急戦では美濃囲いのまま戦うことが多く、持久戦では美濃囲いを発展させて上部を補強することがあります。
+
+{/* TODO(verify): which castle is used in which matchup (High Mino, Silver Crown, Fourth File Rook Anaguma), with sources (plan §3.1). */}
+
+## よくある間違い
+
+- **角道を止め忘れる。** 先手なら<Move usi="6g6f" />、後手なら<Move usi="4c4d" />で角道を止めるのが四間飛車の基本です。止めないまま飛車を振ると、角を交換されて、打ち込みのすきを突かれることがあります。
+- **囲いが完成する前に戦いを始める。** 美濃囲いは少ない手数で組めますが、金が<Sq sq="5h" />に上がる前の形はまだ守りが薄い状態です。
+
+{/* TODO(verify): add a verified diagram for the bishop-exchange trap after an early rook swing. */}
+
+## 関連
+
+四間飛車の囲いについては<EntryLink id="castle/mino-gakoi" />を参照してください。

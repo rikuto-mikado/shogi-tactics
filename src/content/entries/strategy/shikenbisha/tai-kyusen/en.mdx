@@ -1,0 +1,45 @@
+## Overview
+
+A <Term id="kyusen" /> is any Static Rook plan that settles for a light castle, such as the <Term id="funa-gakoi" />, and attacks early. Against these, the Fourth File Rook side finishes its Mino Castle, absorbs the attack, and uses the piece trades as a chance to strike back.
+
+## Target Formation
+
+<Board position="formation" />
+
+One example of a rapid attack: Sente has set up <EntryLink id="strategy/shikenbisha/tai-migi-shikenbisha" />. Sente's rook is on <Sq sq="4h" /> and Gote's on <Sq sq="4b" />, facing each other on the 4-file.
+
+## Move Order
+
+<Board position="order">
+  <Ply n={1}>Sente pushes <Move usi="4g4f" />, getting the 4-file pawn ready for an early attack.</Ply>
+  <Ply n={2}>Gote brings the silver to <Sq sq="7b" />, shaping the Mino Castle.</Ply>
+</Board>
+
+This board shows Gote's Fourth File Rook at the bottom. Which pieces Sente attacks with from here decides which of the entries below the game becomes.
+
+{/* TODO(verify): which Static Rook move signals a rapid attack, and the shared branch points of each attack, need sources (plan §3.1). */}
+
+## Core Ideas and Plans
+
+### Static Rook's castle is thin
+
+<Board position="plan-funa" />
+
+In a rapid attack, Static Rook often attacks with the king still on <Sq sq="7h" /> behind a light castle. From the Fourth File Rook side, that means a counterattack after weathering the storm may reach the enemy king quickly.
+
+## Matchups and Variations
+
+<ChildMap />
+
+## Castles and the Endgame
+
+These games usually feature the <EntryLink id="castle/mino-gakoi" /> for Fourth File Rook and the <Term id="funa-gakoi" /> for Static Rook. For how a Mino gets broken, see "Weaknesses and How to Break It" in the Mino entry.
+
+## Common Mistakes
+
+- **Starting the fight before the Mino is finished.** If pieces clash before the castle is ready, your own king is exposed when you counterattack.
+- **Using the same defense against every attack.** The right defensive setup depends on the kind of rapid attack. Check each entry.
+
+## Related
+
+The parent entry is <EntryLink id="strategy/shikenbisha" />.

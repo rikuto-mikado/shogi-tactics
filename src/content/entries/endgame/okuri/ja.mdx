@@ -1,0 +1,50 @@
+## 概要
+
+王手をかけて玉を逃げ道の少ない場所へ送り込み、次の一手で詰ませる手筋です。
+
+{/* NEEDS_CHECK(user): the exact meaning of 送りの手筋 in the literature, and whether it should merge with tesuji/okuri-no-kin (plan §3.9.3). */}
+
+## パターン図
+
+<Board position="basic" ply={2} />
+
+銀の王手で玉が<Sq sq="1a" />の隅へ送られた局面です。
+
+## 手順
+
+<Board position="basic">
+  <Ply n={1}>銀を打って王手をかけます。玉は隅の<Sq sq="1a" />へ逃げるしかありません。</Ply>
+  <Ply n={2}>玉が隅へ移りました。</Ply>
+  <Ply n={3}>金を打って詰みです。後手のほかの応じ方も含めて3手で詰むことをソルバーで確認しています。</Ply>
+</Board>
+
+## 成立条件
+
+1. **最初の王手で、玉を狭いほうへ送ること。**
+
+<Board position="cx-gold-first">
+  <Ply n={1}>竜で下から王手をかけると……</Ply>
+  <Ply n={2}>玉が<Sq sq="3b" />へ出てきます。この図では3手以内の詰みはありません。</Ply>
+</Board>
+
+## パターンの変化
+
+### 角2枚で送る
+
+<Board position="var-bishops" />
+
+角2枚の利きがあると、銀の王手で玉を隅へ送り、金で詰ませられます。
+
+### 角1枚の形
+
+<Board position="var-knight" />
+
+<Sq sq="1b" />の角と<Sq sq="4a" />のと金の利きでも、同じ手順で詰みます。
+
+## 防ぎ方
+
+狭いほうへ送られないよう、玉の逃げ道を広いほうに作っておきます。
+
+## 関連
+
+<EntryLink id="endgame/setchinzume" />

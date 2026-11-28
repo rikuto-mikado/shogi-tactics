@@ -1,0 +1,17 @@
+---
+/** Piece-glyph sprite, once per page that shows boards (see glyph-sprite.ts). */
+import { glyphDefs } from './glyph-sprite.ts';
+---
+
+<svg class="glyph-sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs set:html={glyphDefs()} />
+</svg>
+
+<style>
+  .glyph-sprite {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+  }
+</style>

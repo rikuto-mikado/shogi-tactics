@@ -1,0 +1,47 @@
+## 概要
+
+居飛車がすぐには攻めず、<Term id="anaguma" />などの堅い囲いを組んでから戦う作戦をまとめて<Term id="jikyusen" />と呼びます。四間飛車側も囲いを整えながら、どこで戦いを始めるかを考えることになります。
+
+## 目標の形
+
+<Board position="formation" />
+
+先手が<Term id="ibisha-anaguma" />を完成させた局面です。先手の玉は盤の隅の<Sq sq="9i" />、後手の飛車は<Sq sq="4b" />にいます。
+
+## 駒組みの手順
+
+<Board position="order">
+  <Ply n={9}>先手は２筋の歩を<Sq sq="2f" />で止めたまま、角を<Sq sq="7g" />に上がりました。角がいた<Sq sq="8h" />が空き、玉をさらに隅へ動かせるようになります。</Ply>
+  <Ply n={10}>後手は銀を<Sq sq="7b" />に上がり、美濃囲いの形を作ります。</Ply>
+</Board>
+
+この盤は後手の四間飛車を下にして表示しています。
+
+{/* TODO(verify): the shared branch points of the slow-game setups need sources (plan §3.1). */}
+
+## 狙いと構想
+
+### 穴熊の玉は遠い
+
+<Board position="plan-anaguma" />
+
+穴熊は、玉を隅に入れて金銀で周りを固めます。王手がかかりにくい反面、組み上がるまでに手数がかかります。四間飛車側は、その間に自分の形を整えたり、囲いが完成する前に動いたりする選択肢があります。
+
+## 対抗策と変化の一覧
+
+<ChildMap />
+
+## 囲いと終盤
+
+持久戦では、四間飛車側も美濃囲いのままでは上部が薄くなりやすいため、囲いを発展させることがあります。穴熊を崩す形は<EntryLink id="strategy/shikenbisha/tai-ibisha-anaguma" />の「中盤・終盤とのつながり」で紹介しています。
+
+{/* TODO(verify): castle choices for Fourth File Rook in slow games need sources. */}
+
+## よくある間違い
+
+- **相手の穴熊が完成するのを、ただ待ってしまう。** 何もしないまま組み合うと、囲いの堅さの差がそのまま残ります。
+- **自分の角道を開ける時機を誤る。** 囲いの駒が整う前に角道を開けると、角を取られることがあります（<EntryLink id="strategy/shikenbisha/tai-ibisha-anaguma" />の後手の間違いの例を参照）。
+
+## 関連
+
+親の項目は<EntryLink id="strategy/shikenbisha" />です。

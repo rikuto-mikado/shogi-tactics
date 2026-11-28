@@ -1,0 +1,48 @@
+## Overview
+
+One-Space Dragon (*ikken-ryu*) is a check by a dragon from two squares away, with one empty square between it and the king. Because a dragon also moves one square diagonally, it can check from a distance and still cover the squares diagonally around the king.
+
+{/* TODO(verify): the name's definition and usage against a source. */}
+
+## Pattern Diagram
+
+<Board position="basic" ply={1} />
+
+The dragon has moved to <Sq sq="3a" />, checking the king on <Sq sq="1a" /> across the empty square <Sq sq="2a" />. Gote has no pieces in hand.
+
+## Sequence
+
+<Board position="basic">
+  <Ply n={1}>Move the dragon to <Sq sq="3a" />. Its diagonal covers <Sq sq="2b" />, and the pawn on <Sq sq="1c" /> covers <Sq sq="1b" />, so the king can't move. Mate.</Ply>
+</Board>
+
+## Conditions
+
+1. **The dragon is one square away, not adjacent.** Next to the king, it may simply be captured.
+2. **The defender can't block the gap.** With a piece in hand, the defender drops it on the empty square.
+
+<Board position="cx-adjacent">
+  <Ply n={1}>The dragon goes right next to the king, on <Sq sq="2a" />.</Ply>
+  <Ply n={2}>Nothing protects it, so the king takes it.</Ply>
+</Board>
+
+<Board position="cx-block">
+  <Ply n={1}>Here Gote has a gold in hand.</Ply>
+  <Ply n={2}>Gote drops it on <Sq sq="2a" /> and blocks the check.</Ply>
+</Board>
+
+## Variations of the Pattern
+
+### Along the file
+
+<Board position="var-file" />
+
+With <Move usi="9c1c" />, the dragon slides across to <Sq sq="1c" /> and checks across the empty <Sq sq="1b" />. Gote's own lance sits on <Sq sq="2a" />, so once the dragon covers <Sq sq="2b" /> the king has nowhere to go. Gote has no pieces in hand here either.
+
+## How to Prevent It
+
+Keep a piece in hand that can block, and leave the king an escape square beside it.
+
+## Related
+
+The basic gold mate is <EntryLink id="endgame/atamakin" />.

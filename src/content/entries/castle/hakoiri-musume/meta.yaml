@@ -1,0 +1,54 @@
+# Bulk batch (D8/D12). Castle shape, build order and evolvesTo edges: TODO(verify). Breaks/defense found by solver search on constructed positions.
+id: castle/hakoiri-musume
+category: castle
+group: ibisha
+names:
+  ja: 箱入り娘
+  kana: はこいりむすめ
+  romaji: Hakoiri-musume
+  en: 'Boxed-In Princess'
+  aliases:
+    ja: []
+    en: []
+difficulty: 3
+tags: [king-safety, defense]
+chessAnalogy: none
+positions:
+  # How to build it (one order; TODO(verify) against a source). Gote's moves are fillers.
+  - id: build
+    sfen: 'lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1'
+    moves: ['7i7h', '3c3d', '5i6h', '8c8d', '6h7i', '7a6b', '6i6h', '5a4b', '4i5h']
+    verify: { kind: legal }
+    expect:
+      - { ply: 9, piece: { square: '7i', is: K } }
+    annotations:
+      - ply: 9
+        highlights: [{ square: '7i', style: focus }]
+  - id: completed
+    from: { position: build, ply: 9 }
+  # Strength: Gote's castle (shown at the bottom) against a dragon and pieces in hand.
+  - id: strength
+    sfen: '6knl/3+Rggsb1/5pppp/9/9/9/9/9/9 b GSN 1'
+    view: gote
+    expect:
+      - { ply: 0, noMateWithin: 7 }
+  # Break 1 (constructed, found by search).
+  - id: break-1
+    sfen: '6knl/4ggsbR/5pppp/8N/9/9/9/9/9 b RG 1'
+    view: gote
+    moves: ['1b2b+', '3a4a', R*3a]
+    verify: { kind: mate, plies: 3, alternatives: allowed }
+  # Break 2 (constructed, found by search).
+  - id: break-2
+    sfen: '4+RSknl/4ggsb1/5pppp/9/9/9/9/9/9 b SN 1'
+    view: gote
+    moves: ['4a5b+', '4b4a', '5b4b']
+    verify: { kind: mate, plies: 3, alternatives: allowed }
+  # Defense: one extra defender and the same attack no longer mates.
+  - id: defense
+    sfen: '3g+RSknl/4ggsb1/5pppp/9/9/9/9/9/9 b SN 1'
+    view: gote
+    expect:
+      - { ply: 0, noMateWithin: 5 }
+sources: []
+status: review

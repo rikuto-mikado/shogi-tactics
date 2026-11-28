@@ -1,0 +1,37 @@
+# Bulk batch (strategy hubs). Every line unsourced: TODO(verify).
+id: strategy/nakabisha
+category: strategy
+group: furibisha
+kind: hub
+names:
+  ja: 中飛車
+  kana: なかびしゃ
+  romaji: Nakabisha
+  en: 'Central Rook'
+  aliases:
+    ja: []
+    en: []
+difficulty: 2
+tags: [opening]
+related: [strategy/shikenbisha, castle/mino-gakoi]
+chessAnalogy: none
+positions:
+  - id: order
+    sfen: 'lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1'
+    view: gote
+    name: { ja: '駒組みの手順', en: 'Move order' }
+    moves: ['7g7f', '3c3d', '2g2f', '5c5d', '2f2e', '8b5b', '5i6h', '5a4b', '6h7h', '4b3b']
+    verify: { kind: legal }
+  - id: formation
+    from: { position: order, ply: 10 }
+    view: gote
+    expect:
+      - { ply: 0, piece: { square: '5b', is: r } }
+  - id: plan-1
+    from: { position: order, ply: 5 }
+    view: gote
+  - id: plan-2
+    from: { position: order, ply: 10 }
+    view: gote
+sources: []
+status: review

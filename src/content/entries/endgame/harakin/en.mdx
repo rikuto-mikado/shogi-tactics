@@ -1,0 +1,53 @@
+## Overview
+
+Belly Gold (*harakin*) is a mate with a gold dropped right beside the king. The gold's sideways, diagonal-forward and backward reach covers the king's escape squares together.
+
+{/* TODO(verify): the name's definition and usage against a source. */}
+
+## Pattern Diagram
+
+<Board position="basic" ply={1} />
+
+The gold has been dropped on <Sq sq="4a" />, beside Gote's king on <Sq sq="5a" />. The bishop on <Sq sq="5b" /> protects the gold, and the tokin on <Sq sq="6c" /> protects the bishop.
+
+## Sequence
+
+<Board position="basic">
+  <Ply n={1}>Drop the gold beside the king. The bishop on <Sq sq="5b" /> protects it, so the king can't take it. Mate.</Ply>
+</Board>
+
+- <Sq sq="6a" />: covered by the bishop's diagonal.
+- <Sq sq="6b" />: covered by the tokin.
+- Taking the bishop on <Sq sq="5b" />: the tokin protects it.
+
+## Conditions
+
+1. **The gold is protected.**
+2. **The king has no escape on the other side or in front.**
+
+<Board position="cx-unsupported">
+  <Ply n={1}>Without the tokin, nothing protects the bishop.</Ply>
+  <Ply n={2}>The king captures the bishop and escapes. There is no mate within three moves here.</Ply>
+</Board>
+
+## Variations of the Pattern
+
+### In the corner
+
+<Board position="var-corner" />
+
+A gold on <Sq sq="2a" />, beside the king on <Sq sq="1a" />, is protected by the rook on <Sq sq="2b" />. Here a gold on <Sq sq="1b" /> also mates, so the solution is not unique.
+
+### A rook covers the side
+
+<Board position="var-rook" />
+
+The rook on <Sq sq="8b" /> covers <Sq sq="6b" /> along rank b.
+
+## How to Prevent It
+
+Keep a defender covering the squares beside your king, and leave it an escape diagonally forward.
+
+## Related
+
+<EntryLink id="endgame/atamakin" /> and <EntryLink id="endgame/shirikin" /> are the other basic gold mates.

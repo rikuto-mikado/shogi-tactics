@@ -1,0 +1,48 @@
+## Overview
+
+Binding (*shibari*) means covering the king's escape squares in advance, without giving check. Once the escapes are tied down, the next move mates.
+
+{/* TODO(verify): the name's definition and usage against a source. */}
+
+## Pattern Diagram
+
+<Board position="basic" ply={1} />
+
+The bishop has promoted to a horse on <Sq sq="5c" />. Sente has a gold in hand; Gote has nothing.
+
+## Sequence
+
+<Board position="basic">
+  <Ply n={1}>Promote the bishop. It isn't check, but it covers <Sq sq="4b" />, <Sq sq="5b" /> and <Sq sq="6b" />. Nothing stops the gold drop next: hisshi (checked by the solver).</Ply>
+</Board>
+
+## Conditions
+
+1. **Every escape square is covered.** One open square is enough for the king to slip out.
+
+<Board position="cx-no-promote">
+  <Ply n={1}>Without promoting, the bishop doesn't cover <Sq sq="5b" />.</Ply>
+  <Ply n={2}>The king steps out to <Sq sq="5b" />. There is no mate within three moves here.</Ply>
+</Board>
+
+## Variations of the Pattern
+
+### Binding with a tokin
+
+<Board position="var-tokin" />
+
+A tokin on <Sq sq="6c" /> covers the squares in front of the king at once.
+
+### A dragon binds a rank
+
+<Board position="var-dragon" />
+
+A dragon on the second rank keeps the king from coming down. With the gold in hand, it's hisshi (the same shape as in <EntryLink id="endgame/kyogeki" />).
+
+## How to Prevent It
+
+Keep more than one escape route open before the king is bound.
+
+## Related
+
+<EntryLink id="endgame/kyogeki" />, <EntryLink id="endgame/hisshi" />

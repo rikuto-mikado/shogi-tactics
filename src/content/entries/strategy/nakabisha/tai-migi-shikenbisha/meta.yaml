@@ -1,0 +1,68 @@
+# Bulk batch (strategy tree). Every line unsourced: TODO(verify).
+id: strategy/nakabisha/tai-migi-shikenbisha
+category: strategy
+group: furibisha
+kind: matchup
+parent: strategy/nakabisha/tai-kyusen
+order: 4
+summary:
+  {
+    ja: '中飛車と、飛車を４筋に回す居飛車の急戦との戦いです。',
+    en: 'Central Rook against a Static Rook rapid attack that moves its rook to the 4-file.',
+  }
+names:
+  ja: 対右四間飛車
+  kana: たいみぎしけんびしゃ
+  romaji: Tai-migi-shikenbisha
+  en: 'vs. Right Fourth File Rook'
+  aliases:
+    ja: []
+    en: []
+difficulty: 3
+tags: [opening]
+opponents: [strategy/migi-shikenbisha]
+features: [castle/mino-gakoi]
+chessAnalogy: none
+positions:
+  - id: start
+    from: { entry: strategy/nakabisha/tai-kyusen, position: order, ply: 2 }
+    view: gote
+  - id: main
+    from: { position: start, ply: 0 }
+    view: gote
+    name: { ja: '本線', en: 'Main line' }
+    moves: ['2h4h', '6c6d', '3i3h', '9c9d', '4f4e', '1c1d']
+    verify: { kind: legal }
+  - id: var-a
+    from: { position: main, ply: 4 }
+    view: gote
+    name: { ja: '変化A：端歩などで手を渡す', en: 'Variation A: a waiting pawn move' }
+    moves: ['9g9f', '1c1d']
+    verify: { kind: legal }
+  - id: mistake-sente
+    from: { position: main, ply: 0 }
+    view: gote
+    moves: ['8h5e', '2b5e']
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, piece: { square: '5e', is: b } }
+    annotations:
+      - ply: 1
+        kind: bad-move
+  - id: mistake-gote
+    from: { position: main, ply: 1 }
+    view: gote
+    moves: ['2b6f', '6g6f']
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, piece: { square: '6f', is: P } }
+    annotations:
+      - ply: 1
+        kind: bad-move
+  - id: endgame
+    from: { entry: castle/mino-gakoi, position: break-knight, ply: 0 }
+    view: gote
+    moves: [N*7d, '7c7d', '8f7d', '8b7a', G*8b]
+    verify: { kind: mate, plies: 5, alternatives: allowed }
+sources: []
+status: review

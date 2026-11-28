@@ -1,0 +1,46 @@
+# Bulk batch. Name definition and usage: TODO(verify) against a source.
+id: endgame/shibari
+category: endgame
+group: hisshi
+names:
+  ja: 縛り
+  kana: しばり
+  romaji: Shibari
+  en: 'Binding'
+  aliases:
+    ja: []
+    en: []
+difficulty: 3
+tags: [bishop, promotion]
+chessAnalogy: none
+positions:
+  # The bishop promotes on 5c: not check, but 4b, 5b and 6b are all covered.
+  - id: basic
+    sfen: '4k4/9/9/3B5/9/9/9/9/9 b G 1'
+    moves: ['6d5c+']
+    verify: { kind: hisshi, mateWithin: 3 }
+    annotations:
+      - ply: 1
+        highlights: [{ square: '4b', style: attack }, { square: '5b', style: attack }, { square: '6b', style: attack }]
+  # Condition fails: an unpromoted bishop does not cover 5b.
+  - id: cx-no-promote
+    sfen: '4k4/9/9/3B5/9/9/9/9/9 b G 1'
+    moves: ['6d5c', '5a5b']
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, noMateWithin: 3 }
+    annotations:
+      - ply: 1
+        kind: bad-move
+  # Variation: a tokin binds the king from the front.
+  - id: var-tokin
+    sfen: '3k5/9/1l7/3+P5/9/9/9/9/9 b G 1'
+    moves: ['6d6c']
+    verify: { kind: hisshi, mateWithin: 3 }
+  # Variation: a dragon binds a whole rank (shared with kyogeki).
+  - id: var-dragon
+    from: { entry: endgame/kyogeki, position: basic, ply: 0 }
+    moves: ['9d9b']
+    verify: { kind: hisshi, mateWithin: 3 }
+sources: []
+status: review

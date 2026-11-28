@@ -1,0 +1,56 @@
+# Bulk batch (D8/D12). Castle shape, build order and evolvesTo edges: TODO(verify). Breaks/defense found by solver search on constructed positions.
+id: castle/kani-gakoi
+category: castle
+group: ibisha
+names:
+  ja: カニ囲い
+  kana: かにがこい
+  romaji: Kani-gakoi
+  en: 'Crab Castle'
+  aliases:
+    ja: []
+    en: []
+difficulty: 2
+tags: [king-safety, defense]
+related: [castle/yagura-gakoi]
+evolvesTo: [castle/yagura-gakoi]
+chessAnalogy: none
+positions:
+  # How to build it (one order; TODO(verify) against a source). Gote's moves are fillers.
+  - id: build
+    sfen: 'lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1'
+    moves: ['7g7f', '3c3d', '6g6f', '8c8d', '7i6h', '7a6b', '6i7h', '5a4b', '4i5h', '4b3b', '5i6i']
+    verify: { kind: legal }
+    expect:
+      - { ply: 11, piece: { square: '6i', is: K } }
+    annotations:
+      - ply: 11
+        highlights: [{ square: '6i', style: focus }]
+  - id: completed
+    from: { position: build, ply: 11 }
+  # Strength: Gote's castle (shown at the bottom) against a dragon and pieces in hand.
+  - id: strength
+    sfen: '5k1nl/4gsgb+R/4p2pp/5pp2/9/9/9/9/9 b GSN 1'
+    view: gote
+    expect:
+      - { ply: 0, noMateWithin: 7 }
+  # Break 1 (constructed, found by search).
+  - id: break-1
+    sfen: '5k1nl/1R2gsgb1/4pS1pp/5pp2/9/9/9/9/9 b BG 1'
+    view: gote
+    moves: ['8b5b+', '4a3a', G*4a]
+    verify: { kind: mate, plies: 3, alternatives: allowed }
+  # Break 2 (constructed, found by search).
+  - id: break-2
+    sfen: '5k1nl/3Ggsgb1/3Gp2pp/2+R2pp2/9/9/9/9/9 b B 1'
+    view: gote
+    moves: ['6b5b', '4a3a', G*4a]
+    verify: { kind: mate, plies: 3, alternatives: allowed }
+  # Defense: one extra defender and the same attack no longer mates.
+  - id: defense
+    sfen: '3g1k1nl/1R2gsgb1/4pS1pp/5pp2/9/9/9/9/9 b BG 1'
+    view: gote
+    expect:
+      - { ply: 0, noMateWithin: 5 }
+sources: []
+status: review

@@ -1,0 +1,114 @@
+id: strategy/shikenbisha/tai-migi-shikenbisha
+category: strategy
+group: furibisha
+kind: matchup
+parent: strategy/shikenbisha/tai-kyusen
+order: 1
+opponents: [strategy/migi-shikenbisha]
+features: [castle/mino-gakoi]
+# Batch D4 (plan §3.1). Sente: Static Rook, Right Fourth File Rook. Gote: Fourth File Rook + Mino.
+# TODO(verify): every line below is reconstructed from general knowledge, not from a source.
+summary:
+  ja: 居飛車が飛車を４筋に回し、４筋の歩を突いて正面から攻める急戦です。
+  en: Static Rook moves its rook to the 4-file and attacks head-on with the 4-5 pawn.
+names:
+  ja: 対右四間飛車
+  kana: たいみぎしけんびしゃ
+  romaji: Tai-migi-shikenbisha
+  en: vs. Right Fourth File Rook
+  aliases:
+    ja: []
+    en: []
+difficulty: 2
+tags: [opening, rook, knight]
+chessAnalogy: none
+positions:
+  - id: start
+    from: { entry: strategy/shikenbisha/tai-kyusen, position: order, ply: 2 }
+    view: gote
+    expect:
+      - { ply: 0, piece: { square: 4f, is: P } }
+      - { ply: 0, piece: { square: 4b, is: r } }
+  - id: main
+    from: { position: start, ply: 0 }
+    view: gote
+    name: { ja: 本線（４筋の歩を突いて角交換）, en: 'Main line (4-5 pawn, then the bishop trade)' }
+    moves:
+      [
+        '4h4g',
+        '4a5b',
+        '3g3f',
+        '3a3b',
+        '4g5f',
+        '3b4c',
+        '2i3g',
+        '6c6d',
+        '2h4h',
+        '9c9d',
+        '4f4e',
+        '4d4e',
+        '3g4e',
+        '3c8h+',
+        '7i8h',
+      ]
+    expect:
+      - { ply: 2, piece: { square: 5b, is: g } }
+      - { ply: 9, piece: { square: 4h, is: R } }
+      - { ply: 13, piece: { square: 4e, is: N } }
+      - { ply: 15, hand: { b: [B, P], w: [B, P] } }
+    annotations:
+      - ply: 9
+        highlights: [{ square: 4h, style: focus }]
+        arrows: [{ from: 4h, to: 4d, style: attack }]
+      - ply: 13
+        arrows:
+          - { from: 4e, to: 3c, style: attack }
+          - { from: 4e, to: 5c, style: attack }
+  # Variation A: Gote attacks the knight with the silver instead of trading bishops.
+  - id: var-silver
+    from: { position: main, ply: 13 }
+    view: gote
+    name: { ja: 変化A：銀で桂に当てる, en: 'Variation A: the silver attacks the knight' }
+    moves: ['4c4d', '4e3c+', '2a3c']
+    expect:
+      - { ply: 3, hand: { b: [B, P], w: [N, P] } }
+  # Variation B: Sente pushes the 4-5 pawn before the knight comes to 3g.
+  - id: var-early-push
+    from: { position: main, ply: 6 }
+    view: gote
+    name: { ja: 変化B：桂を跳ねる前に歩を突く, en: 'Variation B: the 4-5 pawn before the knight' }
+    moves: ['4f4e', '4d4e', '5f4e']
+    expect:
+      - { ply: 3, piece: { square: 4e, is: S } }
+      - { ply: 3, hand: { b: [P], w: [P] } }
+  # Mistake (Sente): jumping the knight before the 4-5 pawn push. It is simply captured.
+  - id: mistake-sente
+    from: { position: main, ply: 8 }
+    view: gote
+    moves: ['3g4e', '4d4e', '4f4e']
+    expect:
+      - { ply: 3, hand: { b: [P], w: [N] } }
+    annotations:
+      - ply: 1
+        kind: bad-move
+        arrows: [{ from: 4d, to: 4e, style: attack }]
+  # Mistake (Gote): a pawn on 4d instead of the bishop trade lets the knight take the bishop.
+  - id: mistake-gote
+    from: { position: main, ply: 13 }
+    view: gote
+    moves: ['P*4d', '4e3c+', '2a3c']
+    expect:
+      - { ply: 3, hand: { b: [B, P], w: [N] } }
+    annotations:
+      - ply: 1
+        kind: bad-move
+      - ply: 2
+        arrows: [{ from: 4e, to: 3c, style: attack }]
+  # Endgame connection: one way Gote's Mino can collapse (the knight break from castle/mino-gakoi).
+  - id: endgame-knight
+    from: { entry: castle/mino-gakoi, position: break-knight, ply: 0 }
+    view: gote
+    moves: ['N*7d', '7c7d', '8f7d', '8b7a', 'G*8b']
+    verify: { kind: mate, plies: 5, alternatives: allowed }
+sources: []
+status: review

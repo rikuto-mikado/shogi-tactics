@@ -1,0 +1,65 @@
+## Overview
+
+The focal pawn (*shoten no fu*) is a pawn dropped on a square covered by several enemy pieces, so that whichever one captures leaves a hole.
+
+## Basic Diagram
+
+<Board position="basic" ply={1} />
+
+Both the knight on <Sq sq="4b" /> and the silver on <Sq sq="6c" /> cover <Sq sq="5d" />. The pawn lands right there.
+
+## Sequence and Explanation
+
+<Board position="basic">
+  <Ply n={1}>Drop the pawn where two defenders meet. Gote must decide which one takes, or leave it.</Ply>
+</Board>
+
+Before the drop, Sente has no mate within three moves. Each capture opens a different mate.
+
+## Why It Works
+
+When one piece has two jobs, moving it breaks the defense. The focal pawn forces one of the defenders to move.
+
+## Conditions
+
+Without a follow-up after the capture, it just loses a pawn.
+
+<Board position="cx-no-dragon">
+  <Ply n={1}>Here the dragon on <Sq sq="7b" /> is missing.</Ply>
+  <Ply n={2}>After the knight takes, there is no mate within three moves.</Ply>
+</Board>
+
+## Applied Examples
+
+### If the knight takes
+
+<Board position="take-knight">
+  <Ply n={1}>Taking with the knight empties <Sq sq="4b" />.</Ply>
+  <Ply n={2}>A gold dropped there mates.</Ply>
+</Board>
+
+### If the silver takes
+
+<Board position="take-silver">
+  <Ply n={1}>Taking with the silver leaves <Sq sq="5b" /> unguarded.</Ply>
+  <Ply n={2}>A gold on <Sq sq="5b" /> mates.</Ply>
+</Board>
+
+### A full-board example
+
+<Board position="ap-fullboard">
+  <Ply n={1}>The same shape on a board with both kings (constructed for illustration).</Ply>
+  <Ply n={3}>After the knight takes, the gold drop mates.</Ply>
+</Board>
+
+## Defending Against It
+
+One answer to a focal pawn is not to take it and find another defense. More generally, avoid giving one piece two jobs.
+
+## How It Differs From Similar Tesuji
+
+The <EntryLink id="tesuji/tataki-no-fu" /> hits a single piece; the focal pawn lands where several defenders' lines cross.
+
+## Related
+
+<EntryLink id="tesuji/tataki-no-fu" />

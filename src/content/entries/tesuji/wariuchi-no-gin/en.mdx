@@ -1,0 +1,62 @@
+## Overview
+
+The splitting silver (*wariuchi no gin*) is a silver dropped between two enemy pieces, attacking both with its diagonal-back moves.
+
+## Basic Diagram
+
+<Board position="basic" ply={1} />
+
+A silver has been dropped on <Sq sq="5b" />, between the golds on <Sq sq="4c" /> and <Sq sq="6c" />.
+
+## Sequence and Explanation
+
+<Board position="basic">
+  <Ply n={1}>Drop the silver between the two golds. Its diagonal-back reach hits both.</Ply>
+  <Ply n={2}>One gold escapes...</Ply>
+  <Ply n={3}>...and the other is taken.</Ply>
+</Board>
+
+## Why It Works
+
+A gold can't move diagonally backward, so it can't capture a silver attacking it from that direction. Two pieces standing side by side with one square between them make this possible.
+
+## Conditions
+
+If an enemy piece covers the drop square, the silver is taken.
+
+<Board position="cx">
+  <Ply n={1}>The silver on <Sq sq="5a" /> covers <Sq sq="5b" />.</Ply>
+  <Ply n={2}>It takes the silver.</Ply>
+</Board>
+
+## Applied Examples
+
+### Rook and gold
+
+<Board position="ap-rook-gold">
+  <Ply n={3}>The rook escapes, so the gold falls.</Ply>
+</Board>
+
+### Elsewhere
+
+<Board position="ap-shift">
+  <Ply n={3}>A gold falls.</Ply>
+</Board>
+
+### A full-board example
+
+<Board position="ap-fullboard">
+  <Ply n={3}>The same with both kings on the board (constructed for illustration).</Ply>
+</Board>
+
+## Defending Against It
+
+Don't line up two golds with a one-square gap, and keep that gap covered.
+
+## How It Differs From Similar Tesuji
+
+The <EntryLink id="tesuji/fundoshi-no-kei" /> is a knight fork; the splitting silver forks with a silver's diagonal-back moves.
+
+## Related
+
+<EntryLink id="tesuji/ryotori" />, <EntryLink id="tesuji/fundoshi-no-kei" />

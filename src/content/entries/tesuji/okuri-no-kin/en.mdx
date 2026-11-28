@@ -1,0 +1,64 @@
+## Overview
+
+The escort gold (*okuri no kin*) checks with a dropped gold and then keeps moving that gold after the king as it runs.
+
+## Basic Diagram
+
+<Board position="basic" ply={1} />
+
+A gold has been dropped on <Sq sq="2a" /> with check.
+
+## Sequence and Explanation
+
+<Board position="basic">
+  <Ply n={1}>Drop a gold beside the king with check.</Ply>
+  <Ply n={2}>The king runs to <Sq sq="1b" />.</Ply>
+  <Ply n={3}>The gold follows, taking the silver on <Sq sq="2b" />. Mate.</Ply>
+</Board>
+
+## Why It Works
+
+Moving the same gold after the king keeps the checks coming without using more pieces from hand.
+
+## Conditions
+
+Without a piece backing up the chasing gold, there is no mate.
+
+<Board position="cx">
+  <Ply n={1}>Here the dragon on <Sq sq="3b" /> is missing.</Ply>
+  <Ply n={2}>After the king runs to <Sq sq="1b" />, there is no mate within three moves.</Ply>
+</Board>
+
+## Applied Examples
+
+### A longer escort
+
+<Board position="ap-long">
+  <Ply n={1}>Drop the gold,</Ply>
+  <Ply n={3}>chase with it,</Ply>
+  <Ply n={5}>and the dragon comes in to mate.</Ply>
+</Board>
+
+### On the other side
+
+<Board position="ap-mirror">
+  <Ply n={3}>The same on the other side.</Ply>
+</Board>
+
+### A full-board example
+
+<Board position="ap-fullboard">
+  <Ply n={3}>The same with both kings on the board (constructed for illustration).</Ply>
+</Board>
+
+## Defending Against It
+
+Keep your own pieces covering the squares where your king would run.
+
+## How It Differs From Similar Tesuji
+
+<EntryLink id="endgame/okuri" /> is the general idea of checking the king into a cramped square; the escort gold chases with a gold.{/* NEEDS_CHECK(user): overlap with endgame/okuri (plan §3.9.3). */}
+
+## Related
+
+<EntryLink id="endgame/okuri" />

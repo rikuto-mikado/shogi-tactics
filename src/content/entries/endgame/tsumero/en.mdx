@@ -1,0 +1,42 @@
+## Overview
+
+<Term id="tsumero" /> means "mate next move if nothing is done". A defense exists, so the defender has to spend a move on it. Keep making tsumero and the opponent never gets time to attack.
+
+## Pattern Diagram
+
+<Board position="basic" ply={1} />
+
+A dangling pawn creates tsumero (the same as the applied example in <EntryLink id="tesuji/tarefu" />). Before the drop, Sente has no mate within five moves.
+
+## Sequence
+
+<Board position="ignored">
+  <Ply n={1}>A belly silver creates a three-move tsumero.</Ply>
+  <Ply n={2}>If Gote plays something else instead of defending...</Ply>
+  <Ply n={5}>...it's mate.</Ply>
+</Board>
+
+## Conditions
+
+1. **If the defender passes, there is a forced mate by checks.**
+2. **A defense exists.** Without one, it's <EntryLink id="endgame/hisshi" />.
+
+<Board position="answered">
+  <Ply n={2}>Moving the king to <Sq sq="4b" /> leaves no mate within three moves.</Ply>
+</Board>
+
+## Variations of the Pattern
+
+### A tsumero with no defense is hisshi
+
+<Board position="var-hisshi" />
+
+When every defense loses, it's hisshi (<EntryLink id="endgame/kyogeki" />).
+
+## How to Prevent It
+
+When you face a tsumero, read the mating line first, then defend: move the king, cover a square, or capture an attacker. If you can mate the opponent first instead, that's an answer too.
+
+## Related
+
+<EntryLink id="endgame/hisshi" />, <EntryLink id="endgame/haragin" />

@@ -1,0 +1,55 @@
+id: strategy/shikenbisha/tai-jikyusen
+category: strategy
+group: furibisha
+kind: hub
+parent: strategy/shikenbisha
+order: 2
+# Batch D3: grouping sub-hub for Static Rook's slow games (plan §3.1). TODO(verify) all lines.
+summary:
+  ja: 居飛車が穴熊などの堅い囲いを組んでから戦う作戦への対応です。
+  en: Answering Static Rook setups that build a strong castle, such as Anaguma, before fighting.
+names:
+  ja: 対持久戦
+  kana: たいじきゅうせん
+  romaji: Tai-jikyusen
+  en: vs. Slow Games
+  aliases:
+    ja: []
+    en: []
+difficulty: 3
+tags: [opening, rook, king-safety]
+chessAnalogy: none
+positions:
+  # The shared trunk: Sente delays the 2-5 pawn and moves the bishop up, ready to dig in.
+  - id: order
+    from: { entry: strategy/shikenbisha, position: order-gote, ply: 4 }
+    view: gote
+    moves: ['3i4h', '8b4b', '5i6h', '5a6b', '6h7h', '6b7b', '4i5h', '7b8b', '8h7g', '7a7b']
+    name: { ja: 持久戦の分岐点, en: Branch point for slow games }
+    expect:
+      - { ply: 9, piece: { square: 7g, is: B } }
+      - { ply: 10, empty: [2e] }
+    annotations:
+      - ply: 9
+        highlights: [{ square: 8h, style: target }]
+  # Formation: Static Rook Anaguma completed against Gote's Fourth File Rook.
+  - id: formation
+    from: { entry: strategy/shikenbisha/tai-ibisha-anaguma, position: main, ply: 9 }
+    view: gote
+    expect:
+      - { ply: 0, piece: { square: 9i, is: K } }
+      - { ply: 0, piece: { square: 4b, is: r } }
+  # The two castles side by side: Sente's Anaguma corner.
+  - id: plan-anaguma
+    from: { entry: strategy/shikenbisha/tai-ibisha-anaguma, position: main, ply: 9 }
+    view: gote
+    crop: { files: [6, 9], ranks: [6, 9] }
+    annotations:
+      - ply: 0
+        highlights:
+          - { square: 9i, style: focus }
+          - { square: 8h, style: focus }
+          - { square: 7i, style: focus }
+          - { square: 9h, style: focus }
+sources: []
+status: review

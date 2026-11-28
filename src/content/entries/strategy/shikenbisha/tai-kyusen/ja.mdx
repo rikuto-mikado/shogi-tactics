@@ -1,0 +1,45 @@
+## 概要
+
+居飛車が囲いを<Term id="funa-gakoi" />などの簡単な形ですませ、早い段階で攻めてくる作戦をまとめて<Term id="kyusen" />と呼びます。四間飛車側は、美濃囲いを完成させて攻めを受け止め、駒の交換をきっかけに反撃するのが基本の方針です。
+
+## 目標の形
+
+<Board position="formation" />
+
+急戦の一例として、先手が<EntryLink id="strategy/shikenbisha/tai-migi-shikenbisha" />の形を作った局面です。先手の飛車は<Sq sq="4h" />、後手の飛車は<Sq sq="4b" />にいて、４筋で向かい合っています。
+
+## 駒組みの手順
+
+<Board position="order">
+  <Ply n={1}>先手が<Move usi="4g4f" />と突きました。４筋の歩を伸ばして、早めに攻める準備です。</Ply>
+  <Ply n={2}>後手は銀を<Sq sq="7b" />に上がって、美濃囲いを形にしていきます。</Ply>
+</Board>
+
+この盤は後手の四間飛車を下にして表示しています。ここから先手がどの駒で攻めるかによって、各項目の戦いに分かれます。
+
+{/* TODO(verify): which Static Rook move signals a rapid attack, and the shared branch points of each attack, need sources (plan §3.1). */}
+
+## 狙いと構想
+
+### 居飛車の囲いは薄い
+
+<Board position="plan-funa" />
+
+急戦の居飛車は、玉を<Sq sq="7h" />に置いたまま攻めることが多く、囲いは簡単な形です。四間飛車側から見ると、攻めをしのいだ後に反撃すれば、相手の玉に早く迫れる可能性があります。
+
+## 対抗策と変化の一覧
+
+<ChildMap />
+
+## 囲いと終盤
+
+四間飛車側は<EntryLink id="castle/mino-gakoi" />、居飛車側は<Term id="funa-gakoi" />で戦う形が中心です。美濃囲いが崩される形は、美濃囲いの項目の「短所と崩し方」で確認できます。
+
+## よくある間違い
+
+- **美濃囲いが完成する前に駒をぶつける。** 囲いが整う前に戦いが始まると、反撃したときに自分の玉も危なくなります。
+- **相手の攻めの形を見ずに、同じ受け方をする。** 急戦の種類によって、受けの形が変わります。各項目で確認してください。
+
+## 関連
+
+親の項目は<EntryLink id="strategy/shikenbisha" />です。

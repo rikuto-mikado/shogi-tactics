@@ -1,0 +1,50 @@
+## Overview
+
+*Okuri no tesuji* ("escort" technique) means checking the king into a cramped square and mating it on the next move.
+
+{/* NEEDS_CHECK(user): the exact meaning of 送りの手筋 in the literature, and whether it should merge with tesuji/okuri-no-kin (plan §3.9.3). */}
+
+## Pattern Diagram
+
+<Board position="basic" ply={2} />
+
+The silver check has sent the king into the corner on <Sq sq="1a" />.
+
+## Sequence
+
+<Board position="basic">
+  <Ply n={1}>Drop the silver with check. The king's only way out is the corner, <Sq sq="1a" />.</Ply>
+  <Ply n={2}>The king goes to the corner.</Ply>
+  <Ply n={3}>A gold drop mates. The solver confirms mate in three against every defense.</Ply>
+</Board>
+
+## Conditions
+
+1. **The first check sends the king toward the cramped side.**
+
+<Board position="cx-gold-first">
+  <Ply n={1}>Checking with the dragon from below...</Ply>
+  <Ply n={2}>...lets the king out to <Sq sq="3b" />. There is no mate within three moves here.</Ply>
+</Board>
+
+## Variations of the Pattern
+
+### With two bishops
+
+<Board position="var-bishops" />
+
+With two bishops covering the diagonals, a silver check sends the king to the corner and a gold mates.
+
+### With one bishop
+
+<Board position="var-knight" />
+
+The bishop on <Sq sq="1b" /> and the tokin on <Sq sq="4a" /> are enough for the same finish.
+
+## How to Prevent It
+
+Make sure the king's escape routes lead toward open space, not into a corner.
+
+## Related
+
+<EntryLink id="endgame/setchinzume" />

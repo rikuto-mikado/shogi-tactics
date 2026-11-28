@@ -1,0 +1,69 @@
+---
+/**
+ * <ChildMap /> — the auto-generated map of a hub's children (docs/deep-content-plan.md
+ * §2.2, hub section 5). Hubs never hand-write lists of their children. Grouping sub-hubs
+ * become groups; matchups list their lines. Planned children appear only in dev builds.
+ */
+import { childMap, type MapItem } from '../../lib/hierarchy.ts';
+import { entryTitle, entryUrl, showUnpublished } from '../../lib/entries.ts';
+import { t } from '../../i18n/utils.ts';
+
+const ctx = Astro.locals.entry;
+if (!ctx) throw new Error('<ChildMap> used outside an entry page');
+const { lang, meta, visible } = ctx;
+const groups = childMap(meta, visible, import.meta.env.DEV || showUnpublished());
+const summary = (i: MapItem): string | undefined => i.meta?.summary?.[lang];
+---
+
+{groups.length === 0 ? (
+  <p class="text-muted">{t(lang, 'map.empty')}</p>
+) : (
+  <div class="child-map" data-pagefind-ignore>
+    {groups.map((g) => (
+      <section class="child-map-group">
+        <h3>
+          {g.hub ? (
+            <a href={entryUrl(lang, g.hub.id)}>{entryTitle(g.hub, lang)}</a>
+          ) : (
+            t(lang, meta.kind === 'hub' ? 'map.ungrouped' : 'map.children')
+          )}
+        </h3>
+        {g.hub?.summary && <p class="child-map-summary">{g.hub.summary[lang]}</p>}
+        {g.items.length === 0 ? (
+          <p class="text-muted">{t(lang, 'map.empty')}</p>
+        ) : (
+          <ul>
+            {g.items.map((i) => (
+              <li>
+                {i.meta ? (
+                  <a href={entryUrl(lang, i.id)}>{entryTitle(i.meta, lang)}</a>
+                ) : (
+                  <span class="child-map-planned">
+                    {i.names[lang]} <span class="badge">{t(lang, 'map.planned')}</span>
+                  </span>
+                )}
+                {summary(i) && <span class="child-map-summary"> — {summary(i)}</span>}
+                {i.children.length > 0 && (
+                  <ul>
+                    {i.children.map((c) => (
+                      <li>
+                        {c.meta ? (
+                          <a href={entryUrl(lang, c.id)}>{entryTitle(c.meta, lang)}</a>
+                        ) : (
+                          <span class="child-map-planned">
+                            {c.names[lang]} <span class="badge">{t(lang, 'map.planned')}</span>
+                          </span>
+                        )}
+                        {summary(c) && <span class="child-map-summary"> — {summary(c)}</span>}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+    ))}
+  </div>
+)}

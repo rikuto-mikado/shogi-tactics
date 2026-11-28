@@ -1,0 +1,41 @@
+---
+/** Search (Pagefind). Pagefind builds a separate index per <html lang> automatically. `?q=` runs a search. */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { LOCALES, isLang, t } from '../../i18n/utils.ts';
+
+export function getStaticPaths() {
+  return LOCALES.map((lang) => ({ params: { lang } }));
+}
+const { lang } = Astro.params;
+if (!isLang(lang)) throw new Error(`bad lang ${lang}`);
+---
+
+<BaseLayout lang={lang} title={t(lang, 'search.title')} path="/search">
+  <h1 class="mb-4 text-3xl font-bold">{t(lang, 'search.title')}</h1>
+  <div id="search" data-placeholder={t(lang, 'search.placeholder')}></div>
+  <p id="search-unavailable" class="text-muted" hidden>
+    {t(lang, 'search.unavailable')}
+  </p>
+  <link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+  <script is:inline>
+    (function () {
+      const el = document.getElementById('search');
+      const s = document.createElement('script');
+      s.src = '/pagefind/pagefind-ui.js';
+      s.onload = function () {
+        const ui = new PagefindUI({
+          element: '#search',
+          showSubResults: true,
+          translations: { placeholder: el.dataset.placeholder },
+        });
+        // The home page's search box submits here as ?q=…
+        const q = new URLSearchParams(location.search).get('q');
+        if (q) ui.triggerSearch(q);
+      };
+      s.onerror = function () {
+        document.getElementById('search-unavailable').hidden = false;
+      };
+      document.head.appendChild(s);
+    })();
+  </script>
+</BaseLayout>

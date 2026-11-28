@@ -1,0 +1,59 @@
+## 概要
+
+遠くからの王手に対して、玉から離れた位置に駒を打って合駒をする受けです。
+
+## 基本図
+
+<Board position="basic" ply={1} />
+
+<Sq sq="5a" />の飛車の王手に対し、玉から離れた<Sq sq="5c" />に銀を打って合駒をした局面です。
+
+## 手順と解説
+
+<Board position="basic">
+  <Ply n={1}>玉のすぐ前ではなく、離れた<Sq sq="5c" />に合駒をします。</Ply>
+</Board>
+
+## なぜ効くのか
+
+合駒の位置によって、相手が合駒を取った後の形が変わります。玉から離して打つと、取った駒が玉に近づかず、次の攻めを遅らせられることがあります。
+
+## 成立条件
+
+玉の隣に合駒をすると、取られたときに相手の駒が玉に迫ります。
+
+<Board position="cx">
+  <Ply n={1}>玉のすぐ前に合駒をしました。王手は防げますが、取られると相手の駒が玉の目の前に来ます。</Ply>
+</Board>
+
+## 応用例
+
+### 金で中合い
+
+<Board position="ap-gold">
+  <Ply n={1}>金を離れた位置に打って合駒をします。</Ply>
+</Board>
+
+### 歩で中合い
+
+<Board position="ap-pawn">
+  <Ply n={1}>歩でも合駒ができます（二歩にならない筋なら）。</Ply>
+</Board>
+
+### 角の王手に中合い
+
+<Board position="ap-bishop">
+  <Ply n={1}>斜めからの王手にも、離れた位置で合駒ができます。</Ply>
+</Board>
+
+## 受け方
+
+攻める側は、中合いの駒を取った後の形まで読んで、取るか別の王手を選ぶかを決めます。
+
+## 似た手筋との違い
+
+中合いは合駒の一種です。<EntryLink id="tesuji/sutegoma" />と同じく、取られることを前提に打つ駒です。{/* NEEDS_CHECK(user): the boards show only that a distant interposition blocks the check; a deeper example (why the distance matters, e.g. avoiding a mate or uchifuzume) needs a sourced line. */}
+
+## 関連
+
+<EntryLink id="tesuji/sutegoma" />

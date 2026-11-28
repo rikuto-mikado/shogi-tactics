@@ -1,0 +1,60 @@
+# Bulk batch (D10). Constructed positions; name and definition TODO(verify) against a source.
+id: tesuji/awase-no-fu
+category: tesuji
+group: pawn
+names:
+  ja: 合わせの歩
+  kana: あわせのふ
+  romaji: Awase no fu
+  en: 'Matching Pawn'
+  aliases:
+    ja: []
+    en: []
+difficulty: 2
+tags: [pawn-drop]
+related: [tesuji/tataki-no-fu]
+chessAnalogy: none
+positions:
+  - id: basic
+    sfen: '4k4/9/6s2/6p2/9/9/9/6R2/9 b P 1'
+    gotehandRest: true
+    moves: [P*3e, '3d3e', '3h3e']
+    verify: { kind: legal }
+    expect:
+      - { ply: 3, piece: { square: '3e', is: R } }
+      - { ply: 3, hand: { b: [P] } }
+    annotations:
+      - ply: 3
+        arrows: [{ from: '3e', to: '3c', style: attack }]
+  - id: cx-no-support
+    sfen: '4k4/9/6s2/6p2/9/9/9/9/9 b P 1'
+    gotehandRest: true
+    moves: [P*3e, '3d3e']
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, hand: { b: [] } }
+    annotations:
+      - ply: 1
+        kind: bad-move
+  - id: ap-edge
+    sfen: '7kl/9/9/8p/9/9/9/9/8L b P 1'
+    gotehandRest: true
+    moves: [P*1e, '1d1e', '1i1e']
+    verify: { kind: legal }
+    expect:
+      - { ply: 3, piece: { square: '1e', is: L } }
+  - id: ap-silver
+    sfen: '4k4/9/4s4/4p4/9/4S4/9/9/9 b P 1'
+    gotehandRest: true
+    moves: [P*5e, '5d5e', '5f5e']
+    verify: { kind: legal }
+    expect:
+      - { ply: 3, piece: { square: '5e', is: S } }
+  - id: ap-fullboard
+    sfen: '4k4/9/6s2/6p2/9/9/9/6R2/4K4 b P 1'
+    moves: [P*3e, '3d3e', '3h3e']
+    verify: { kind: legal }
+    expect:
+      - { ply: 3, hand: { b: [P], w: [P] } }
+sources: []
+status: review

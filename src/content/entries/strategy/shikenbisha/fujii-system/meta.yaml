@@ -1,0 +1,68 @@
+# Bulk batch (strategy tree). Every line unsourced: TODO(verify).
+id: strategy/shikenbisha/fujii-system
+category: strategy
+group: furibisha
+kind: line
+parent: strategy/shikenbisha/tai-jikyusen
+order: 4
+summary:
+  {
+    ja: '後手が玉を囲う前に、居飛車穴熊に組もうとする先手に端などから攻めかかる四間飛車の作戦です。',
+    en: "A Fourth File Rook plan that attacks, often on the edge, before Static Rook can finish its Anaguma, with Gote's own king still uncastled.{/* TODO(verify): the inventor claim implied by the name needs a source.",
+  }
+names:
+  ja: 藤井システム
+  kana: ふじいしすてむ
+  romaji: Fujii shisutemu
+  en: 'Fujii System'
+  aliases:
+    ja: []
+    en: []
+difficulty: 3
+tags: [opening]
+opponents: [castle/ibisha-anaguma]
+features: [castle/mino-gakoi]
+chessAnalogy: none
+positions:
+  - id: start
+    from: { entry: strategy/shikenbisha, position: order-gote, ply: 4 }
+    view: gote
+  - id: main
+    from: { position: start, ply: 0 }
+    view: gote
+    name: { ja: '本線', en: 'Main line' }
+    moves: ['3i4h', '8b4b', '5i6h', '7a6b', '6h7h', '9c9d', '8h7g', '9d9e', '7h8h', '6c6d', '9g9f', '1c1d']
+    verify: { kind: legal }
+  - id: var-a
+    from: { position: main, ply: 8 }
+    view: gote
+    name: { ja: '変化A：端歩などで手を渡す', en: 'Variation A: a waiting pawn move' }
+    moves: ['9g9f', '1c1d']
+    verify: { kind: legal }
+  - id: mistake-sente
+    from: { position: main, ply: 12 }
+    view: gote
+    moves: ['8i9g', '9e9f']
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, piece: { square: '9f', is: p } }
+    annotations:
+      - ply: 1
+        kind: bad-move
+  - id: mistake-gote
+    from: { position: main, ply: 1 }
+    view: gote
+    moves: ['2a3c', '8h4d']
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, piece: { square: '4d', is: B } }
+    annotations:
+      - ply: 1
+        kind: bad-move
+  - id: endgame
+    from: { entry: endgame/breaking-anaguma, position: knight-horse, ply: 0 }
+    view: gote
+    moves: ['8f9h+', '9i9h', N*8f, '9h9i', L*9h]
+    verify: { kind: mate, plies: 5, alternatives: allowed }
+sources: []
+status: review

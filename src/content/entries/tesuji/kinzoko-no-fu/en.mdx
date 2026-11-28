@@ -1,0 +1,65 @@
+## Overview
+
+The pawn under the gold (*kinzoko no fu*) is a pawn dropped directly below a gold, on your own back rank, to stop a sideways attack. It is the shape of the proverb *kinzoko no fu, iwa yori katashi*: "a pawn under the gold is harder than rock".
+
+## Basic Diagram
+
+<Board position="basic" ply={1} />
+
+A pawn has been dropped on <Sq sq="4i" />, directly below the gold on <Sq sq="4h" />.
+
+## Sequence and Explanation
+
+<Board position="basic">
+  <Ply n={1}>Drop the pawn under the gold to block the dragon's line.</Ply>
+  <Ply n={2}>If the dragon takes it...</Ply>
+  <Ply n={3}>...the gold recaptures.</Ply>
+</Board>
+
+## Why It Works
+
+The gold protects the pawn below it, so if the dragon takes the pawn the gold recaptures at once. A cheap pawn blocks a major piece.
+
+## Conditions
+
+Not directly under the gold, the pawn has no support.
+
+<Board position="cx-not-under">
+  <Ply n={1}>Dropped diagonally below the gold...</Ply>
+  <Ply n={2}>...the dragon takes it for free.</Ply>
+</Board>
+
+## Applied Examples
+
+### In the corner
+
+<Board position="ap-corner">
+  <Ply n={1}>Under the gold on <Sq sq="2h" />.</Ply>
+  <Ply n={3}>The dragon is won back.</Ply>
+</Board>
+
+### On the left
+
+<Board position="ap-left">
+  <Ply n={1}>The same under a gold on the left.</Ply>
+  <Ply n={3}>The dragon is won back.</Ply>
+</Board>
+
+### In the center
+
+<Board position="ap-center">
+  <Ply n={1}>In the center too, under the gold it is protected.</Ply>
+  <Ply n={3}>The dragon is won back.</Ply>
+</Board>
+
+## Defending Against It
+
+A pawn under the gold is hard to break from the side, so the attacker goes after the gold itself or switches files.
+
+## How It Differs From Similar Tesuji
+
+The <EntryLink id="tesuji/sokofu" /> is any back-rank pawn; the pawn under the gold is the special case directly below a gold.
+
+## Related
+
+<EntryLink id="tesuji/sokofu" />

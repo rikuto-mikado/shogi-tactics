@@ -1,0 +1,48 @@
+# Bulk batch (D10). Constructed positions; name and definition TODO(verify) against a source.
+id: tesuji/ryo-ote
+category: tesuji
+group: combined
+names:
+  ja: 両王手
+  kana: りょうおうて
+  romaji: Ryo ote
+  en: 'Double Check'
+  aliases:
+    ja: []
+    en: []
+difficulty: 2
+tags: [double-check]
+related: [tesuji/aki-ote]
+chessAnalogy: none
+positions:
+  - id: basic
+    sfen: '3gkg3/3p1p3/9/9/4N4/9/9/9/4R4 b - 1'
+    moves: ['5e4c']
+    verify: { kind: mate, plies: 1, alternatives: allowed }
+    annotations:
+      - ply: 1
+        arrows: [{ from: '4c', to: '5a', style: attack }, { from: '5i', to: '5a', style: attack }]
+  - id: cx
+    sfen: '3gkg3/9/9/9/4N4/9/9/9/4R4 b - 1'
+    moves: ['5e4c', '5a4b']
+    verify: { kind: legal }
+    expect:
+      - { ply: 1, check: true }
+      - { ply: 2, piece: { square: '4b', is: k } }
+    annotations:
+      - ply: 1
+        kind: bad-move
+  - id: ap-other-jump
+    sfen: '3gkg3/3p1p3/9/9/4N4/9/9/9/4R4 b - 1'
+    moves: ['5e6c']
+    verify: { kind: mate, plies: 1, alternatives: allowed }
+  - id: ap-discovered
+    from: { entry: tesuji/aki-ote, position: basic, ply: 0 }
+    moves: ['1b2c+', '1a2a', '1d1b', '2a3a', '1b2b']
+    verify: { kind: mate, plies: 5, alternatives: allowed }
+  - id: ap-fullboard
+    sfen: '3gkg3/3p1p3/9/9/4N4/9/9/9/K3R4 b - 1'
+    moves: ['5e4c']
+    verify: { kind: mate, plies: 1, alternatives: allowed }
+sources: []
+status: review

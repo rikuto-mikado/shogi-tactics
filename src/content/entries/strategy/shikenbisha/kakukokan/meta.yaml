@@ -1,0 +1,68 @@
+# Bulk batch (strategy tree). Every line unsourced: TODO(verify).
+id: strategy/shikenbisha/kakukokan
+category: strategy
+group: furibisha
+kind: line
+parent: strategy/shikenbisha
+order: 10
+summary:
+  {
+    ja: '角道を止めずに、角を交換してから四間飛車に組む作戦です。',
+    en: 'A Fourth File Rook that keeps the bishop diagonal open and trades bishops.',
+  }
+names:
+  ja: 角交換四間飛車
+  kana: かくこうかんしけんびしゃ
+  romaji: Kakukokan shikenbisha
+  en: 'Bishop-Exchange Fourth File Rook'
+  aliases:
+    ja: []
+    en: []
+difficulty: 3
+tags: [opening]
+opponents: [strategy/shikenbisha]
+features: [castle/mino-gakoi]
+chessAnalogy: none
+positions:
+  - id: start
+    from: { entry: strategy/shikenbisha, position: order-gote, ply: 0 }
+    view: gote
+  - id: main
+    from: { position: start, ply: 0 }
+    view: gote
+    name: { ja: '本線', en: 'Main line' }
+    moves: ['7g7f', '3c3d', '2g2f', '8b4b', '2f2e', '2b8h+', '7i8h', '3a2b', '5i6h', '5a6b']
+    verify: { kind: legal }
+  - id: var-a
+    from: { position: main, ply: 8 }
+    view: gote
+    name: { ja: '変化A：端歩などで手を渡す', en: 'Variation A: a waiting pawn move' }
+    moves: ['9g9f', '9c9d']
+    verify: { kind: legal }
+  - id: mistake-sente
+    from: { position: main, ply: 2 }
+    view: gote
+    moves: ['8h5e', '2b5e']
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, piece: { square: '5e', is: b } }
+    annotations:
+      - ply: 1
+        kind: bad-move
+  - id: mistake-gote
+    from: { position: main, ply: 3 }
+    view: gote
+    moves: ['3a3b', '8h2b+']
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, piece: { square: '2b', is: +B } }
+    annotations:
+      - ply: 1
+        kind: bad-move
+  - id: endgame
+    from: { entry: castle/mino-gakoi, position: break-knight, ply: 0 }
+    view: gote
+    moves: [N*7d, '7c7d', '8f7d', '8b7a', G*8b]
+    verify: { kind: mate, plies: 5, alternatives: allowed }
+sources: []
+status: review

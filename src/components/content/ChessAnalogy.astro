@@ -1,0 +1,13 @@
+---
+/** English pages: the chess equivalent AND the differences (CLAUDE.md §8.3). */
+import { t } from '../../i18n/utils.ts';
+const lang = Astro.locals.entry?.lang ?? 'en';
+---
+
+<aside class="callout callout-tip">
+  <p class="callout-title">
+    <span aria-hidden="true">♞</span>
+    {t(lang, 'chess.title')}
+  </p>
+  <slot />
+</aside>

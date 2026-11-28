@@ -1,0 +1,49 @@
+## Overview
+
+Belly Silver Hisshi (*haragin no hisshi*) is a silver dropped beside the king that creates <Term id="hisshi" />. The silver's diagonals cover the squares above and below the king, so the defender is mated next move whatever they do.
+
+{/* TODO(verify): the name's definition and usage against a source. */}
+
+## Pattern Diagram
+
+<Board position="basic" ply={1} />
+
+The silver has been dropped on <Sq sq="2b" />, beside Gote's king on <Sq sq="1b" />. Gote has no pieces in hand.
+
+## Sequence
+
+<Board position="basic">
+  <Ply n={1}>Drop the silver. It isn't check, but it covers <Sq sq="1a" /> and <Sq sq="1c" />. Whatever Gote plays, a gold drop mates next (checked by the solver).</Ply>
+</Board>
+
+## Conditions
+
+1. **Every escape square is covered.**
+2. **The defender has nothing in hand that helps.**
+
+<Board position="cx-escape">
+  <Ply n={1}>Here the pawn on <Sq sq="2c" /> is missing.</Ply>
+  <Ply n={2}>The king escapes to <Sq sq="2c" />. There is no mate within three moves here.</Ply>
+</Board>
+
+## Variations of the Pattern
+
+### With a silver behind the king
+
+<Board position="var-silver" />
+
+With a silver on <Sq sq="1a" /> behind the king, <Move usi="S*2b" /> is also hisshi.
+
+### A gold above
+
+<Board position="var-gold" />
+
+The same works with a gold on <Sq sq="2a" /> covering <Sq sq="1a" />.
+
+## How to Prevent It
+
+Leave the king an escape beside it, and keep pieces in hand for blocking or defending.
+
+## Related
+
+<EntryLink id="endgame/haragin" />, <EntryLink id="endgame/hisshi" />

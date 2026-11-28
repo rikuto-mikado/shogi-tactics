@@ -1,0 +1,55 @@
+# TEST FIXTURE (tests/fixtures/README.md). Arbitrary legal moves, not shogi advice.
+id: strategy/fixture-hub/tai-fixture
+category: strategy
+group: furibisha
+kind: matchup
+parent: strategy/fixture-hub/fixture-group
+order: 1
+summary: { ja: テスト用の対抗形です。, en: A test matchup. }
+opponents: [strategy/fixture-opponent]
+features: [endgame/atamakin]
+names:
+  ja: 対テスト用
+  kana: たいてすとよう
+  romaji: Tai Fixture
+  en: vs. Fixture Opponent
+difficulty: 1
+positions:
+  - id: start
+    from: { entry: strategy/fixture-hub, position: order, ply: 4 }
+  - id: main
+    from: { position: start, ply: 0 }
+    moves: ['2f2e', '2b3c', '3i4h', '3a3b']
+    name: { ja: 本線, en: Main line }
+    expect:
+      - { ply: 2, piece: { square: 3c, is: b } }
+      - { ply: 2, empty: [2b] }
+      - { ply: 4, check: false }
+  - id: var-a
+    from: { position: main, ply: 2 }
+    moves: ['3i3h', '8b4b']
+    view: gote
+    name: { ja: 変化A, en: Variation A }
+    assess: { value: unclear, source: fixture-src }
+  - id: mistake-b
+    from: { position: main, ply: 0 }
+    moves: ['9g9f', '3a3b']
+    annotations:
+      - { ply: 1, kind: bad-move }
+  - id: mistake-w
+    from: { position: main, ply: 1 }
+    moves: ['9c9d', '2e2d']
+    annotations:
+      - { ply: 1, kind: bad-move }
+  - id: ending
+    from: { position: main, ply: 4 }
+    moves: ['5i6h']
+    expect:
+      - { ply: 1, piece: { square: 6h, is: K } }
+sources:
+  - id: fixture-src
+    type: web
+    title: Fixture source
+    year: 2026
+    note: Test fixture only.
+status: review

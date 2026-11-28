@@ -1,0 +1,57 @@
+# Bulk batch (D10). Constructed positions; name and definition TODO(verify) against a source.
+id: tesuji/dance-no-fu
+category: tesuji
+group: pawn
+names:
+  ja: ダンスの歩
+  kana: だんすのふ
+  romaji: Dance no fu
+  en: 'Dancing Pawn'
+  aliases:
+    ja: []
+    en: []
+difficulty: 2
+tags: [pawn-drop]
+related: [tesuji/tataki-no-fu]
+chessAnalogy: none
+positions:
+  - id: basic
+    sfen: '3gkg3/9/2+P3+P2/9/9/9/9/9/9 b G2P 1'
+    gotehandRest: true
+    moves: [P*5b, '5a5b', G*5a]
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, piece: { square: '5b', is: k } }
+      - { ply: 3, check: true }
+  - id: cx-too-far
+    sfen: '3gkg3/9/9/9/9/9/9/9/9 b G2P 1'
+    gotehandRest: true
+    moves: [P*5b, '5a5b', P*5c, '5b5c']
+    verify: { kind: legal }
+    expect:
+      - { ply: 4, noMateWithin: 3 }
+    annotations:
+      - ply: 3
+        kind: bad-move
+  - id: ap-4
+    sfen: '4gkg2/9/3+P3+P1/9/9/9/9/9/9 b G2P 1'
+    gotehandRest: true
+    moves: [P*4b, '4a4b', G*4a]
+    verify: { kind: legal }
+    expect:
+      - { ply: 3, check: true }
+  - id: ap-6
+    sfen: '2gkg4/9/1+P3+P3/9/9/9/9/9/9 b G2P 1'
+    gotehandRest: true
+    moves: [P*6b, '6a6b', G*6a]
+    verify: { kind: legal }
+    expect:
+      - { ply: 3, check: true }
+  - id: ap-fullboard
+    sfen: '3gkg3/9/2+P3+P2/9/9/9/9/9/4K4 b G2P 1'
+    moves: [P*5b, '5a5b', G*5a]
+    verify: { kind: legal }
+    expect:
+      - { ply: 3, check: true }
+sources: []
+status: review

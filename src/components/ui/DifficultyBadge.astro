@@ -1,0 +1,20 @@
+---
+import { type Lang, t } from '../../i18n/utils.ts';
+
+interface Props {
+  lang: Lang;
+  level: number;
+}
+const { lang, level } = Astro.props;
+const KEYS = ['difficulty.1', 'difficulty.2', 'difficulty.3', 'difficulty.4', 'difficulty.5'] as const;
+const key = KEYS[Math.min(5, Math.max(1, level)) - 1] ?? 'difficulty.1';
+---
+
+<span class="badge" title={`${t(lang, 'difficulty.label')}: ${level}/5`}>
+  <span aria-hidden="true">
+    {'★'.repeat(level)}
+    {'☆'.repeat(5 - level)}
+  </span>
+  <span class="sr-only">{t(lang, 'difficulty.label')}: </span>
+  {t(lang, key)}
+</span>

@@ -1,0 +1,24 @@
+# TEST FIXTURE (tests/fixtures/README.md). A grouping sub-hub.
+id: strategy/fixture-hub/fixture-group
+category: strategy
+group: furibisha
+kind: hub
+parent: strategy/fixture-hub
+order: 1
+summary: { ja: テスト用のグループです。, en: A test group. }
+names:
+  ja: テスト用グループ
+  kana: てすとようぐるーぷ
+  romaji: Fixture Group
+  en: Fixture Group
+difficulty: 1
+positions:
+  - id: formation
+    from: { entry: strategy/fixture-hub, position: formation, ply: 0 }
+  - id: order
+    from: { entry: strategy/fixture-hub, position: order, ply: 2 }
+    moves: ['2g2f', '4c4d']
+  - id: idea
+    from: { position: order, ply: 2 }
+    moves: ['2f2e']
+status: review

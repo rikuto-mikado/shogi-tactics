@@ -1,0 +1,228 @@
+/* Header search and the phone tab bar (CLAUDE.md §12). Colours from tokens.css only. */
+@layer components {
+  .site-logo {
+    flex-shrink: 0;
+  }
+  .site-logo-a {
+    fill: var(--logo-a);
+  }
+  .site-logo-b {
+    fill: var(--logo-b);
+  }
+  .site-logo-c {
+    fill: var(--logo-c);
+  }
+  .header-icon-btn {
+    display: inline-flex;
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-sm);
+    color: var(--color-text);
+  }
+  .header-icon-btn:hover {
+    background: var(--color-surface-2);
+  }
+
+  /* search: inline in the header from 40rem; on phones a sheet at the top of the screen,
+     opened from the tab bar */
+  .site-search {
+    display: none;
+    position: relative;
+  }
+  .site-search[data-open] {
+    display: block;
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 60;
+    padding: calc(0.625rem + env(safe-area-inset-top)) 0.75rem 0.75rem;
+    background: var(--color-bg);
+    box-shadow:
+      0 1px 0 var(--color-border),
+      var(--shadow-dock);
+  }
+  @media (min-width: 40rem) {
+    .site-search,
+    .site-search[data-open] {
+      display: block;
+      position: relative;
+      inset: auto;
+      z-index: auto;
+      padding: 0;
+      background: none;
+      box-shadow: none;
+    }
+  }
+  .site-search-close {
+    min-height: 2.75rem;
+    flex-shrink: 0;
+    border-radius: 0 0.625rem 0.625rem 0;
+    padding: 0 0.875rem;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-text-muted);
+  }
+  @media (min-width: 40rem) {
+    .site-search-close {
+      display: none;
+    }
+  }
+  .site-search-field {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    border-radius: 0.625rem;
+    padding-left: 0.625rem;
+    background: var(--color-surface);
+    box-shadow: inset 0 0 0 1px var(--color-border);
+  }
+  .site-search-field:focus-within {
+    box-shadow: inset 0 0 0 1px var(--color-study-ring);
+  }
+  .site-search-icon {
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+    color: var(--color-text-subtle);
+  }
+  .site-search-field input {
+    min-width: 0;
+    width: 100%;
+    min-height: 2.75rem;
+    border: 0;
+    background: transparent;
+    padding: 0 0.625rem 0 0;
+    color: var(--color-text);
+    font-size: 1rem;
+  }
+  @media (min-width: 40rem) {
+    .site-search-field input {
+      width: 13rem;
+      font-size: var(--text-sm);
+    }
+  }
+  @media (min-width: 64rem) {
+    .site-search-field input {
+      width: 16rem;
+    }
+  }
+  .site-search-field input::placeholder {
+    color: var(--color-text-subtle);
+  }
+  .site-search-field input:focus-visible {
+    outline: none;
+  }
+  .site-search-pop {
+    position: absolute;
+    inset-inline: 0.75rem;
+    top: calc(100% - 0.25rem);
+    z-index: 40;
+    border-radius: 0.75rem;
+    padding: 0.375rem;
+    background: var(--color-surface-solid);
+    box-shadow:
+      inset 0 0 0 1px var(--color-border-strong),
+      var(--shadow-dock);
+  }
+  @media (min-width: 40rem) {
+    .site-search-pop {
+      inset-inline: auto 0;
+      top: calc(100% + 0.375rem);
+      width: 22rem;
+    }
+  }
+  .site-search-option {
+    display: flex;
+    min-height: 2.75rem;
+    align-items: center;
+    border-radius: 0.5rem;
+    padding: 0 0.75rem;
+    font-size: var(--text-sm);
+    cursor: pointer;
+  }
+  .site-search-option:hover,
+  .site-search-option[aria-selected='true'] {
+    background: var(--color-surface-2);
+    box-shadow: inset 3px 0 0 var(--color-accent);
+  }
+  .site-search-note {
+    padding: 0.5rem 0.75rem;
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+  .site-search-all {
+    display: flex;
+    min-height: 2.75rem;
+    align-items: center;
+    padding: 0 0.75rem;
+    font-size: var(--text-sm);
+  }
+}
+
+/* Phone tab bar (TabBar.astro). Unlayered so it wins over utility spacing on <body>. */
+.tabbar {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 40;
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--color-bar);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 -1px 0 var(--color-border);
+  transition: transform 0.2s ease;
+}
+.tabbar[data-hidden] {
+  transform: translateY(100%);
+}
+.tabbar-list {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.tabbar-item {
+  display: flex;
+  min-height: 3.5rem;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.125rem;
+  color: var(--color-text-muted);
+  text-decoration: none;
+}
+.tabbar-item:hover,
+.tabbar-item[aria-expanded='true'] {
+  color: var(--color-text);
+}
+.tabbar-item[aria-current='page'] {
+  color: var(--color-study);
+}
+.tabbar-item[aria-current='page'] svg {
+  stroke-width: 2.3;
+}
+.tabbar-label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.tabbar-item:focus-visible {
+  outline-offset: -3px;
+}
+body {
+  padding-bottom: calc(3.5rem + env(safe-area-inset-bottom));
+}
+html {
+  /* things scrolled into view (focus, anchors) never end up under the tab bar */
+  scroll-padding-bottom: calc(4rem + env(safe-area-inset-bottom));
+}
+@media (min-width: 40rem) {
+  .tabbar {
+    display: none;
+  }
+  body {
+    padding-bottom: 0;
+  }
+  html {
+    scroll-padding-bottom: 0;
+  }
+}

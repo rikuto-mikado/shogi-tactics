@@ -1,0 +1,34 @@
+---
+/**
+ * <Move usi="7g7f" /> — a move rendered in the page locale's notation (CLAUDE.md §6.5).
+ * The piece/side is resolved from the entry's positions: the first position whose line
+ * contains this move (or the one named by `position`). Drops resolve without context.
+ */
+import { formatLine, resolveLine } from '../../lib/line.ts';
+import { parseUsiMove, toUsi } from '../../lib/shogi/index.ts';
+
+interface Props {
+  usi: string;
+  position?: string;
+}
+const { usi, position } = Astro.props;
+const ctx = Astro.locals.entry;
+if (!ctx) throw new Error('<Move> used outside an entry page');
+const parsed = parseUsiMove(usi);
+if (!parsed.ok) throw new Error(`<Move usi="${usi}">: ${parsed.error.detail}`);
+let text: string | null = null;
+for (const p of ctx.meta.positions) {
+  if (position && p.id !== position) continue;
+  const line = resolveLine(ctx.meta, p, ctx.lookup);
+  const i = line.moves.findIndex((m) => toUsi(m) === usi);
+  if (i >= 0) {
+    text = formatLine(line, ctx.lang)[i] ?? null;
+    break;
+  }
+}
+if (text === null) throw new Error(`<Move usi="${usi}"> does not appear in any position of ${ctx.meta.id}`);
+---
+
+<span class="move-text" lang={ctx.lang}>
+  {text}
+</span>

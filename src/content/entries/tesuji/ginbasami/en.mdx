@@ -1,0 +1,63 @@
+## Overview
+
+The silver trap (*ginbasami*) hems in an enemy silver with pawns until it has nowhere to go, then wins it.
+
+## Basic Diagram
+
+<Board position="basic" ply={1} />
+
+Gote's silver on <Sq sq="4d" /> has Sente's pawns in front and its own pawns behind it diagonally. Sente drops a pawn on <Sq sq="4e" />.
+
+## Sequence and Explanation
+
+<Board position="basic">
+  <Ply n={1}>Drop a pawn on the silver's head. The gold on <Sq sq="4f" /> protects it.</Ply>
+  <Ply n={2}>If the silver takes a pawn to escape...</Ply>
+  <Ply n={3}>...the gold takes it.</Ply>
+</Board>
+
+## Why It Works
+
+A silver can't move sideways or straight back. Cover the three squares in front of it, and if its diagonal-back squares are blocked by its own pieces, it is trapped.
+
+## Conditions
+
+If a diagonal-back square is free, the silver retreats.
+
+<Board position="cx">
+  <Ply n={1}>Here <Sq sq="5c" /> is empty.</Ply>
+  <Ply n={2}>The silver retreats there.</Ply>
+</Board>
+
+## Applied Examples
+
+### If it takes the pawn
+
+<Board position="ap-take-center">
+  <Ply n={2}>The silver takes the pawn...</Ply>
+  <Ply n={3}>...and the gold recaptures.</Ply>
+</Board>
+
+### Elsewhere
+
+<Board position="ap-shift">
+  <Ply n={3}>The silver falls.</Ply>
+</Board>
+
+### A full-board example
+
+<Board position="ap-fullboard">
+  <Ply n={3}>The same with both kings on the board (constructed for illustration).</Ply>
+</Board>
+
+## Defending Against It
+
+Don't push a silver too far into the enemy pawns, and keep a diagonal retreat open when you do.
+
+## How It Differs From Similar Tesuji
+
+Like the <EntryLink id="tesuji/tataki-no-fu" />, it strikes the silver's head, but the trap also covers the escapes and wins the silver itself.
+
+## Related
+
+<EntryLink id="tesuji/tataki-no-fu" />

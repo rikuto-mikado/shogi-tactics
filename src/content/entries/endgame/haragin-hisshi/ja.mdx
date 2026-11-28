@@ -1,0 +1,49 @@
+## 概要
+
+玉の横に銀を打って<Term id="hisshi" />をかける形です。銀の斜めの利きで玉の上下のマスを押さえ、どう受けても次に詰む状態を作ります。
+
+{/* TODO(verify): the name's definition and usage against a source. */}
+
+## パターン図
+
+<Board position="basic" ply={1} />
+
+<Sq sq="1b" />の後手玉の横、<Sq sq="2b" />に銀を打った局面です。後手の持ち駒はありません。
+
+## 手順
+
+<Board position="basic">
+  <Ply n={1}>銀を打ちます。王手ではありませんが、<Sq sq="1a" />と<Sq sq="1c" />を押さえました。後手がどう指しても、次に金を打って詰みます（ソルバーで確認）。</Ply>
+</Board>
+
+## 成立条件
+
+1. **玉の逃げ道がすべて押さえられていること。**
+2. **相手に受けの持ち駒がないこと**（持っていても受けにならない形であること）。
+
+<Board position="cx-escape">
+  <Ply n={1}><Sq sq="2c" />の歩がない形です。</Ply>
+  <Ply n={2}>玉が<Sq sq="2c" />へ逃げます。この図では3手以内の詰みはありません。</Ply>
+</Board>
+
+## パターンの変化
+
+### 銀を後ろに置いた形
+
+<Board position="var-silver" />
+
+<Sq sq="1a" />の銀が玉の後ろを押さえている形でも、<Move usi="S*2b" />で必至になります。
+
+### 金で押さえる形
+
+<Board position="var-gold" />
+
+<Sq sq="2a" />の金が<Sq sq="1a" />を押さえる形でも同じです。
+
+## 防ぎ方
+
+玉の横に逃げ道を作っておくこと、合駒や受けに使える持ち駒を残しておくことが大切です。
+
+## 関連
+
+<EntryLink id="endgame/haragin" />、<EntryLink id="endgame/hisshi" />

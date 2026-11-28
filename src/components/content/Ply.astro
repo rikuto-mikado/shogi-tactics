@@ -1,0 +1,14 @@
+---
+/** <Ply n={1}>comment</Ply> — a note for move n of the enclosing <Board>. */
+// The label is filled in by the enclosing <Board> (MDX may render slot children
+// before the parent runs, so context can't be passed through Astro.locals).
+interface Props {
+  n: number;
+}
+const { n } = Astro.props;
+---
+
+<li class="ply-note" data-ply={n}>
+  <span class="ply-note-label" data-ply-label={n}></span>
+  <slot />
+</li>

@@ -1,0 +1,62 @@
+## Overview
+
+A discovered check (*aki ote*) moves a front piece to uncover a check by another piece behind it. The moved piece is free to do something else at the same time.
+
+## Basic Diagram
+
+<Board position="basic" ply={1} />
+
+When the bishop on <Sq sq="1b" /> moves, the dragon on <Sq sq="1d" /> gives check.
+
+## Sequence and Explanation
+
+<Board position="basic">
+  <Ply n={1}>The bishop moves and the dragon gives check. The bishop promotes to a horse.</Ply>
+  <Ply n={2}>The king runs.</Ply>
+  <Ply n={5}>The dragon mates.</Ply>
+</Board>
+
+## Why It Works
+
+The check comes from the piece behind, so the front piece can go anywhere: capture something or attack another target while the check stands.
+
+## Conditions
+
+Moving the front piece where the king can take it loses material.
+
+<Board position="cx">
+  <Ply n={1}>The bishop moves next to the king.</Ply>
+  <Ply n={2}>Escaping the check, the king takes the horse.</Ply>
+</Board>
+
+## Applied Examples
+
+### When it becomes a double check
+
+<Board position="ap-double">
+  <Ply n={1}>If the moved piece also gives check, it is a <EntryLink id="tesuji/ryo-ote" />.</Ply>
+</Board>
+
+### On the other side
+
+<Board position="ap-mirror">
+  <Ply n={5}>The same on the other side.</Ply>
+</Board>
+
+### A full-board example
+
+<Board position="ap-fullboard">
+  <Ply n={5}>The same with both kings on the board (constructed for illustration).</Ply>
+</Board>
+
+## Defending Against It
+
+Avoid lines where one enemy piece is all that stands between a major piece and your king.
+
+## How It Differs From Similar Tesuji
+
+In a <EntryLink id="tesuji/ryo-ote" />, both the moved piece and the one behind it give check.
+
+## Related
+
+<EntryLink id="tesuji/ryo-ote" />

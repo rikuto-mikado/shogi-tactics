@@ -1,0 +1,59 @@
+# Bulk batch (D10). Constructed positions; name and definition TODO(verify) against a source.
+id: tesuji/wariuchi-no-gin
+category: tesuji
+group: silver
+names:
+  ja: 割り打ちの銀
+  kana: わりうちのぎん
+  romaji: Wariuchi no gin
+  en: 'Splitting Silver'
+  aliases:
+    ja: []
+    en: []
+difficulty: 2
+tags: [silver, fork, drop]
+related: [tesuji/fundoshi-no-kei, tesuji/ryotori]
+chessAnalogy: none
+positions:
+  - id: basic
+    sfen: '1k7/9/3g1g3/9/9/9/9/9/9 b S 1'
+    gotehandRest: true
+    moves: [S*5b, '4c4d', '5b6c+']
+    verify: { kind: legal }
+    expect:
+      - { ply: 3, hand: { b: [G] } }
+    annotations:
+      - ply: 1
+        arrows: [{ from: '5b', to: '4c', style: attack }, { from: '5b', to: '6c', style: attack }]
+  - id: cx
+    sfen: '1k2s4/9/3g1g3/9/9/9/9/9/9 b S 1'
+    gotehandRest: true
+    moves: [S*5b, '5a5b']
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, hand: { b: [] } }
+    annotations:
+      - ply: 1
+        kind: bad-move
+  - id: ap-rook-gold
+    sfen: '1k7/9/3g1r3/9/9/9/9/9/9 b S 1'
+    gotehandRest: true
+    moves: [S*5b, '4c4f', '5b6c+']
+    verify: { kind: legal }
+    expect:
+      - { ply: 3, hand: { b: [G] } }
+  - id: ap-shift
+    sfen: 'k8/9/5g1g1/9/9/9/9/9/9 b S 1'
+    gotehandRest: true
+    moves: [S*3b, '2c2d', '3b4c+']
+    verify: { kind: legal }
+    expect:
+      - { ply: 3, hand: { b: [G] } }
+  - id: ap-fullboard
+    sfen: '1k7/9/3g1g3/9/9/9/9/9/4K4 b S 1'
+    moves: [S*5b, '4c4d', '5b6c+']
+    verify: { kind: legal }
+    expect:
+      - { ply: 3, hand: { b: [G] } }
+sources: []
+status: review

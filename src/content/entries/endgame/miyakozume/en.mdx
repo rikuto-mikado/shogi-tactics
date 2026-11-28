@@ -1,0 +1,47 @@
+## Overview
+
+*Miyakozume* is a mate with the king on the central square, <Sq sq="5e" />. A king in the center can run in all eight directions, so mating it takes a lot of coverage.
+
+{/* TODO(verify): the name's definition and usage against a source. */}
+
+## Pattern Diagram
+
+<Board position="basic" ply={1} />
+
+The king on <Sq sq="5e" /> is mated by a gold dropped on <Sq sq="5f" />.
+
+## Sequence
+
+<Board position="basic">
+  <Ply n={1}>Drop the gold below the king. The silver on <Sq sq="4e" /> protects it, and the dragon on <Sq sq="6c" /> covers <Sq sq="5d" /> and the 6-file. Mate.</Ply>
+</Board>
+
+## Conditions
+
+1. **All eight escape squares are covered.**
+
+<Board position="cx-no-silver">
+  <Ply n={1}>Without the silver, the gold is unprotected.</Ply>
+  <Ply n={2}>The king takes it. There is no mate within three moves here.</Ply>
+</Board>
+
+<Board position="cx-no-dragon">
+  <Ply n={1}>Without the dragon, the squares above the king are open.</Ply>
+  <Ply n={2}>The king runs to <Sq sq="6d" />. Again, no mate within three moves.</Ply>
+</Board>
+
+## Variations of the Pattern
+
+### Two dragons
+
+<Board position="var-dragons" />
+
+Moving the dragon to <Sq sq="6f" /> gives check, and together with the other pieces it leaves no escape. Other mating moves exist in this diagram.
+
+## How to Prevent It
+
+A king in the center is usually hard to mate; protect the pieces around it from being stripped away.
+
+## Related
+
+<EntryLink id="endgame/setchinzume" />

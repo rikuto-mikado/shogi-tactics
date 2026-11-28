@@ -1,0 +1,153 @@
+id: endgame/atamakin
+category: endgame
+group: mate
+# Upgraded to the deep standard in batch D0 (docs/deep-content-plan.md §2.2 endgame template).
+names:
+  ja: 頭金
+  kana: あたまきん
+  romaji: Atamakin
+  en: Head Gold
+  aliases:
+    ja: []
+    en: []
+difficulty: 1
+tags: [mate-in-1, head-of-king, gold, drop, basic]
+related: []
+chessAnalogy: none
+positions:
+  # The pattern: Gote king on the top edge, a Sente pawn two squares in front of it.
+  - id: basic
+    sfen: '4k4/9/4P4/9/9/9/9/9/9 b G 1'
+    gotehandRest: true
+    crop: { files: [3, 7], ranks: [1, 4] }
+    moves: ['G*5b']
+    verify: { kind: mate, plies: 1 }
+    annotations:
+      - ply: 0
+        highlights: [{ square: 5b, style: target }]
+      - ply: 1
+        highlights:
+          - { square: 4a, style: attack }
+          - { square: 6a, style: attack }
+          - { square: 4b, style: attack }
+          - { square: 6b, style: attack }
+  # Condition 1 fails: nothing supports the gold, so the king simply takes it.
+  - id: unsupported
+    sfen: '4k4/9/9/9/9/9/9/9/9 b G 1'
+    gotehandRest: true
+    crop: { files: [3, 7], ranks: [1, 4] }
+    moves: ['G*5b', '5a5b']
+    verify: { kind: legal }
+    expect:
+      - { ply: 0, noMateWithin: 3 }
+      - { ply: 2, piece: { square: 5b, is: k } }
+    annotations:
+      - ply: 1
+        kind: bad-move
+  # Condition 2 fails: the king is not on the edge, so it escapes backwards.
+  - id: not-on-edge
+    sfen: '9/4k4/9/4P4/9/9/9/9/9 b G 1'
+    gotehandRest: true
+    crop: { files: [3, 7], ranks: [1, 5] }
+    moves: ['G*5c', '5b5a']
+    verify: { kind: legal }
+    expect:
+      - { ply: 0, noMateWithin: 3 }
+    annotations:
+      - ply: 1
+        kind: bad-move
+        highlights:
+          - { square: 4a, style: escape }
+          - { square: 5a, style: escape }
+          - { square: 6a, style: escape }
+  # Variations of the pattern: the same mate with a different supporting piece.
+  - id: var-silver
+    sfen: '4k4/9/3S5/9/9/9/9/9/9 b G 1'
+    gotehandRest: true
+    crop: { files: [3, 7], ranks: [1, 4] }
+    moves: ['G*5b']
+    verify: { kind: mate, plies: 1 }
+    annotations:
+      - ply: 0
+        highlights: [{ square: 5b, style: target }]
+        arrows: [{ from: 4c, to: 5b, style: attack }]
+  - id: var-knight
+    sfen: '4k4/9/9/3N5/9/9/9/9/9 b G 1'
+    gotehandRest: true
+    crop: { files: [3, 7], ranks: [1, 5] }
+    moves: ['G*5b']
+    verify: { kind: mate, plies: 1 }
+    annotations:
+      - ply: 0
+        highlights: [{ square: 5b, style: target }]
+        arrows: [{ from: 4d, to: 5b, style: attack }]
+  - id: var-rook
+    sfen: '4k4/8R/9/9/9/9/9/9/9 b G 1'
+    gotehandRest: true
+    crop: { files: [1, 7], ranks: [1, 4] }
+    moves: ['G*5b']
+    verify: { kind: mate, plies: 1 }
+    annotations:
+      - ply: 0
+        highlights: [{ square: 5b, style: target }]
+        arrows: [{ from: 1b, to: 5b, style: attack }]
+  # On the edge file: the corner version.
+  - id: var-corner
+    sfen: '8k/9/8P/9/9/9/9/9/9 b G 1'
+    gotehandRest: true
+    crop: { files: [1, 4], ranks: [1, 4] }
+    moves: ['G*1b']
+    verify: { kind: mate, plies: 1 }
+    annotations:
+      - ply: 1
+        highlights:
+          - { square: 2a, style: attack }
+          - { square: 2b, style: attack }
+  # The king is not on the edge, but its own pieces fill the squares behind it.
+  - id: var-own-pieces
+    sfen: '3gsg3/4k4/9/4P4/9/9/9/9/9 b G 1'
+    gotehandRest: true
+    crop: { files: [3, 7], ranks: [1, 5] }
+    moves: ['G*5c']
+    verify: { kind: mate, plies: 1 }
+    expect:
+      - { ply: 0, piece: { square: 5a, is: s } }
+    annotations:
+      - ply: 0
+        highlights:
+          - { square: 4a, style: weak }
+          - { square: 5a, style: weak }
+          - { square: 6a, style: weak }
+  # No piece in hand: a gold already on the board steps onto the king's head.
+  - id: var-board-gold
+    sfen: '4k4/9/3GP4/9/9/9/9/9/9 b - 1'
+    gotehandRest: true
+    crop: { files: [3, 7], ranks: [1, 4] }
+    moves: ['6c5b']
+    # 5c5b+ (a tokin on the head) mates too; the text says so.
+    verify: { kind: mate, plies: 1, alternatives: allowed }
+  # The defender covers the head square: the dropped gold is simply recaptured.
+  - id: defended
+    sfen: '4kg3/9/4P4/9/9/9/9/9/9 b G 1'
+    gotehandRest: true
+    crop: { files: [3, 7], ranks: [1, 4] }
+    moves: ['G*5b', '4a5b']
+    verify: { kind: legal }
+    expect:
+      - { ply: 0, noMateWithin: 3 }
+      - { ply: 2, hand: { b: [] } }
+    annotations:
+      - ply: 0
+        arrows: [{ from: 4a, to: 5b, style: attack }]
+      - ply: 1
+        kind: bad-move
+  # Practice: drive the king to the edge, then Head Gold.
+  - id: practice-1
+    sfen: '9/4k4/9/4P4/9/9/9/9/9 b 2G 1'
+    gotehandRest: true
+    crop: { files: [3, 7], ranks: [1, 5] }
+    moves: ['G*5c', '5b5a', 'G*5b']
+    verify: { kind: mate, plies: 3, alternatives: forbidden }
+sources: []
+status: published
+lastReviewed: 2026-11-28

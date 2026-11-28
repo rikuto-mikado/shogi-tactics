@@ -1,0 +1,63 @@
+## 概要
+
+王手をかけながら、同時に相手の飛車もねらう両取りです。相手は王手を防ぐしかないので、飛車を取られます。
+
+## 基本図
+
+<Board position="basic" ply={1} />
+
+<Sq sq="7c" />に角を打ち、<Sq sq="5a" />の玉と<Sq sq="9e" />の飛車を同時にねらった局面です。
+
+## 手順と解説
+
+<Board position="basic">
+  <Ply n={1}>角を打って王手をかけます。同じ角が飛車にも当たっています。</Ply>
+  <Ply n={2}>王手なので、玉が逃げるしかありません。</Ply>
+  <Ply n={3}>飛車を取って成ります。</Ply>
+</Board>
+
+## なぜ効くのか
+
+王手には必ず応じなければならないので、飛車を守る手を指す余裕がありません。
+
+## 成立条件
+
+王手をかけた駒を玉に取られる場所では成立しません。
+
+<Board position="cx">
+  <Ply n={1}>玉の隣に角を打つと……</Ply>
+  <Ply n={2}>玉に取られます。</Ply>
+</Board>
+
+## 応用例
+
+### 反対側から
+
+<Board position="ap-right">
+  <Ply n={3}>飛車を取りました。</Ply>
+</Board>
+
+### 桂の王手飛車
+
+<Board position="ap-knight">
+  <Ply n={1}>桂でも王手飛車がかかります（<EntryLink id="tesuji/fundoshi-no-kei" />）。</Ply>
+  <Ply n={3}>飛車を取りました。</Ply>
+</Board>
+
+### 盤全体の例
+
+<Board position="ap-fullboard">
+  <Ply n={3}>両方の玉がある盤で同じ手順です（説明用の局面）。</Ply>
+</Board>
+
+## 受け方
+
+玉と飛車が、角や桂の利きで同時にねらわれる位置関係にならないよう注意します。
+
+## 似た手筋との違い
+
+<EntryLink id="tesuji/juji-bisha" />は飛車で打つ両取り、王手飛車取りは王手と飛車取りを同時にかける両取りです。
+
+## 関連
+
+<EntryLink id="tesuji/ryotori" />、<EntryLink id="tesuji/juji-bisha" />

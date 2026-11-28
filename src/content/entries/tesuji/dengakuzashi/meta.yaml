@@ -1,0 +1,59 @@
+# Bulk batch (D10). Constructed positions; name and definition TODO(verify) against a source.
+id: tesuji/dengakuzashi
+category: tesuji
+group: lance
+names:
+  ja: 田楽刺し
+  kana: でんがくざし
+  romaji: Dengakuzashi
+  en: 'Lance Skewer'
+  aliases:
+    ja: []
+    en: []
+difficulty: 2
+tags: [lance, drop, skewer]
+related: [tesuji/fundoshi-no-kei]
+chessAnalogy: none
+positions:
+  - id: basic
+    sfen: '4k2r1/9/7s1/9/9/9/9/9/9 b L 1'
+    gotehandRest: true
+    moves: [L*2e, '2c3d', '2e2a+']
+    verify: { kind: legal }
+    expect:
+      - { ply: 3, hand: { b: [R] } }
+    annotations:
+      - ply: 1
+        arrows: [{ from: '2e', to: '2c', style: attack }]
+  - id: cx
+    sfen: '4k1r2/9/7s1/9/9/9/9/9/9 b L 1'
+    gotehandRest: true
+    moves: [L*2e, '2c3d']
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, hand: { b: [] } }
+    annotations:
+      - ply: 1
+        kind: bad-move
+  - id: ap-file5
+    sfen: 'k3r4/9/4g4/9/9/9/9/9/9 b L 1'
+    gotehandRest: true
+    moves: [L*5e, '5c4d', '5e5a+']
+    verify: { kind: legal }
+    expect:
+      - { ply: 3, hand: { b: [R] } }
+  - id: ap-file3
+    sfen: '4k1r2/9/9/6g2/9/9/9/9/9 b L 1'
+    gotehandRest: true
+    moves: [L*3f, '3d4e', '3f3a+']
+    verify: { kind: legal }
+    expect:
+      - { ply: 3, hand: { b: [R] } }
+  - id: ap-pin
+    sfen: '8k/9/p7g/9/9/9/9/9/4K4 b L 1'
+    moves: [L*1e, '9c9d', '1e1c+']
+    verify: { kind: legal }
+    expect:
+      - { ply: 3, hand: { b: [G] } }
+sources: []
+status: review

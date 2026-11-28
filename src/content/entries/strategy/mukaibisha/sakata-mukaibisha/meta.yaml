@@ -1,0 +1,67 @@
+# Bulk batch (strategy tree). Every line unsourced: TODO(verify).
+id: strategy/mukaibisha/sakata-mukaibisha
+category: strategy
+group: furibisha
+kind: line
+parent: strategy/mukaibisha
+order: 12
+summary:
+  {
+    ja: '向かい飛車の作戦の一つです。',
+    en: 'One Opposing Rook plan.{/* TODO(verify): the actual Sakata line and name origin need a source; the board is a placeholder Opposing Rook order.',
+  }
+names:
+  ja: 阪田流向かい飛車
+  kana: さかたりゅうむかいびしゃ
+  romaji: Sakataryu mukaibisha
+  en: 'Sakata Opposing Rook'
+  aliases:
+    ja: []
+    en: []
+difficulty: 3
+tags: [opening]
+features: [castle/mino-gakoi]
+chessAnalogy: none
+positions:
+  - id: start
+    from: { entry: strategy/mukaibisha, position: order, ply: 0 }
+    view: gote
+  - id: main
+    from: { position: start, ply: 0 }
+    view: gote
+    name: { ja: '本線', en: 'Main line' }
+    moves: ['7g7f', '3c3d', '2g2f', '4c4d', '2f2e', '2b3c', '3i4h', '8b2b']
+    verify: { kind: legal }
+  - id: var-a
+    from: { position: main, ply: 6 }
+    view: gote
+    name: { ja: '変化A：端歩などで手を渡す', en: 'Variation A: a waiting pawn move' }
+    moves: ['9g9f', '9c9d']
+    verify: { kind: legal }
+  - id: mistake-sente
+    from: { position: main, ply: 2 }
+    view: gote
+    moves: ['8h5e', '2b5e']
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, piece: { square: '5e', is: b } }
+    annotations:
+      - ply: 1
+        kind: bad-move
+  - id: mistake-gote
+    from: { position: main, ply: 3 }
+    view: gote
+    moves: ['3a3b', '8h2b+']
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, piece: { square: '2b', is: +B } }
+    annotations:
+      - ply: 1
+        kind: bad-move
+  - id: endgame
+    from: { entry: castle/mino-gakoi, position: break-knight, ply: 0 }
+    view: gote
+    moves: [N*7d, '7c7d', '8f7d', '8b7a', G*8b]
+    verify: { kind: mate, plies: 5, alternatives: allowed }
+sources: []
+status: review

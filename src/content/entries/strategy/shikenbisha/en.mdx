@@ -1,0 +1,74 @@
+## Overview
+
+Fourth File Rook (*shikenbisha*) is a <Term id="furibisha" /> opening in which the rook moves to the fourth file from its owner's left: <Sq sq="6h" /> for Sente, <Sq sq="4b" /> for Gote. After the rook swings over, the king walks to the right and castles, typically in a <EntryLink id="castle/mino-gakoi" />. The basic idea is to let the opponent attack first, absorb it, and then strike back.
+
+## Target Formation
+
+<Board position="formation" />
+
+Sente has played Fourth File Rook and finished a Mino Castle. The rook is on <Sq sq="6h" /> (the fourth file from Sente's left) and the king is on <Sq sq="2h" />. The bishop has moved up to <Sq sq="7g" />, and the pawn on <Sq sq="6f" /> blocks its diagonal.
+
+## Move Order
+
+### Sente's Fourth File Rook
+
+<Board position="order-sente">
+  <Ply n={3}><Move usi="6g6f" /> closes the bishop's diagonal. It avoids a bishop trade so you can build your position calmly.</Ply>
+  <Ply n={5}>The rook swings to <Sq sq="6h" />.</Ply>
+  <Ply n={7}>Now the king starts walking right.</Ply>
+  <Ply n={11}>The king reaches <Sq sq="2h" />.</Ply>
+  <Ply n={15}>The gold steps up to <Sq sq="5h" />, completing the Mino Castle.</Ply>
+</Board>
+
+This is one possible order. When to swing the rook, castle and move the bishop up all depend on what the opponent does.
+
+{/* TODO(verify): standard move orders for Sente Fourth File Rook, and which order is safest against which Static Rook setup, need sources. */}
+
+### Gote's Fourth File Rook
+
+<Board position="order-gote">
+  <Ply n={4}>Gote closes the bishop's diagonal with <Move usi="4c4d" />.</Ply>
+  <Ply n={6}>Sente has pushed the 2-file pawn, so the bishop comes to <Sq sq="3c" /> to guard <Sq sq="2d" />.</Ply>
+  <Ply n={8}>The rook swings to <Sq sq="4b" />. For Gote, Fourth File Rook is the 4-file (the fourth file from Gote's own left).</Ply>
+  <Ply n={14}>The king has reached <Sq sq="8b" />.</Ply>
+</Board>
+
+This board shows Gote's Fourth File Rook at the bottom. From here, the game splits on Sente's choice of plan: a rapid attack, or a slow game where Sente castles strongly first. Each is covered in the entries listed below.
+
+## Core Ideas and Plans
+
+### Castle first, then counterattack when the opponent comes
+
+<Board position="plan-counter">
+  <Ply n={1}>Sente's knight has jumped to <Sq sq="4e" />, and Gote trades bishops.</Ply>
+  <Ply n={2}>Both sides now have a bishop in hand.</Ply>
+</Board>
+
+Fourth File Rook usually doesn't lead the attack. It aims to absorb the opponent's attack, trade pieces, and then put its rook and bishop to work. This position comes from <EntryLink id="strategy/shikenbisha/tai-migi-shikenbisha" />.
+
+### In a slow game, it becomes a contest of castles and setups
+
+<Board position="plan-slow" />
+
+Static Rook may decide not to attack quickly and instead build a strong castle, as in <EntryLink id="strategy/shikenbisha/tai-ibisha-anaguma" />. Then the Fourth File Rook side also strengthens its castle and builds an attacking setup while deciding where to start the fight.
+
+## Matchups and Variations
+
+<ChildMap />
+
+## Castles and the Endgame
+
+Fourth File Rook is normally paired with the <EntryLink id="castle/mino-gakoi" />. The Mino absorbs attacks from the side well, but it is more vulnerable to attacks from above the king. Against rapid attacks the game is often fought from a plain Mino; in slow games the Mino is sometimes developed further to strengthen the area above the king.
+
+{/* TODO(verify): which castle is used in which matchup (High Mino, Silver Crown, Fourth File Rook Anaguma), with sources (plan §3.1). */}
+
+## Common Mistakes
+
+- **Forgetting to close the bishop diagonal.** Closing it with <Move usi="6g6f" /> (Sente) or <Move usi="4c4d" /> (Gote) is basic Fourth File Rook. If you swing the rook with the diagonal still open, the opponent may trade bishops and exploit the holes for a bishop drop.
+- **Starting a fight before the castle is ready.** The Mino goes up quickly, but until the gold reaches <Sq sq="5h" /> it is still thin.
+
+{/* TODO(verify): add a verified diagram for the bishop-exchange trap after an early rook swing. */}
+
+## Related
+
+For the castle, see <EntryLink id="castle/mino-gakoi" />.

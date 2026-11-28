@@ -1,0 +1,60 @@
+# Bulk batch (D10). Constructed positions; name and definition TODO(verify) against a source.
+id: tesuji/shirigin
+category: tesuji
+group: silver
+names:
+  ja: 尻銀
+  kana: しりぎん
+  romaji: Shirigin
+  en: 'Tail Silver'
+  aliases:
+    ja: []
+    en: []
+difficulty: 2
+tags: [silver, drop]
+related: [endgame/shirikin, endgame/haragin]
+chessAnalogy: none
+positions:
+  - id: basic
+    sfen: '6+P2/4k4/9/5+P3/9/9/9/9/9 b GS 1'
+    gotehandRest: true
+    moves: [S*5a]
+    verify: { kind: legal }
+    expect:
+      - { ply: 0, noMateWithin: 3 }
+      - { ply: 1, tsumero: 3 }
+    annotations:
+      - ply: 1
+        highlights: [{ square: '4b', style: attack }, { square: '6b', style: attack }]
+  - id: cx
+    sfen: '6+P2/4k4/9/9/9/9/9/9/9 b GS 1'
+    gotehandRest: true
+    moves: [S*5a, '5b5a']
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, piece: { square: '5a', is: k } }
+    annotations:
+      - ply: 1
+        kind: bad-move
+  - id: ap-silver
+    sfen: '6+P2/4kS3/9/9/9/9/9/9/9 b GS 1'
+    gotehandRest: true
+    moves: [S*5a]
+    verify: { kind: legal }
+    expect:
+      - { ply: 1, tsumero: 3 }
+  - id: ap-gold
+    sfen: '6+P2/4k4/9/5G3/9/9/9/9/9 b GS 1'
+    gotehandRest: true
+    moves: [S*5a]
+    verify: { kind: legal }
+    expect:
+      - { ply: 1, tsumero: 3 }
+  - id: ap-fullboard
+    sfen: '6+P2/4k4/9/5+P3/9/9/9/9/4K4 b GS 1'
+    moves: [S*5a]
+    verify: { kind: legal }
+    expect:
+      - { ply: 1, tsumero: 3 }
+sources: []
+status: review

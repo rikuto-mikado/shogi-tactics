@@ -1,0 +1,48 @@
+## 概要
+
+王手をかけずに、駒の利きで玉の逃げ道をあらかじめ押さえておく寄せ方です。逃げ道を縛っておけば、次の一手で詰ませられます。
+
+{/* TODO(verify): the name's definition and usage against a source. */}
+
+## パターン図
+
+<Board position="basic" ply={1} />
+
+角が<Sq sq="5c" />に成って馬になった局面です。先手は金を持っていて、後手の持ち駒はありません。
+
+## 手順
+
+<Board position="basic">
+  <Ply n={1}>角を成って馬を作ります。王手ではありませんが、<Sq sq="4b" />・<Sq sq="5b" />・<Sq sq="6b" />をすべて押さえました。次の金打ちを防ぐ方法がなく、必至です（ソルバーで確認）。</Ply>
+</Board>
+
+## 成立条件
+
+1. **逃げ道のマスをすべて押さえていること。** 1マスでも空いていると、そこへ逃げられます。
+
+<Board position="cx-no-promote">
+  <Ply n={1}>成らずに角のままだと、<Sq sq="5b" />に利きません。</Ply>
+  <Ply n={2}>玉が<Sq sq="5b" />へ出てきます。この図では3手以内の詰みはありません。</Ply>
+</Board>
+
+## パターンの変化
+
+### と金で縛る
+
+<Board position="var-tokin" />
+
+と金が<Sq sq="6c" />に寄ると、玉の前のマスをまとめて押さえられます。
+
+### 竜で段を縛る
+
+<Board position="var-dragon" />
+
+竜が二段目に入ると、玉は下へ出られなくなります。持ち駒の金とあわせて必至です（<EntryLink id="endgame/kyogeki" />と同じ形です）。
+
+## 防ぎ方
+
+縛られる前に、玉の逃げ道を複数用意しておくことが大切です。
+
+## 関連
+
+<EntryLink id="endgame/kyogeki" />、<EntryLink id="endgame/hisshi" />

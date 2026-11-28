@@ -1,0 +1,35 @@
+# Bulk batch (strategy hubs). Every line unsourced: TODO(verify).
+id: strategy/nakabisha/tai-kyusen
+category: strategy
+group: furibisha
+kind: hub
+parent: strategy/nakabisha
+order: 1
+summary: { ja: '居飛車が早めに攻めてくる作戦への対応です。', en: 'Answering Static Rook setups that attack early.' }
+names:
+  ja: 対急戦
+  kana: たいきゅうせん
+  romaji: Tai-kyusen
+  en: 'vs. Rapid Attacks'
+  aliases:
+    ja: []
+    en: []
+difficulty: 2
+tags: [opening]
+related: [strategy/nakabisha]
+chessAnalogy: none
+positions:
+  - id: order
+    from: { entry: strategy/nakabisha, position: order, ply: 10 }
+    view: gote
+    name: { ja: '駒組みの手順', en: 'Move order' }
+    moves: ['4g4f', '7a7b']
+    verify: { kind: legal }
+  - id: formation
+    from: { position: order, ply: 2 }
+    view: gote
+  - id: plan-1
+    from: { position: order, ply: 2 }
+    view: gote
+sources: []
+status: review

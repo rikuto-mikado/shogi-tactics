@@ -1,0 +1,54 @@
+# Bulk batch (D8/D12). Castle shape, build order and evolvesTo edges: TODO(verify). Breaks/defense found by solver search on constructed positions.
+id: castle/nakazumai
+category: castle
+group: ibisha
+names:
+  ja: 中住まい
+  kana: なかずまい
+  romaji: Nakazumai
+  en: 'Central King'
+  aliases:
+    ja: []
+    en: []
+difficulty: 3
+tags: [king-safety, defense]
+chessAnalogy: none
+positions:
+  # How to build it (one order; TODO(verify) against a source). Gote's moves are fillers.
+  - id: build
+    sfen: 'lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1'
+    moves: ['5i5h', '3c3d', '6i7h', '8c8d', '4i3h']
+    verify: { kind: legal }
+    expect:
+      - { ply: 5, piece: { square: '5h', is: K } }
+    annotations:
+      - ply: 5
+        highlights: [{ square: '5h', style: focus }]
+  - id: completed
+    from: { position: build, ply: 5 }
+  # Strength: Gote's castle (shown at the bottom) against a dragon and pieces in hand.
+  - id: strength
+    sfen: '2s3s1+R/2g1k1g2/2ppppp2/9/9/9/9/9/9 b GSN 1'
+    view: gote
+    expect:
+      - { ply: 0, noMateWithin: 7 }
+  # Break 1 (constructed, found by search).
+  - id: break-1
+    sfen: '2s3s2/2g1k1g2/2ppppp2/4LB3/9/9/9/9/9 b S 1'
+    view: gote
+    moves: ['5d5c+', '5b5a', S*5b]
+    verify: { kind: mate, plies: 3, alternatives: allowed }
+  # Break 2 (constructed, found by search).
+  - id: break-2
+    sfen: '2s3s2/2g1k1g2/2ppppp2/5S3/4L4/9/9/9/9 b B 1'
+    view: gote
+    moves: ['4d5c+', '5b5a', '5c5b']
+    verify: { kind: mate, plies: 3, alternatives: allowed }
+  # Defense: one extra defender and the same attack no longer mates.
+  - id: defense
+    sfen: '2s3s2/2ggk1g2/2ppppp2/4LB3/9/9/9/9/9 b S 1'
+    view: gote
+    expect:
+      - { ply: 0, noMateWithin: 5 }
+sources: []
+status: review

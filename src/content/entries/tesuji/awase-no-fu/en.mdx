@@ -1,0 +1,65 @@
+## Overview
+
+The matching pawn (*awase no fu*) is a pawn dropped face to face with an enemy pawn, so that the exchange opens a file or changes the enemy formation.
+
+## Basic Diagram
+
+<Board position="basic" ply={1} />
+
+A pawn has been dropped on <Sq sq="3e" />, directly facing Gote's pawn on <Sq sq="3d" />.
+
+## Sequence and Explanation
+
+<Board position="basic">
+  <Ply n={1}>Put your pawn against the enemy pawn.</Ply>
+  <Ply n={2}>Gote takes it.</Ply>
+  <Ply n={3}>The rook recaptures. The 3-file is open and the rook now hits the silver on <Sq sq="3c" />. Sente has a pawn in hand.</Ply>
+</Board>
+
+## Why It Works
+
+When two pawns meet, one of them gets captured. If a piece behind is ready to recapture, the file opens and that piece comes forward.
+
+## Conditions
+
+With nothing to recapture, you simply hand over a pawn.
+
+<Board position="cx-no-support">
+  <Ply n={1}>The same pawn drop without the rook.</Ply>
+  <Ply n={2}>The pawn is taken, and Sente has nothing left in hand.</Ply>
+</Board>
+
+## Applied Examples
+
+### On the edge, with a lance
+
+<Board position="ap-edge">
+  <Ply n={1}>Match the edge pawn.</Ply>
+  <Ply n={3}>The lance recaptures and the edge file is open.</Ply>
+</Board>
+
+### A silver recaptures
+
+<Board position="ap-silver">
+  <Ply n={1}>Match a pawn in the center.</Ply>
+  <Ply n={3}>The silver recaptures and steps forward.</Ply>
+</Board>
+
+### A full-board example
+
+<Board position="ap-fullboard">
+  <Ply n={1}>The same sequence on a board with both kings (constructed for illustration).</Ply>
+  <Ply n={3}>The pawns are traded; each side has a pawn in hand.</Ply>
+</Board>
+
+## Defending Against It
+
+Instead of taking the matching pawn at once, reinforce the area before the recapturing piece arrives.
+
+## How It Differs From Similar Tesuji
+
+The <EntryLink id="tesuji/tataki-no-fu" /> usually hits a piece other than a pawn; the matching pawn meets a pawn head-on.
+
+## Related
+
+<EntryLink id="tesuji/tataki-no-fu" />

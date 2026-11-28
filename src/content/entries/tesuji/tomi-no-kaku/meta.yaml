@@ -1,0 +1,59 @@
+# Bulk batch (D10). Constructed positions; name and definition TODO(verify) against a source.
+id: tesuji/tomi-no-kaku
+category: tesuji
+group: bishop
+names:
+  ja: 遠見の角
+  kana: とおみのかく
+  romaji: Tomi no kaku
+  en: 'Far-Sighted Bishop'
+  aliases:
+    ja: []
+    en: []
+difficulty: 2
+tags: [bishop, fork, drop]
+related: [tesuji/ryotori]
+chessAnalogy: none
+positions:
+  - id: basic
+    sfen: 'g3k3r/9/9/9/9/9/9/9/9 b B 1'
+    gotehandRest: true
+    moves: [B*5e, '1a1c', '5e9a+']
+    verify: { kind: legal }
+    expect:
+      - { ply: 3, hand: { b: [G] } }
+    annotations:
+      - ply: 1
+        arrows: [{ from: '5e', to: '1a', style: attack }, { from: '5e', to: '9a', style: attack }]
+  - id: cx
+    sfen: 'g3k3r/9/6p2/9/9/9/9/9/9 b B 1'
+    gotehandRest: true
+    moves: [B*5e, '9a8a']
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, hand: { b: [] } }
+    annotations:
+      - ply: 1
+        kind: bad-move
+  - id: ap-mirror
+    sfen: 'r3k3g/9/9/9/9/9/9/9/9 b B 1'
+    gotehandRest: true
+    moves: [B*5e, '9a9c', '5e1a+']
+    verify: { kind: legal }
+    expect:
+      - { ply: 3, hand: { b: [G] } }
+  - id: ap-down
+    sfen: '4k4/9/9/9/9/9/9/9/s7r b B 1'
+    gotehandRest: true
+    moves: [B*5e, '1i1h', '5e9i']
+    verify: { kind: legal }
+    expect:
+      - { ply: 3, hand: { b: [S] } }
+  - id: ap-fullboard
+    sfen: 'g3k3r/9/9/9/9/9/9/9/4K4 b B 1'
+    moves: [B*5e, '1a1c', '5e9a+']
+    verify: { kind: legal }
+    expect:
+      - { ply: 3, hand: { b: [G] } }
+sources: []
+status: review

@@ -1,0 +1,35 @@
+# Bulk batch. Catalogue hub; constructed positions.
+id: endgame/breaking-anaguma
+category: endgame
+group: yose
+kind: hub
+names:
+  ja: 穴熊の崩し方
+  kana: あなぐまのくずしかた
+  romaji: Anaguma no kuzushikata
+  en: 'Breaking the Anaguma'
+  aliases:
+    ja: []
+    en: []
+difficulty: 4
+tags: [king-safety]
+related: [strategy/shikenbisha/tai-ibisha-anaguma]
+chessAnalogy: none
+positions:
+  # Why it is hard: no checks at all.
+  - id: strength
+    from: { entry: strategy/shikenbisha/tai-ibisha-anaguma, position: endgame-strength, ply: 0 }
+    expect:
+      - { ply: 0, noMateWithin: 9 }
+  # A knight on 8f with a horse behind it.
+  - id: knight-horse
+    from: { entry: strategy/shikenbisha/tai-ibisha-anaguma, position: endgame-break, ply: 0 }
+    moves: ['8f9h+', '9i9h', N*8f, '9h9i', L*9h]
+    verify: { kind: mate, plies: 5, alternatives: allowed }
+  # The same idea with the horse further away (constructed).
+  - id: knight-far-horse
+    sfen: '9/9/9/9/3+b5/1n7/PPP6/LSG6/KNG6 w n 1'
+    moves: ['8f9h+', '9i9h', N*8f, '9h9i', L*9h]
+    verify: { kind: mate, plies: 5, alternatives: allowed }
+sources: []
+status: review

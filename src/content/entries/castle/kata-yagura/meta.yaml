@@ -1,0 +1,74 @@
+# Bulk batch (D8/D12). Castle shape, build order and evolvesTo edges: TODO(verify). Breaks/defense found by solver search on constructed positions.
+id: castle/kata-yagura
+category: castle
+group: ibisha
+names:
+  ja: 片矢倉
+  kana: かたやぐら
+  romaji: Kata-yagura
+  en: 'Half Yagura'
+  aliases:
+    ja: []
+    en: []
+difficulty: 3
+tags: [king-safety, defense]
+related: [castle/yagura-gakoi]
+chessAnalogy: none
+positions:
+  # How to build it (one order; TODO(verify) against a source). Gote's moves are fillers.
+  - id: build
+    sfen: 'lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1'
+    moves:
+      [
+        '7g7f',
+        '3c3d',
+        '6g6f',
+        '8c8d',
+        '7i6h',
+        '7a6b',
+        '6h7g',
+        '5a4b',
+        '5i6h',
+        '4b3b',
+        '6h7h',
+        '6a5b',
+        '6i6h',
+        '5c5d',
+        '6h6g',
+        '9c9d',
+        '4i5h',
+      ]
+    verify: { kind: legal }
+    expect:
+      - { ply: 17, piece: { square: '7h', is: K } }
+    annotations:
+      - ply: 17
+        highlights: [{ square: '7h', style: focus }]
+  - id: completed
+    from: { position: build, ply: 17 }
+  # Strength: Gote's castle (shown at the bottom) against a dragon and pieces in hand.
+  - id: strength
+    sfen: '2+R4nl/4g1kb1/5gspp/5pp2/9/9/9/9/9 b GSN 1'
+    view: gote
+    expect:
+      - { ply: 0, noMateWithin: 7 }
+  # Break 1 (constructed, found by search).
+  - id: break-1
+    sfen: '3+R3nl/4g1kbG/5gspp/5pp2/9/4L4/9/9/9 b G 1'
+    view: gote
+    moves: ['6a2a', '3b4b', G*4a]
+    verify: { kind: mate, plies: 3, alternatives: allowed }
+  # Break 2 (constructed, found by search).
+  - id: break-2
+    sfen: '5+P1nl/4g1kbL/4+Bgspp/5pp2/9/9/9/9/9 b GP 1'
+    view: gote
+    moves: [G*3a, '2b3a', '5c3a']
+    verify: { kind: mate, plies: 3, alternatives: allowed }
+  # Defense: one extra defender and the same attack no longer mates.
+  - id: defense
+    sfen: '3+Rs2nl/4g1kbG/5gspp/5pp2/9/4L4/9/9/9 b G 1'
+    view: gote
+    expect:
+      - { ply: 0, noMateWithin: 5 }
+sources: []
+status: review

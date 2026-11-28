@@ -1,0 +1,67 @@
+# Bulk batch (strategy tree). Every line unsourced: TODO(verify).
+id: strategy/sankenbisha/tai-tomahawk
+category: strategy
+group: furibisha
+kind: matchup
+parent: strategy/sankenbisha/tai-jikyusen
+order: 5
+summary:
+  {
+    ja: '三間飛車と、居飛車穴熊からのトマホークと呼ばれる攻め方との戦いです。',
+    en: 'Third File Rook against the Tomahawk attack from Static Rook Anaguma.{/* TODO(verify): whether Tomahawk is played against Third File Rook.',
+  }
+names:
+  ja: 対トマホーク
+  kana: たいとまほーく
+  romaji: Tai-tomahoku
+  en: 'vs. Tomahawk'
+  aliases:
+    ja: []
+    en: []
+difficulty: 3
+tags: [opening]
+opponents: [castle/ibisha-anaguma]
+chessAnalogy: none
+positions:
+  - id: start
+    from: { entry: strategy/sankenbisha/tai-jikyusen, position: order, ply: 10 }
+    view: gote
+  - id: main
+    from: { position: start, ply: 0 }
+    view: gote
+    name: { ja: '本線', en: 'Main line' }
+    moves: ['9i9h', '4a5b', '7h8h', '6c6d', '8h9i', '9c9d', '7i8h', '1c1d', '6i7i', '5c5d', '4g4f', '9d9e']
+    verify: { kind: legal }
+  - id: var-a
+    from: { position: main, ply: 10 }
+    view: gote
+    name: { ja: '変化A：端歩などで手を渡す', en: 'Variation A: a waiting pawn move' }
+    moves: ['9g9f', '9d9e']
+    verify: { kind: legal }
+  - id: mistake-sente
+    from: { position: main, ply: 6 }
+    view: gote
+    moves: ['7g9e', '9d9e']
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, piece: { square: '9e', is: p } }
+    annotations:
+      - ply: 1
+        kind: bad-move
+  - id: mistake-gote
+    from: { position: main, ply: 1 }
+    view: gote
+    moves: ['2a3c', '7g4d']
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, piece: { square: '4d', is: B } }
+    annotations:
+      - ply: 1
+        kind: bad-move
+  - id: endgame
+    from: { entry: endgame/breaking-anaguma, position: knight-horse, ply: 0 }
+    view: gote
+    moves: ['8f9h+', '9i9h', N*8f, '9h9i', L*9h]
+    verify: { kind: mate, plies: 5, alternatives: allowed }
+sources: []
+status: review

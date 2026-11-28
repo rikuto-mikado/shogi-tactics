@@ -1,0 +1,88 @@
+## Overview
+
+Here Sente plays Static Rook with a <Term id="migi-shikenbisha" /> and meets Gote's Fourth File Rook head-on on the 4-file. Sente gathers the rook, a silver and a knight on that file and starts the attack with <Move usi="4f4e" />. Gote castles in a Mino, absorbs the attack, and looks for a counterattack, often starting with a bishop trade.
+
+{/* TODO(verify): every line on this page is reconstructed from general knowledge; sources are needed before publishing (plan §4.2 G1). */}
+
+## Starting Position
+
+<Board position="start" />
+
+This position continues from the branch point in <EntryLink id="strategy/shikenbisha/tai-kyusen" />, with Gote to move. Sente has pushed the 4-file pawn to <Sq sq="4f" />, and Gote's rook is on <Sq sq="4b" />. The board shows Gote's Fourth File Rook at the bottom.
+
+## Main Line
+
+<Board position="main">
+  <Ply n={1}>Sente's silver comes up to <Sq sq="4g" /> to join the 4-file attack.</Ply>
+  <Ply n={2}>Gote moves the gold to <Sq sq="5b" />, completing the Mino.</Ply>
+  <Ply n={5}>Sente's silver advances to <Sq sq="5f" />.</Ply>
+  <Ply n={6}>Gote's silver moves up to <Sq sq="4c" /> to back up the pawn on <Sq sq="4d" />.</Ply>
+  <Ply n={7}>Sente's knight jumps to <Sq sq="3g" />, adding another attacker on <Sq sq="4e" />.</Ply>
+  <Ply n={9}>The rook moves to <Sq sq="4h" />. Right Fourth File Rook is complete.</Ply>
+  <Ply n={11}>Sente opens the attack with <Move usi="4f4e" />.</Ply>
+  <Ply n={13}>The knight lands on <Sq sq="4e" />, hitting the bishop on <Sq sq="3c" /> and the pawn on <Sq sq="5c" />.</Ply>
+  <Ply n={14}>Gote trades bishops.</Ply>
+  <Ply n={15}>Each side now has a bishop and a pawn in hand. The main line on this page stops here; the question now is where each side will drop its bishop.</Ply>
+</Board>
+
+## Key Variations
+
+### Variation A: the silver attacks the knight
+
+<Board position="var-silver">
+  <Ply n={1}>Instead of trading bishops, Gote moves the silver up to <Sq sq="4d" /> to attack the knight.</Ply>
+  <Ply n={2}>The knight takes the bishop and promotes.</Ply>
+  <Ply n={3}>Gote recaptures with the knight. Sente has a bishop and a pawn in hand; Gote has a knight and a pawn.</Ply>
+</Board>
+
+The difference from the main line: bishop and knight have been traded, not the two bishops.
+
+### Variation B: the 4-5 pawn before the knight
+
+<Board position="var-early-push">
+  <Ply n={1}>Sente pushes <Move usi="4f4e" /> before jumping the knight.</Ply>
+  <Ply n={2}>Gote takes with the pawn.</Ply>
+  <Ply n={3}>Sente recaptures with the silver, which now leads the attack from <Sq sq="4e" />.</Ply>
+</Board>
+
+## Mistakes and Refutations
+
+### Sente: jumping the knight too early
+
+<Board position="mistake-sente">
+  <Ply n={1}>Jumping the knight before pushing the pawn is a mistake. Gote's pawn covers <Sq sq="4e" />.</Ply>
+  <Ply n={2}>The pawn simply takes the knight.</Ply>
+  <Ply n={3}>Sente takes back with the pawn, but has given a knight for a pawn.</Ply>
+</Board>
+
+### Gote: chasing the knight with a pawn drop
+
+<Board position="mistake-gote">
+  <Ply n={1}>Dropping a pawn to chase the knight, instead of trading bishops, is a mistake.</Ply>
+  <Ply n={2}>The knight takes the bishop on <Sq sq="3c" /> and promotes.</Ply>
+  <Ply n={3}>Gote recaptures with the knight, but has given a bishop for a knight.</Ply>
+</Board>
+
+## Counter-Strategies and Deviations
+
+Sente can choose a different rapid attack or a slow game instead. See <EntryLink id="strategy/shikenbisha/tai-kyusen" /> for the other rapid attacks and <EntryLink id="strategy/shikenbisha/tai-jikyusen" /> for the slow games.
+
+{/* TODO(verify): known ways for Gote to avoid this matchup in the opening, with sources. */}
+
+## Middlegame and Endgame Connections
+
+When the Right Fourth File Rook attack succeeds, Gote's Mino can be broken from above. Here is one example of a Mino collapsing to a knight attack from above (the same shape as in <EntryLink id="castle/mino-gakoi" />).
+
+<Board position="endgame-knight">
+  <Ply n={1}>A knight drop on <Sq sq="7d" /> gives check.</Ply>
+  <Ply n={3}>When it's captured, the other knight recaptures with check again.</Ply>
+  <Ply n={5}>A gold drop mates. The solver confirms mate within five moves against every defense.</Ply>
+</Board>
+
+## Summary
+
+<VariationSummary />
+
+## Related
+
+For more on breaking the Mino, see <EntryLink id="castle/mino-gakoi" />.

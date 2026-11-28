@@ -1,0 +1,51 @@
+# Bulk batch. Name definition and usage: TODO(verify) against a source.
+id: endgame/kyogeki
+category: endgame
+group: hisshi
+names:
+  ja: 挟撃
+  kana: きょうげき
+  romaji: Kyogeki
+  en: 'Pincer Attack'
+  aliases:
+    ja: []
+    en: []
+difficulty: 3
+tags: [rook, gold]
+chessAnalogy: none
+positions:
+  # The dragon closes one side; the gold in hand threatens the other. Gote has no pieces in hand.
+  - id: basic
+    sfen: '3k5/9/9/+R8/9/9/9/9/9 b G 1'
+    moves: ['9d9b']
+    verify: { kind: hisshi, mateWithin: 3 }
+    annotations:
+      - ply: 1
+        arrows: [{ from: '9b', to: '6b', style: attack }]
+  # Condition fails: with nothing in hand there is no second attacker.
+  - id: cx-no-gold
+    sfen: '3k5/9/9/+R8/9/9/9/9/9 b - 1'
+    moves: ['9d9b', '6a5a']
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, noMateWithin: 3 }
+    annotations:
+      - ply: 1
+        kind: bad-move
+  # Condition fails: from the third rank the dragon leaves rank b open.
+  - id: cx-wrong-rank
+    sfen: '3k5/9/9/+R8/9/9/9/9/9 b G 1'
+    moves: ['9d9c', '6a5b']
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, noMateWithin: 3 }
+    annotations:
+      - ply: 1
+        kind: bad-move
+  # Variation: a tokin and a gold in hand pin the king from both sides.
+  - id: var-tokin
+    sfen: '3k5/9/1l7/3+P5/9/9/9/9/9 b G 1'
+    moves: ['6d6c']
+    verify: { kind: hisshi, mateWithin: 3 }
+sources: []
+status: review

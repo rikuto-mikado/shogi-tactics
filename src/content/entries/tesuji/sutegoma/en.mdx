@@ -1,0 +1,65 @@
+## Overview
+
+A sacrifice (*sutegoma*) deliberately gives up a piece to gain more, such as a mate or material.
+
+## Basic Diagram
+
+<Board position="basic" ply={1} />
+
+A silver has been sacrificed on <Sq sq="2b" />.
+
+## Sequence and Explanation
+
+<Board position="basic">
+  <Ply n={1}>Sacrifice the silver in front of the king, with check.</Ply>
+  <Ply n={2}>The king takes it and is pulled out to <Sq sq="2b" />.</Ply>
+  <Ply n={3}>Promote the bishop with check.</Ply>
+  <Ply n={4}>The king goes back to the corner.</Ply>
+  <Ply n={5}>A gold drop mates.</Ply>
+</Board>
+
+## Why It Works
+
+Letting a piece be captured can drag the enemy king or pieces to bad squares. If you gain more than you gave, the sacrifice worked.
+
+## Conditions
+
+Without a follow-up it just loses material.
+
+<Board position="cx">
+  <Ply n={1}>The same sacrifice without the far bishop.</Ply>
+  <Ply n={2}>After the king takes, there is no mate within three moves.</Ply>
+</Board>
+
+## Applied Examples
+
+### Breaking the Mino
+
+<Board position="ap-mino">
+  <Ply n={1}>A silver sacrifice pulls the gold away (<EntryLink id="castle/mino-gakoi" />).</Ply>
+  <Ply n={5}>Mate.</Ply>
+</Board>
+
+### Into the corner
+
+<Board position="ap-corner">
+  <Ply n={3}>Not a sacrifice as such, but the same idea of moving the king with checks before mating.</Ply>
+</Board>
+
+### A full-board example
+
+<Board position="ap-fullboard">
+  <Ply n={5}>The same sequence with both kings on the board (constructed for illustration).</Ply>
+</Board>
+
+## Defending Against It
+
+Sometimes the best answer is not to take. Read the position after the capture and look for a defense that declines it.
+
+## How It Differs From Similar Tesuji
+
+The <EntryLink id="tesuji/tataki-no-fu" /> is a pawn sacrifice; *sutegoma* is the general idea for any piece.
+
+## Related
+
+<EntryLink id="castle/mino-gakoi" />

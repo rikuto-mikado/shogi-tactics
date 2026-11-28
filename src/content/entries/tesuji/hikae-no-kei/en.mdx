@@ -1,0 +1,62 @@
+## Overview
+
+The reserve knight (*hikae no kei*) is a knight dropped one step back, where it doesn't attack anything yet, ready to jump in next move.
+
+## Basic Diagram
+
+<Board position="basic" ply={1} />
+
+A knight has been dropped on <Sq sq="3e" />. It attacks nothing yet, but threatens to jump to <Sq sq="2c" />.
+
+## Sequence and Explanation
+
+<Board position="basic">
+  <Ply n={1}>Drop the knight in reserve. Gote's pawn sits on <Sq sq="2c" />, so a knight can't be dropped there directly.</Ply>
+  <Ply n={2}>If Gote doesn't defend...</Ply>
+  <Ply n={3}>...the knight jumps in, capturing the pawn, and mates.</Ply>
+</Board>
+
+## Why It Works
+
+You can't drop a piece on an occupied square, but a knight on the board can jump in while capturing. Dropping it one step back prepares that jump.
+
+## Conditions
+
+The jump must reach the right square.
+
+<Board position="cx">
+  <Ply n={1}>From <Sq sq="2e" />, the knight jumps to <Sq sq="1c" /> or <Sq sq="3c" />.</Ply>
+  <Ply n={2}>There is no mate within three moves here.</Ply>
+</Board>
+
+## Applied Examples
+
+### On the other side
+
+<Board position="ap-mirror">
+  <Ply n={3}>The mirror image works the same.</Ply>
+</Board>
+
+### A full-board example
+
+<Board position="ap-fullboard">
+  <Ply n={3}>The same with both kings on the board (constructed for illustration).</Ply>
+</Board>
+
+### A full-board example, other side
+
+<Board position="ap-fullboard-mirror">
+  <Ply n={3}>Mate on the other side too (constructed for illustration).</Ply>
+</Board>
+
+## Defending Against It
+
+Cover the knight's landing square, or go after the knight itself.
+
+## How It Differs From Similar Tesuji
+
+The <EntryLink id="tesuji/fundoshi-no-kei" /> forks immediately; the reserve knight is dropped for the next move.
+
+## Related
+
+<EntryLink id="tesuji/fundoshi-no-kei" />, <EntryLink id="tesuji/tsugikei" />

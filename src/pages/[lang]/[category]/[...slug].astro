@@ -1,0 +1,214 @@
+---
+/** Entry page (CLAUDE.md §12): breadcrumbs, sticky TOC, badges, body, related, sources, prev/next. */
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import RelationBlocks from '../../../components/ui/RelationBlocks.astro';
+import Studio from '../../../components/studio/Studio.tsx';
+import { boardLabels } from '../../../i18n/board-labels.ts';
+import { studioLabels } from '../../../i18n/studio-labels.ts';
+import { groupKey } from '../../../i18n/group-key.ts';
+import { scanCards } from '../../../lib/studio/scan.ts';
+import { studioLines } from '../../../lib/studio/build.ts';
+import { mdxComponents } from '../../../components/content/index.ts';
+import {
+  type EntryMeta,
+  allEntries,
+  categoryUrl,
+  entryTitle,
+  entryUrl,
+  fullTitle,
+  metaLookup,
+  slugOf,
+} from '../../../lib/entries.ts';
+import { ancestors, childrenOf } from '../../../lib/hierarchy.ts';
+import { LOCALES, type Lang, t } from '../../../i18n/utils.ts';
+
+export async function getStaticPaths() {
+  const entries = await allEntries();
+  return LOCALES.flatMap((lang) =>
+    entries.map((meta) => ({
+      params: { lang, category: meta.category, slug: slugOf(meta.id) },
+      props: { meta, lang, entries },
+    })),
+  );
+}
+
+interface Props {
+  meta: EntryMeta;
+  lang: Lang;
+  entries: EntryMeta[];
+}
+const { meta, lang, entries } = Astro.props;
+const body = await getEntry('entryBody', `${meta.id}/${lang}`);
+if (!body) throw new Error(`Missing ${lang}.mdx for ${meta.id}`);
+const lookup = await metaLookup();
+const cards = scanCards(body.body ?? '');
+Astro.locals.entry = { meta, lang, lookup, visible: entries, anchored: new Set(), cards, usedCards: new Set() };
+const lines = studioLines(meta, lang, lookup);
+const { Content, headings } = await render(body);
+const toc = headings.filter((h) => h.depth === 2);
+
+// Siblings share a parent (top-level entries: same category, no parent).
+const byId = new Map(entries.map((e) => [e.id, e]));
+const siblings =
+  meta.parent !== undefined
+    ? childrenOf(meta.parent, entries)
+    : entries.filter((e) => e.category === meta.category && e.parent === undefined);
+const crumbs = ancestors(meta, byId);
+const idx = siblings.findIndex((e) => e.id === meta.id);
+const prev = idx > 0 ? siblings[idx - 1] : undefined;
+const next = idx >= 0 && idx < siblings.length - 1 ? siblings[idx + 1] : undefined;
+const title = fullTitle(meta, lang, byId);
+const rootTitle = title === entryTitle(meta, lang) ? '' : title.slice(0, title.length - entryTitle(meta, lang).length);
+const aliases = lang === 'ja' ? meta.names.aliases.ja : meta.names.aliases.en;
+
+const esc = (x: string): string => x.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const titleHtml =
+  esc(rootTitle) +
+  (lang === 'ja'
+    ? `<ruby>${esc(meta.names.ja)}<rp>（</rp><rt>${esc(meta.names.kana)}</rt><rp>）</rp></ruby>`
+    : esc(meta.names.en));
+const parentCrumb = crumbs[crumbs.length - 1];
+const back = parentCrumb
+  ? { label: entryTitle(parentCrumb, lang), href: entryUrl(lang, parentCrumb.id) }
+  : { label: t(lang, `category.${meta.category}`), href: categoryUrl(lang, meta.category) };
+const crumbList = [
+  { label: t(lang, `category.${meta.category}`), href: categoryUrl(lang, meta.category) },
+  ...crumbs.map((c) => ({ label: entryTitle(c, lang), href: entryUrl(lang, c.id) })),
+];
+const DIFF = ['difficulty.1', 'difficulty.2', 'difficulty.3', 'difficulty.4', 'difficulty.5'] as const;
+const level = Math.min(5, Math.max(1, meta.difficulty));
+const badges = {
+  difficulty: {
+    label: `${'★'.repeat(level)} ${t(lang, DIFF[level - 1] ?? 'difficulty.1')}`,
+    title: `${t(lang, 'difficulty.label')}: ${level}/5`,
+  },
+  group: t(lang, groupKey(meta.category, meta.group)),
+  status:
+    meta.status === 'draft'
+      ? { label: `DRAFT · ${t(lang, 'entry.draft')}`, tone: 'draft' as const }
+      : meta.status === 'review'
+        ? { label: `REVIEW · ${t(lang, 'entry.review')}`, tone: 'review' as const }
+        : undefined,
+};
+---
+
+<BaseLayout
+  pieces
+  lang={lang}
+  title={title}
+  path={`/${meta.id}`}
+  description={`${title} — ${t(lang, `category.${meta.category}`)}`}
+  ogImage={`/og/${lang}/${meta.id}.png`}
+  ogType="article"
+  studio
+>
+  <Studio
+    client:load
+    entryId={meta.id}
+    lang={lang}
+    header={{ titleHtml, crumbs: crumbList, back, crumbsLabel: t(lang, 'nav.breadcrumb') }}
+    badges={badges}
+    lines={lines}
+    cards={cards}
+    labels={boardLabels(lang)}
+    s={studioLabels(lang)}
+    exportBase={meta.id.split('/').slice(1).join('-')}
+  >
+    <article data-pagefind-body data-pagefind-meta={`title:${title}`} data-entry-page={meta.id} class="studio-article">
+      {/* The <h1> lives in the studio header (outside this indexed body): repeat the names for search. */}
+      <div class="sr-only" aria-hidden="true" data-pagefind-weight="10">
+        {title} {meta.names.ja} {meta.names.kana} {meta.names.romaji} {meta.names.en}{' '}
+        {[...meta.names.aliases.ja, ...meta.names.aliases.en].join(' ')}
+      </div>
+      <p class="studio-subtitle">
+        {lang === 'ja' ? (
+          `${meta.names.romaji} · ${meta.names.en}`
+        ) : (
+          <>
+            <span lang="ja">{meta.names.ja}</span> · {meta.names.romaji}
+          </>
+        )}
+        {aliases.length > 0 && <> · {aliases.join(lang === 'ja' ? '、' : ', ')}</>}
+      </p>
+
+      {toc.length > 0 && (
+        <details class="studio-toc" data-pagefind-ignore>
+          <summary>{t(lang, 'studio.toc')}</summary>
+          <ol>
+            {toc.map((h) => (
+              <li>
+                <a href={`#${h.slug}`}>{h.text}</a>
+              </li>
+            ))}
+          </ol>
+        </details>
+      )}
+
+      <div class="prose">
+        <Content components={mdxComponents} />
+      </div>
+
+      <RelationBlocks meta={meta} entries={entries} lang={lang} />
+
+      {meta.sources.length > 0 && (
+        <section class="mt-10 text-sm" aria-labelledby="sources-h" data-pagefind-ignore>
+          <h2 id="sources-h" class="mb-2 text-lg font-bold">
+            {t(lang, 'entry.sources')}
+          </h2>
+          <ul class="list-disc pl-6">
+            {meta.sources.map((src) => (
+              <li>
+                {src.url ? (
+                  <a href={src.url} rel="noopener">
+                    {src.title}
+                  </a>
+                ) : (
+                  src.title
+                )}
+                {src.author && ` — ${src.author}`}
+                {src.year && ` (${src.year})`}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {meta.lastReviewed && (
+        <p class="mt-6 text-sm text-muted" data-pagefind-ignore>
+          {t(lang, 'entry.lastReviewed')}:{' '}
+          <time datetime={meta.lastReviewed.toISOString().slice(0, 10)}>
+            {meta.lastReviewed.toISOString().slice(0, 10)}
+          </time>
+        </p>
+      )}
+
+      <nav
+        class="mt-10 flex justify-between gap-4 border-t border-border pt-4 text-sm"
+        aria-label={`${t(lang, 'nav.prev')} / ${t(lang, 'nav.next')}`}
+        data-pagefind-ignore
+      >
+        <span>
+          {prev && (
+            <a href={entryUrl(lang, prev.id)} rel="prev">
+              ← {entryTitle(prev, lang)}
+            </a>
+          )}
+        </span>
+        <span>
+          {next && (
+            <a href={entryUrl(lang, next.id)} rel="next">
+              {entryTitle(next, lang)} →
+            </a>
+          )}
+        </span>
+      </nav>
+    </article>
+  </Studio>
+  <script>
+    // "Continue where you left off" on the home page (local only).
+    import { recordVisit } from '../../../lib/studio/recent.ts';
+
+    const id = document.querySelector<HTMLElement>('[data-entry-page]')?.dataset['entryPage'];
+    if (id) recordVisit(id);
+  </script>
+</BaseLayout>

@@ -1,0 +1,63 @@
+## Overview
+
+The knight fork (*fundoshi no kei*) is a knight dropped to attack two enemy pieces at once.
+
+## Basic Diagram
+
+<Board position="basic" ply={1} />
+
+The knight on <Sq sq="5c" /> attacks both golds, on <Sq sq="6a" /> and <Sq sq="4a" />.
+
+## Sequence and Explanation
+
+<Board position="basic">
+  <Ply n={1}>Drop the knight, hitting both golds.</Ply>
+  <Ply n={2}>One gold escapes...</Ply>
+  <Ply n={3}>...and the other is taken.</Ply>
+</Board>
+
+## Why It Works
+
+A knight reaches two squares, two ahead and one to each side, jumping over anything in between. If nothing covers its landing square, one of the two pieces is lost.
+
+## Conditions
+
+If an enemy piece covers the landing square, the knight is simply taken.
+
+<Board position="cx">
+  <Ply n={1}>The silver on <Sq sq="5b" /> covers <Sq sq="5c" />.</Ply>
+  <Ply n={2}>The silver takes the knight.</Ply>
+</Board>
+
+## Applied Examples
+
+### King and rook
+
+<Board position="ap-king-rook">
+  <Ply n={1}>Fork the king and the rook. It's check, so the king has to move.</Ply>
+  <Ply n={3}>The rook falls.</Ply>
+</Board>
+
+### Two silvers
+
+<Board position="ap-silvers">
+  <Ply n={3}>A silver falls.</Ply>
+</Board>
+
+### A full-board example
+
+<Board position="ap-fullboard">
+  <Ply n={3}>A fork of king and rook with both kings on the board (constructed for illustration).</Ply>
+</Board>
+
+## Defending Against It
+
+Avoid leaving valuable pieces on the two squares a knight could hit together, and keep its landing square covered.
+
+## How It Differs From Similar Tesuji
+
+The <EntryLink id="tesuji/wariuchi-no-gin" /> forks with a silver; the knight fork uses a knight.
+
+## Related
+
+<EntryLink id="tesuji/ryotori" />, <EntryLink id="tesuji/wariuchi-no-gin" />

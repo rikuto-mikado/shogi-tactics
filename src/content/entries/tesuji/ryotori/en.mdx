@@ -1,0 +1,65 @@
+## Overview
+
+A fork (*ryotori*) is a move that attacks two enemy pieces at once. The opponent can only save one with a single move, so the other falls. Each piece has its own named fork shapes.
+
+## Basic Diagram
+
+<Board position="basic" ply={1} />
+
+A knight fork: the knight on <Sq sq="5c" /> attacks the golds on <Sq sq="6a" /> and <Sq sq="4a" />.
+
+## Sequence and Explanation
+
+<Board position="basic">
+  <Ply n={1}>Hit two pieces at once.</Ply>
+  <Ply n={2}>One escapes...</Ply>
+  <Ply n={3}>...and the other falls.</Ply>
+</Board>
+
+## Why It Works
+
+A single move can only move or drop one piece. With two targets under attack, both can't be saved.
+
+## Conditions
+
+It fails if the forking piece itself can be captured.
+
+<Board position="cx">
+  <Ply n={1}>The silver on <Sq sq="5b" /> covers the knight's landing square.</Ply>
+  <Ply n={2}>The knight is taken.</Ply>
+</Board>
+
+## Applied Examples
+
+### Silver fork
+
+<Board position="ap-silver">
+  <Ply n={1}>A silver's diagonal-back moves hit two golds (<EntryLink id="tesuji/wariuchi-no-gin" />).</Ply>
+  <Ply n={3}>A gold falls.</Ply>
+</Board>
+
+### Rook fork
+
+<Board position="ap-rook">
+  <Ply n={1}>A rook hits along its file and rank (<EntryLink id="tesuji/juji-bisha" />).</Ply>
+  <Ply n={3}>The silver falls.</Ply>
+</Board>
+
+### Bishop fork (full board)
+
+<Board position="ap-bishop">
+  <Ply n={1}>A bishop's diagonals hit two distant pieces (<EntryLink id="tesuji/tomi-no-kaku" />, a constructed position).</Ply>
+  <Ply n={3}>The gold falls.</Ply>
+</Board>
+
+## Defending Against It
+
+The basic defense is not to arrange pieces in forkable patterns. Once forked, look for a move that saves one piece while protecting the other, or captures the forking piece.
+
+## How It Differs From Similar Tesuji
+
+A fork combined with check is the <EntryLink id="tesuji/ote-bisha" />.
+
+## Related
+
+<EntryLink id="tesuji/fundoshi-no-kei" />, <EntryLink id="tesuji/wariuchi-no-gin" />, <EntryLink id="tesuji/juji-bisha" />, <EntryLink id="tesuji/tomi-no-kaku" />, <EntryLink id="tesuji/ote-bisha" />

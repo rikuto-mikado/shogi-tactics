@@ -1,0 +1,61 @@
+## 概要
+
+敵陣や中央にいる馬を自陣に引き戻し、玉の守りに使う手筋です。格言「馬は自陣に引け」で知られています。
+
+## 基本図
+
+<Board position="basic" ply={1} />
+
+後手のと金と持ち駒の金で、先手玉に詰めろがかかっています。先手は<Sq sq="6d" />の馬を<Sq sq="2h" />まで引きました。
+
+## 手順と解説
+
+<Board position="basic">
+  <Ply n={1}>馬を玉の隣に引きます。<Sq sq="1h" />と<Sq sq="2h" />の守りが固まり、詰めろが消えました（後手に3手以内の詰みはありません）。</Ply>
+</Board>
+
+{/* TODO(verify): the proverb's wording against a source. */}
+
+## なぜ効くのか
+
+馬は斜めに遠くまで動けるうえに、縦横にも1マス動けます。玉のそばに置くと、多くのマスを守れます。
+
+## 成立条件
+
+詰めろに関係ない場所へ動かすと、守りになりません。
+
+<Board position="cx">
+  <Ply n={1}>馬を別の場所へ動かすと……</Ply>
+</Board>
+
+## 応用例
+
+### 反対側で
+
+<Board position="ap-mirror">
+  <Ply n={1}>反対側の玉でも同じです。</Ply>
+</Board>
+
+### 遠くから引く
+
+<Board position="ap-far">
+  <Ply n={1}><Sq sq="7c" />のように遠くにいる馬でも、斜めの利きが通っていれば一手で戻れます。</Ply>
+</Board>
+
+### 盤全体の例
+
+<Board position="ap-fullboard">
+  <Ply n={1}>盤全体の例です（説明用の局面）。</Ply>
+</Board>
+
+## 受け方
+
+攻める側は、馬が引いてくる前に寄せきるか、馬の利きの通り道に駒を打ってふさぎます。
+
+## 似た手筋との違い
+
+<EntryLink id="tesuji/hayanige" />は玉そのものを逃がす手筋、馬の自陣引きは守りの駒を足す手筋です。
+
+## 関連
+
+<EntryLink id="tesuji/hayanige" />

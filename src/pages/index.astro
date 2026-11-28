@@ -1,0 +1,68 @@
+---
+/**
+ * Language picker (CLAUDE.md §10.1): highlights the recommended language from
+ * navigator.language but NEVER redirects.
+ */
+import '../styles/global.css';
+import Logo from '../components/ui/Logo.astro';
+const site = Astro.site ?? new URL('https://example.com');
+---
+
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Shogi Tactics — 将棋の戦法・囲い・手筋・寄せ</title>
+    <meta
+      name="description"
+      content="将棋の戦法・囲い・手筋・寄せを盤面で学べる図鑑 / A visual reference for shogi strategies, castles, tesuji and endgame patterns"
+    />
+    <link rel="alternate" hreflang="ja" href={new URL('/ja', site).href} />
+    <link rel="alternate" hreflang="en" href={new URL('/en', site).href} />
+    <link rel="alternate" hreflang="x-default" href={new URL('/', site).href} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body class="flex min-h-dvh items-center justify-center p-4">
+    <main class="w-full max-w-md text-center">
+      <h1 class="mb-2 inline-flex items-center gap-3 text-3xl font-bold tracking-tight">
+        <Logo size={36} /> Shogi Tactics
+      </h1>
+      <p class="mb-6 text-muted">
+        <span lang="ja">言語を選んでください</span> / <span lang="en">Choose your language</span>
+      </p>
+      <ul class="grid gap-3">
+        <li>
+          <a
+            href="/ja"
+            hreflang="ja"
+            lang="ja"
+            data-lang="ja"
+            class="lang-choice block rounded-lg border-2 border-border bg-surface p-4 text-xl font-bold text-text no-underline"
+          >
+            日本語 <span class="rec hidden text-sm font-normal text-muted">（おすすめ）</span>
+          </a>
+        </li>
+        <li>
+          <a
+            href="/en"
+            hreflang="en"
+            lang="en"
+            data-lang="en"
+            class="lang-choice block rounded-lg border-2 border-border bg-surface p-4 text-xl font-bold text-text no-underline"
+          >
+            English <span class="rec hidden text-sm font-normal text-muted">(recommended)</span>
+          </a>
+        </li>
+      </ul>
+    </main>
+    <script>
+      const pref = (navigator.language || '').toLowerCase().startsWith('ja') ? 'ja' : 'en';
+      const el = document.querySelector<HTMLElement>(`.lang-choice[data-lang="${pref}"]`);
+      if (el) {
+        el.style.borderColor = 'var(--color-accent)';
+        el.querySelector('.rec')?.classList.remove('hidden');
+      }
+    </script>
+  </body>
+</html>

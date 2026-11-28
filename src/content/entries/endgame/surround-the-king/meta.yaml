@@ -1,0 +1,44 @@
+# Bulk batch. Proverb wording: TODO(verify) against a source.
+id: endgame/surround-the-king
+category: endgame
+group: yose
+names:
+  ja: 玉は包むように寄せよ
+  kana: ぎょくはつつむようによせよ
+  romaji: Gyoku wa tsutsumu yo ni yoseyo
+  en: 'Surround the King'
+  aliases:
+    ja: []
+    en: []
+difficulty: 2
+tags: [basic]
+related: [endgame/shirikin, endgame/kyogeki]
+chessAnalogy: none
+positions:
+  # Both sides covered: the gold mates.
+  - id: basic
+    from: { entry: endgame/shirikin, position: basic, ply: 0 }
+    moves: [G*5a]
+    verify: { kind: mate, plies: 1 }
+  # One side only: the king slips out.
+  - id: cx-one-side
+    from: { entry: endgame/shirikin, position: cx-side, ply: 0 }
+    moves: [G*5a, '5b4b']
+    verify: { kind: legal }
+    expect:
+      - { ply: 0, noMateWithin: 3 }
+    annotations:
+      - ply: 1
+        kind: bad-move
+  # Variation: sealing one side with a dragon, the other with a gold.
+  - id: var-pincer
+    from: { entry: endgame/kyogeki, position: basic, ply: 0 }
+    moves: ['9d9b']
+    verify: { kind: hisshi, mateWithin: 3 }
+  # Variation: a king in the center surrounded.
+  - id: var-center
+    from: { entry: endgame/miyakozume, position: basic, ply: 0 }
+    moves: [G*5f]
+    verify: { kind: mate, plies: 1 }
+sources: []
+status: review

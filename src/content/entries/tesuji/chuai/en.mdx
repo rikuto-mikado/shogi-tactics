@@ -1,0 +1,59 @@
+## Overview
+
+Interposition with space (*chuai*) answers a long-range check by dropping a blocking piece away from the king, leaving a gap.
+
+## Basic Diagram
+
+<Board position="basic" ply={1} />
+
+Against the rook's check from <Sq sq="5a" />, a silver is dropped on <Sq sq="5c" />, far from the king.
+
+## Sequence and Explanation
+
+<Board position="basic">
+  <Ply n={1}>Interpose on <Sq sq="5c" />, not right in front of the king.</Ply>
+</Board>
+
+## Why It Works
+
+Where you interpose changes the position after the attacker captures. Interposing far away means the capturing piece doesn't land next to your king, which can slow the attack.
+
+## Conditions
+
+Interposing right next to the king lets the capturing piece land beside it.
+
+<Board position="cx">
+  <Ply n={1}>Interposing right in front of the king blocks the check, but a capture brings the enemy piece next to the king.</Ply>
+</Board>
+
+## Applied Examples
+
+### With a gold
+
+<Board position="ap-gold">
+  <Ply n={1}>Interpose with a gold away from the king.</Ply>
+</Board>
+
+### With a pawn
+
+<Board position="ap-pawn">
+  <Ply n={1}>A pawn works too, on a file without another of your pawns.</Ply>
+</Board>
+
+### Against a bishop
+
+<Board position="ap-bishop">
+  <Ply n={1}>A diagonal check can also be blocked at a distance.</Ply>
+</Board>
+
+## Defending Against It
+
+The attacker reads the position after capturing the interposed piece before deciding whether to take it or check another way.
+
+## How It Differs From Similar Tesuji
+
+Interposition with space is a kind of block; like a <EntryLink id="tesuji/sutegoma" />, it is dropped expecting to be captured.{/* NEEDS_CHECK(user): the boards show only that a distant interposition blocks the check; a deeper example (why the distance matters, e.g. avoiding a mate or uchifuzume) needs a sourced line. */}
+
+## Related
+
+<EntryLink id="tesuji/sutegoma" />

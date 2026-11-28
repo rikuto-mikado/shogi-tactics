@@ -1,0 +1,19 @@
+---
+import { t } from '../../i18n/utils.ts';
+
+interface Props {
+  type: 'point' | 'warning' | 'history' | 'tip';
+  title?: string;
+}
+const { type, title } = Astro.props;
+const lang = Astro.locals.entry?.lang ?? 'ja';
+const icons = { point: '●', warning: '▲', history: '◆', tip: '✦' } as const;
+---
+
+<aside class={`callout callout-${type}`}>
+  <p class="callout-title">
+    <span aria-hidden="true">{icons[type]}</span>
+    {title ?? t(lang, `callout.${type}`)}
+  </p>
+  <slot />
+</aside>

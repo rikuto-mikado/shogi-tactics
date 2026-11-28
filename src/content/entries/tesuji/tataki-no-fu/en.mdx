@@ -1,0 +1,70 @@
+## Overview
+
+The striking pawn (*tataki no fu*) is a pawn dropped right in front of an enemy piece, to lure it forward or break up the defense.
+
+## Basic Diagram
+
+<Board position="basic" ply={1} />
+
+A pawn has been dropped on <Sq sq="5d" />, right in front of the gold on <Sq sq="5c" />. Gote holds every remaining piece in hand.
+
+## Sequence and Explanation
+
+<Board position="basic">
+  <Ply n={1}>Drop a pawn on the gold's head. The gold must take it or step aside.</Ply>
+  <Ply n={2}>Taking the pawn moves the gold one square away from the king.</Ply>
+  <Ply n={3}>A gold drop on the vacated <Sq sq="5b" /> mates; the tokin on <Sq sq="6c" /> protects it.</Ply>
+</Board>
+
+Before the drop, Sente has no mate within three moves.
+
+## Why It Works
+
+- **A pawn is cheap.** If it is taken, you lose one pawn.
+- **Take it and the piece is displaced; leave it and the piece is lost.** Either way the defense changes shape.
+- **The square the piece was guarding opens up.** That square is the real target.
+
+## Conditions
+
+With no follow-up, the striking pawn just loses a pawn.
+
+<Board position="cx-nothing-follows">
+  <Ply n={1}>The same pawn drop without the tokin.</Ply>
+  <Ply n={2}>The gold takes it, and there is no mate within three moves.</Ply>
+</Board>
+
+## Applied Examples
+
+### Striking a silver
+
+<Board position="ap-silver">
+  <Ply n={1}>Drop a pawn on the head of the silver on <Sq sq="6a" />.</Ply>
+  <Ply n={3}>With the silver moved, a gold on <Sq sq="5b" /> mates.</Ply>
+</Board>
+
+### With a bishop
+
+<Board position="ap-bishop">
+  <Ply n={1}>Strike the silver on <Sq sq="4a" />.</Ply>
+  <Ply n={3}>A gold on <Sq sq="5b" />, covered by the bishop and the silver, mates.</Ply>
+</Board>
+
+### A full-board example
+
+<Board position="ap-fullboard">
+  <Ply n={1}>Strike the gold's head (a position constructed for illustration).</Ply>
+  <Ply n={3}>With the gold displaced, a gold on <Sq sq="5b" /> mates.</Ply>
+</Board>
+
+## Defending Against It
+
+When a piece is struck, read which reply costs least: taking, moving away, or leaving it. The basic defense is to remove the follow-up (here, the gold drop) in advance.
+
+## How It Differs From Similar Tesuji
+
+- The <EntryLink id="tesuji/tarefu" /> attacks nothing yet and aims to promote. The striking pawn hits a piece directly.
+- The <EntryLink id="tesuji/shoten-no-fu" /> lands on a square covered by several pieces.
+
+## Related
+
+<EntryLink id="tesuji/tarefu" />, <EntryLink id="tesuji/shoten-no-fu" />

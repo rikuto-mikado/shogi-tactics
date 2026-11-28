@@ -1,0 +1,52 @@
+# Bulk batch (D10). Constructed positions; name and definition TODO(verify) against a source.
+id: tesuji/ryotori
+category: tesuji
+group: combined
+names:
+  ja: 両取り
+  kana: りょうとり
+  romaji: Ryotori
+  en: 'Fork'
+  aliases:
+    ja: []
+    en: []
+difficulty: 2
+tags: [fork]
+related: [tesuji/fundoshi-no-kei, tesuji/wariuchi-no-gin, tesuji/juji-bisha, tesuji/tomi-no-kaku, tesuji/ote-bisha]
+chessAnalogy: none
+positions:
+  - id: basic
+    from: { entry: tesuji/fundoshi-no-kei, position: basic, ply: 0 }
+    moves: [N*5c, '6a6b', '5c4a+']
+    verify: { kind: legal }
+    expect:
+      - { ply: 3, hand: { b: [G] } }
+  - id: cx
+    from: { entry: tesuji/fundoshi-no-kei, position: cx, ply: 0 }
+    moves: [N*5c, '5b5c']
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, hand: { b: [] } }
+    annotations:
+      - ply: 1
+        kind: bad-move
+  - id: ap-silver
+    from: { entry: tesuji/wariuchi-no-gin, position: basic, ply: 0 }
+    moves: [S*5b, '4c4d', '5b6c+']
+    verify: { kind: legal }
+    expect:
+      - { ply: 3, hand: { b: [G] } }
+  - id: ap-rook
+    from: { entry: tesuji/juji-bisha, position: basic, ply: 0 }
+    moves: [R*2e, '2c3c', '2e8e']
+    verify: { kind: legal }
+    expect:
+      - { ply: 3, hand: { b: [S] } }
+  - id: ap-bishop
+    from: { entry: tesuji/tomi-no-kaku, position: ap-fullboard, ply: 0 }
+    moves: [B*5e, '1a1c', '5e9a+']
+    verify: { kind: legal }
+    expect:
+      - { ply: 3, hand: { b: [G] } }
+sources: []
+status: review

@@ -1,0 +1,48 @@
+## Overview
+
+The proverb *gyoku wa tsutsumu yo ni yoseyo* means "surround the king": close in on it from all sides rather than chasing it from one. Attack from one side only and the king runs to the other.
+
+{/* TODO(verify): the proverb's wording against a source. */}
+
+## Pattern Diagram
+
+<Board position="basic" ply={1} />
+
+Tokins cover both sides of the king before the gold lands: the <EntryLink id="endgame/shirikin" /> shape.
+
+## Sequence
+
+<Board position="basic">
+  <Ply n={1}>With both sides covered, a single gold mates.</Ply>
+</Board>
+
+## Conditions
+
+1. **Cover the king's escapes from both sides.**
+
+<Board position="cx-one-side">
+  <Ply n={1}>Only one side is covered when the gold is dropped.</Ply>
+  <Ply n={2}>The king escapes to the open side. There is no mate within three moves here.</Ply>
+</Board>
+
+## Variations of the Pattern
+
+### A pincer
+
+<Board position="var-pincer" />
+
+A dragon seals one side while a gold in hand threatens the other (<EntryLink id="endgame/kyogeki" />).
+
+### Surrounding a king in the center
+
+<Board position="var-center" />
+
+Even a central king is mated once every direction is covered (<EntryLink id="endgame/miyakozume" />).
+
+## How to Prevent It
+
+Don't let all of your king's escape routes point the same way; keep options in more than one direction.
+
+## Related
+
+<EntryLink id="endgame/shirikin" />, <EntryLink id="endgame/kyogeki" />

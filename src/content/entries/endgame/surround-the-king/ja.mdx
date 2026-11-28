@@ -1,0 +1,48 @@
+## 概要
+
+格言「玉は包むように寄せよ」は、玉を一方から追いかけるのではなく、逃げ道を囲むように寄せるとよい、という意味です。片側からだけ攻めると、玉は反対側へ逃げてしまいます。
+
+{/* TODO(verify): the proverb's wording against a source. */}
+
+## パターン図
+
+<Board position="basic" ply={1} />
+
+玉の両側をと金で押さえてから金を打った、<EntryLink id="endgame/shirikin" />の形です。
+
+## 手順
+
+<Board position="basic">
+  <Ply n={1}>両側を押さえてあるので、金1枚で詰みます。</Ply>
+</Board>
+
+## 成立条件
+
+1. **玉の逃げ道を両側から押さえること。**
+
+<Board position="cx-one-side">
+  <Ply n={1}>片側しか押さえていない形で金を打ちました。</Ply>
+  <Ply n={2}>玉は押さえていない側へ逃げます。この図では3手以内の詰みはありません。</Ply>
+</Board>
+
+## パターンの変化
+
+### はさみ撃ち
+
+<Board position="var-pincer" />
+
+竜で片側を、持ち駒の金で反対側をねらう形です（<EntryLink id="endgame/kyogeki" />）。
+
+### 中央の玉を包む
+
+<Board position="var-center" />
+
+中央の玉でも、四方から利きをそろえれば詰みます（<EntryLink id="endgame/miyakozume" />）。
+
+## 防ぎ方
+
+守る側は、玉の逃げ道を一方向に偏らせず、複数の方向に用意しておきます。
+
+## 関連
+
+<EntryLink id="endgame/shirikin" />、<EntryLink id="endgame/kyogeki" />

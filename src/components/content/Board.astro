@@ -1,0 +1,135 @@
+---
+/**
+ * <Board position="basic" /> — one diagram of the entry, rendered as a card in the article
+ * (CLAUDE.md §8.3, studio layout decided 2026-11-28). The card shows a static thumbnail,
+ * the line's moves as text and the <Ply> notes; tapping it loads the line into the sticky
+ * studio board. Without JS the card still reads as a diagram plus a text move list.
+ * A position anchored with `from` shows where it continues from (plan §1.5).
+ */
+import { BoardSvg } from '../board/BoardSvg.tsx';
+import { makeLayout } from '../board/geometry.ts';
+import { formatLine, moveOffset, resolveLine } from '../../lib/line.ts';
+import { entryTitle, entryUrl } from '../../lib/entries.ts';
+import { describePosition } from '../../lib/shogi/index.ts';
+import { t } from '../../i18n/utils.ts';
+
+interface Props {
+  position: string;
+  caption?: string;
+  /** Initial ply to show (default 0). */
+  ply?: number;
+}
+const { position: positionId, caption, ply = 0 } = Astro.props;
+const ctx = Astro.locals.entry;
+if (!ctx) throw new Error('<Board> used outside an entry page');
+const pos = ctx.meta.positions.find((p) => p.id === positionId);
+if (!pos) throw new Error(`<Board position="${positionId}"> not found in ${ctx.meta.id}`);
+const lang = ctx.lang;
+const line = resolveLine(ctx.meta, pos, ctx.lookup);
+const moveTexts = formatLine(line, lang);
+const offset = moveOffset(line);
+
+// Which scanned card is this? (position, ply) in document order; robust to render order.
+const card = ctx.cards.find((c) => c.position === positionId && c.ply === ply && !ctx.usedCards.has(c.index));
+if (!card) throw new Error(`<Board position="${positionId}" ply={${ply}}> was not found by the body scan`);
+ctx.usedCards.add(card.index);
+
+const escape = (s: string): string => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const rawNotes = Astro.slots.has('default') ? await Astro.slots.render('default') : '';
+const notes = rawNotes.replace(
+  /(data-ply-label="(\d+)"[^>]*>)(<\/span>)/g,
+  (_m, open: string, n: string, close: string) => {
+    const i = Number(n);
+    const label = i === 0 ? t(lang, 'board.start') : `${offset + i}. ${moveTexts[i - 1] ?? ''}`;
+    return `${open}${escape(label)}${close}`;
+  },
+);
+
+const anchor = ctx.anchored.has(positionId) ? undefined : `pos-${positionId}`;
+ctx.anchored.add(positionId);
+
+const trunk = line.trunk;
+const trunkMeta = trunk ? ctx.visible.find((e) => e.id === trunk.entry) : undefined;
+const sameEntry = trunk?.entry === ctx.meta.id;
+const trunkHref = trunk
+  ? sameEntry
+    ? `#pos-${trunk.position}`
+    : trunkMeta
+      ? `${entryUrl(lang, trunk.entry)}#pos-${trunk.position}`
+      : undefined
+  : undefined;
+const trunkName = trunk
+  ? sameEntry
+    ? (() => {
+        const tp = ctx.meta.positions.find((p) => p.id === trunk.position);
+        return tp?.name ? tp.name[lang] : t(lang, 'board.trunkSame');
+      })()
+    : trunkMeta
+      ? entryTitle(trunkMeta, lang)
+      : t(lang, 'board.trunkOther')
+  : '';
+const [fromBefore, fromAfter] = t(lang, 'board.continuesFrom', { n: offset, line: '\u0000' }).split('\u0000');
+
+const title = pos.name?.[lang] ?? (card.heading || t(lang, 'studio.diagram', { n: card.index + 1 }));
+const shown = line.positions[Math.min(ply, line.moves.length)] ?? line.positions[0];
+const lastMove = ply > 0 ? line.moves[ply - 1] : undefined;
+const badPlies = new Set(pos.annotations.filter((a) => a.kind === 'bad-move').map((a) => a.ply));
+const verify = pos.verify;
+---
+
+<figure class="diagram-card" data-board-figure data-card={card.index} data-position={positionId} id={anchor}>
+  <button type="button" class="diagram-load" data-load-card={card.index} aria-pressed="false">
+    <span class="diagram-thumb" aria-hidden="true">
+      {shown && (
+        <BoardSvg
+          position={shown}
+          layout={makeLayout(undefined, pos.view === 'gote')}
+          ariaLabel={describePosition(shown, { locale: lang, gotehandRest: line.gotehandRest })}
+          coordStyle={lang}
+          pieceStyle="kanji"
+          lastMove={lastMove ?? null}
+          hideCoords
+        />
+      )}
+    </span>
+    <span class="diagram-meta">
+      <span class="diagram-title">{title}</span>
+      {caption && <span class="diagram-caption">{caption}</span>}
+      <span class="diagram-badges">
+        {pos.moves.length > 0 && (
+          <span class="pill-badge">{t(lang, 'studio.movesCount', { n: pos.moves.length })}</span>
+        )}
+        {verify.kind === 'mate' && <span class="pill-badge tone-study">{t(lang, 'studio.mate')}</span>}
+        {badPlies.size > 0 && <span class="pill-badge tone-mistake">{t(lang, 'studio.mistake')}</span>}
+        <span class="diagram-cta">
+          <span class="cta-off">{t(lang, 'studio.showOnBoard')}</span>
+          <span class="cta-on">{t(lang, 'studio.onBoard')}</span>
+        </span>
+      </span>
+    </span>
+  </button>
+  {trunk && (
+    <p class="board-from" data-pagefind-ignore>
+      {fromBefore}
+      {trunkHref ? <a href={trunkHref}>{trunkName}</a> : trunkName}
+      {fromAfter}
+    </p>
+  )}
+  {moveTexts.length > 0 && (
+    <ol class="diagram-moves" aria-label={t(lang, 'board.moves')}>
+      {moveTexts.map((m, i) => (
+        <li>
+          <span class="move-number">{offset + i + 1}.</span>
+          {m}
+          {badPlies.has(i + 1) && (
+            <>
+              <span aria-hidden="true">?</span>
+              <span class="sr-only"> ({t(lang, 'board.badMove')})</span>
+            </>
+          )}
+        </li>
+      ))}
+    </ol>
+  )}
+  {notes && <ol class="ply-notes" set:html={notes} />}
+</figure>

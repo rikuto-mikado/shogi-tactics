@@ -1,0 +1,88 @@
+# Bulk batch (D8/D12). Castle shape, build order and evolvesTo edges: TODO(verify). Breaks/defense found by solver search on constructed positions.
+id: castle/hishi-yagura
+category: castle
+group: ibisha
+names:
+  ja: 菱矢倉
+  kana: ひしやぐら
+  romaji: Hishi-yagura
+  en: 'Diamond Yagura'
+  aliases:
+    ja: []
+    en: []
+difficulty: 3
+tags: [king-safety, defense]
+related: [castle/yagura-gakoi]
+chessAnalogy: none
+positions:
+  # How to build it (one order; TODO(verify) against a source). Gote's moves are fillers.
+  - id: build
+    sfen: 'lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1'
+    moves:
+      [
+        '7g7f',
+        '3c3d',
+        '6g6f',
+        '8c8d',
+        '7i6h',
+        '7a6b',
+        '6h7g',
+        '5a4b',
+        '8h7i',
+        '4b3b',
+        '5i6h',
+        '6a5b',
+        '6h7h',
+        '5c5d',
+        '7h8h',
+        '9c9d',
+        '6i7h',
+        '1c1d',
+        '4i5h',
+        '4c4d',
+        '5h6g',
+        '9d9e',
+        '5g5f',
+        '1d1e',
+        '6f6e',
+        '6c6d',
+        '3i4h',
+        '2c2d',
+        '4h5g',
+        '9a9b',
+        '5g6f',
+      ]
+    verify: { kind: legal }
+    expect:
+      - { ply: 31, piece: { square: '8h', is: K } }
+    annotations:
+      - ply: 31
+        highlights: [{ square: '8h', style: focus }]
+  - id: completed
+    from: { position: build, ply: 31 }
+  # Strength: Gote's castle (shown at the bottom) against a dragon and pieces in hand.
+  - id: strength
+    sfen: '4+R1bnl/6gk1/5gspp/4psp2/5p3/9/9/9/9 b GSN 1'
+    view: gote
+    expect:
+      - { ply: 0, noMateWithin: 7 }
+  # Break 1 (constructed, found by search).
+  - id: break-1
+    sfen: '5+Pbnl/1+R4gk1/4+Bgspp/4psp2/5p3/9/9/9/9 b S 1'
+    view: gote
+    moves: ['8b3b', '2b3b', '5c3a']
+    verify: { kind: mate, plies: 3, alternatives: allowed }
+  # Break 2 (constructed, found by search).
+  - id: break-2
+    sfen: '6bnl/6gkS/5gspp/4pspNB/5p3/9/9/9/9 b SN 1'
+    view: gote
+    moves: ['1b1a', '2b1a', L*1b, '1a2b', S*1a]
+    verify: { kind: mate, plies: 5, alternatives: allowed }
+  # Defense: one extra defender and the same attack no longer mates.
+  - id: defense
+    sfen: '5+Pbnl/1+R2g1gk1/4+Bgspp/4psp2/5p3/9/9/9/9 b S 1'
+    view: gote
+    expect:
+      - { ply: 0, noMateWithin: 5 }
+sources: []
+status: review

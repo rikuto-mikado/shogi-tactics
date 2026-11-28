@@ -1,0 +1,79 @@
+---
+/**
+ * Saved (CLAUDE.md §12): the entries saved with the studio's Save button, then the
+ * recently studied ones. Both lists live in local storage only, so the page is a static
+ * shell; a small script renders the entry cards (`/{lang}/cards/<id>.json`).
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { allEntries } from '../../lib/entries.ts';
+import { LOCALES, isLang, t } from '../../i18n/utils.ts';
+
+export function getStaticPaths() {
+  return LOCALES.map((lang) => ({ params: { lang } }));
+}
+const { lang } = Astro.params;
+if (!isLang(lang)) throw new Error(`bad lang ${lang}`);
+const ids = (await allEntries()).map((e) => e.id);
+---
+
+<BaseLayout pieces lang={lang} title={t(lang, 'saved.title')} path="/saved">
+  <h1 class="mb-6 text-3xl font-bold">{t(lang, 'saved.title')}</h1>
+  <section aria-labelledby="saved-h" data-saved data-cards={`/${lang}/cards/`}>
+    <h2 id="saved-h" class="sr-only">
+      {t(lang, 'saved.title')}
+    </h2>
+    <ul class="card-grid" data-saved-list></ul>
+    <p class="text-muted" data-saved-empty>
+      {t(lang, 'saved.empty')}
+    </p>
+  </section>
+  <section class="home-section" aria-labelledby="recent-h">
+    <h2 id="recent-h" class="home-h2">
+      {t(lang, 'saved.recent')}
+    </h2>
+    <ul class="card-grid" data-recent-list></ul>
+    <p class="text-muted" data-recent-empty>
+      {t(lang, 'saved.recentEmpty')}
+    </p>
+  </section>
+  <script type="application/json" id="saved-ids" set:html={JSON.stringify(ids).replace(/</g, '\\u003c')} />
+</BaseLayout>
+
+<script>
+  import { renderCards } from '../../lib/studio/card-fetch.ts';
+  import { loadProgress } from '../../lib/studio/progress.ts';
+  import { loadRecent } from '../../lib/studio/recent.ts';
+
+  const RECENT_SHOWN = 6;
+  const root = document.querySelector<HTMLElement>('[data-saved]');
+  let known = new Set<string>();
+  try {
+    const v: unknown = JSON.parse(document.getElementById('saved-ids')?.textContent ?? '[]');
+    if (Array.isArray(v)) known = new Set(v.filter((x): x is string => typeof x === 'string'));
+  } catch {
+    /* keep empty */
+  }
+  const progress = loadProgress();
+  const base = root?.dataset['cards'] ?? '';
+  const show = (listSel: string, emptySel: string, ids: string[]): void => {
+    const list = document.querySelector(listSel);
+    const empty = document.querySelector<HTMLElement>(emptySel);
+    if (!list || ids.length === 0) return;
+    void renderCards(list, base, ids, progress).then((n) => {
+      if (empty) empty.hidden = n > 0;
+    });
+  };
+  // Most recently saved first.
+  show(
+    '[data-saved-list]',
+    '[data-saved-empty]',
+    [...progress.bookmarks].reverse().filter((id) => known.has(id)),
+  );
+  show(
+    '[data-recent-list]',
+    '[data-recent-empty]',
+    loadRecent()
+      .filter((id) => known.has(id))
+      .slice(0, RECENT_SHOWN),
+  );
+</script>

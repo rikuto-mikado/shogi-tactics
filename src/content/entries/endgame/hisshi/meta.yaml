@@ -1,0 +1,42 @@
+# Bulk batch. Built from verified positions of other entries (cross-entry `from`). TODO(verify): wording of the concept against a source.
+id: endgame/hisshi
+category: endgame
+group: hisshi
+names:
+  ja: 必至
+  kana: ひっし
+  romaji: Hisshi
+  en: 'Hisshi (Unstoppable Mate)'
+  aliases:
+    ja: []
+    en: []
+difficulty: 3
+tags: [basic]
+related: [endgame/tsumero, endgame/haragin-hisshi]
+chessAnalogy: none
+positions:
+  # A hisshi: whatever Gote plays, mate follows.
+  - id: basic
+    from: { entry: endgame/haragin-hisshi, position: basic, ply: 0 }
+    moves: [S*2b]
+    verify: { kind: hisshi, mateWithin: 3 }
+  # A tsumero that is not hisshi: the king escapes to 4b.
+  - id: tsumero-only
+    from: { entry: endgame/haragin, position: basic, ply: 0 }
+    moves: [S*4a, '5a4b']
+    verify: { kind: legal }
+    expect:
+      - { ply: 1, tsumero: 3 }
+      - { ply: 2, noMateWithin: 3 }
+  # Hisshi without a drop: binding with a horse.
+  - id: var-shibari
+    from: { entry: endgame/shibari, position: basic, ply: 0 }
+    moves: ['6d5c+']
+    verify: { kind: hisshi, mateWithin: 3 }
+  # Hisshi with an edge pawn.
+  - id: var-edge
+    from: { entry: endgame/hashigyoku-hisshi, position: basic, ply: 0 }
+    moves: [P*1c]
+    verify: { kind: hisshi, mateWithin: 3 }
+sources: []
+status: review

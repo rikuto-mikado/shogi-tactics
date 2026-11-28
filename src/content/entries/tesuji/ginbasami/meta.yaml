@@ -1,0 +1,59 @@
+# Bulk batch (D10). Constructed positions; name and definition TODO(verify) against a source.
+id: tesuji/ginbasami
+category: tesuji
+group: silver
+names:
+  ja: 銀ばさみ
+  kana: ぎんばさみ
+  romaji: Ginbasami
+  en: 'Silver Trap'
+  aliases:
+    ja: []
+    en: []
+difficulty: 2
+tags: [silver, pawn-drop]
+related: [tesuji/tataki-no-fu]
+chessAnalogy: none
+positions:
+  - id: basic
+    sfen: '4k4/9/4p1p2/5s3/4P1P2/5G3/9/9/9 b P 1'
+    gotehandRest: true
+    moves: [P*4e, '4d3e', '4f3e']
+    verify: { kind: legal }
+    expect:
+      - { ply: 3, hand: { b: [S] } }
+    annotations:
+      - ply: 1
+        highlights: [{ square: '4d', style: target }]
+  - id: cx
+    sfen: '4k4/9/9/5s3/4P1P2/5G3/9/9/9 b P 1'
+    gotehandRest: true
+    moves: [P*4e, '4d5c']
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, piece: { square: '5c', is: s } }
+    annotations:
+      - ply: 1
+        kind: bad-move
+  - id: ap-take-center
+    sfen: '4k4/9/4p1p2/5s3/4P1P2/5G3/9/9/9 b P 1'
+    gotehandRest: true
+    moves: [P*4e, '4d4e', '4f4e']
+    verify: { kind: legal }
+    expect:
+      - { ply: 3, hand: { b: [S] } }
+  - id: ap-shift
+    sfen: '4k4/9/2p1p4/3s5/2P1P4/3G5/9/9/9 b P 1'
+    gotehandRest: true
+    moves: [P*6e, '6d7e', '6f7e']
+    verify: { kind: legal }
+    expect:
+      - { ply: 3, hand: { b: [S] } }
+  - id: ap-fullboard
+    sfen: '4k4/9/4p1p2/5s3/4P1P2/5G3/9/9/4K4 b P 1'
+    moves: [P*4e, '4d3e', '4f3e']
+    verify: { kind: legal }
+    expect:
+      - { ply: 3, hand: { b: [S], w: [P] } }
+sources: []
+status: review

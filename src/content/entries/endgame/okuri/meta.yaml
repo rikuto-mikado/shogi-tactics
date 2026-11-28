@@ -1,0 +1,47 @@
+# Bulk batch. Name definition and usage: TODO(verify) against a source.
+id: endgame/okuri
+category: endgame
+group: mate
+names:
+  ja: 送りの手筋
+  kana: おくりのてすじ
+  romaji: Okuri no tesuji
+  en: 'Escort Mate'
+  aliases:
+    ja: []
+    en: []
+difficulty: 3
+tags: [mate-in-3, silver, gold]
+chessAnalogy: none
+positions:
+  # A silver check sends the king to the corner; the gold then mates.
+  - id: basic
+    sfen: '8+P/7k1/9/5+R3/8S/9/9/9/9 b GS 1'
+    gotehandRest: true
+    moves: [S*3c, '2b1a', G*2b]
+    verify: { kind: mate, plies: 3, alternatives: allowed }
+  # Condition fails: a dragon check from below lets the king out to 3b.
+  - id: cx-gold-first
+    sfen: '8+P/7k1/9/5+R3/8S/9/9/9/9 b GS 1'
+    gotehandRest: true
+    moves: ['4d2d', '2b3b']
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, noMateWithin: 3 }
+    annotations:
+      - ply: 1
+        kind: bad-move
+  # Variation: a bishop and a knight-guarded corner.
+  - id: var-knight
+    sfen: '5+P3/7kB/8n/9/9/9/9/9/9 b GS 1'
+    gotehandRest: true
+    moves: [S*2c, '2b1a', G*2a]
+    verify: { kind: mate, plies: 3, alternatives: allowed }
+  # Variation: two bishops and a silver check.
+  - id: var-bishops
+    sfen: '9/7kB/9/9/8B/9/9/9/9 b GS 1'
+    gotehandRest: true
+    moves: [S*2c, '2b1a', G*2a]
+    verify: { kind: mate, plies: 3, alternatives: allowed }
+sources: []
+status: review

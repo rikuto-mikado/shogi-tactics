@@ -1,0 +1,139 @@
+id: tesuji/tarefu
+category: tesuji
+group: pawn
+# Batch D1 (docs/deep-content-plan.md §2.2 tesuji template). Constructed positions only (§6 D7).
+names:
+  ja: 垂れ歩
+  kana: たれふ
+  romaji: Tarefu
+  en: Dangling Pawn
+  aliases:
+    ja: []
+    en: []
+difficulty: 2
+tags: [pawn-drop, promotion, basic]
+related: [endgame/atamakin]
+chessAnalogy: none
+positions:
+  # The pattern: Gote's 2-file pawn is gone, Sente's rook stands behind the file, and 2b is empty.
+  - id: basic
+    sfen: '4kgsnl/9/4ppp1p/9/9/9/9/7R1/9 b P 1'
+    gotehandRest: true
+    crop: { files: [1, 6], ranks: [1, 8] }
+    moves: ['P*2c']
+    verify: { kind: legal }
+    expect:
+      - { ply: 1, empty: [2b] }
+    annotations:
+      - ply: 1
+        highlights: [{ square: 2b, style: target }]
+        arrows:
+          - { from: 2c, to: 2b, style: threat }
+          - { from: 2h, to: 2c, style: attack }
+  # If Gote ignores the pawn (here: an edge-pawn push), it promotes and the rook follows it in.
+  - id: sequence
+    from: { position: basic, ply: 1 }
+    crop: { files: [1, 6], ranks: [1, 8] }
+    moves: ['1c1d', '2c2b+', '3a2b', '2h2b+']
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, piece: { square: 2b, is: +P } }
+      - { ply: 4, piece: { square: 2b, is: +R } }
+      - { ply: 4, hand: { b: [S] } }
+    annotations:
+      - ply: 2
+        arrows:
+          - { from: 2b, to: 2a, style: attack }
+          - { from: 2b, to: 3a, style: attack }
+          - { from: 2b, to: 1a, style: attack }
+  # Condition 1 fails: a gold on 3b simply captures the dropped pawn.
+  - id: cx-captured
+    sfen: '4kgsnl/6g2/4ppp1p/9/9/9/9/9/9 b P 1'
+    gotehandRest: true
+    crop: { files: [1, 6], ranks: [1, 5] }
+    moves: ['P*2c', '3b2c']
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, piece: { square: 2c, is: g } }
+      - { ply: 2, hand: { b: [] } }
+    annotations:
+      - ply: 1
+        kind: bad-move
+        arrows: [{ from: 3b, to: 2c, style: attack }]
+  # Condition 2 fails: nothing backs up the tokin, so the silver takes it for free.
+  - id: cx-unsupported
+    sfen: '4kgsnl/9/4ppp1p/9/9/9/9/9/9 b P 1'
+    gotehandRest: true
+    crop: { files: [1, 6], ranks: [1, 5] }
+    moves: ['P*2c', '1c1d', '2c2b+', '3a2b']
+    verify: { kind: legal }
+    expect:
+      - { ply: 4, piece: { square: 2b, is: s } }
+      - { ply: 4, hand: { b: [] } }
+    annotations:
+      - ply: 3
+        kind: bad-move
+  # Applied 1: dangling one rank further back (2d), out of reach of the gold on 3b.
+  - id: ap-rank4
+    sfen: '5ksnl/6g2/5pp1p/9/9/9/9/7R1/9 b P 1'
+    gotehandRest: true
+    crop: { files: [1, 6], ranks: [1, 8] }
+    moves: ['P*2d', '1c1d', '2d2c+', '3b2c', '2h2c+']
+    verify: { kind: legal }
+    expect:
+      - { ply: 1, empty: [2c] }
+      - { ply: 5, piece: { square: 2c, is: +R } }
+      - { ply: 5, hand: { b: [G] } }
+    annotations:
+      - ply: 0
+        arrows: [{ from: 3b, to: 2c, style: attack }]
+      - ply: 1
+        arrows: [{ from: 2d, to: 2c, style: threat }]
+  # Applied 2 (endgame): the dangling pawn is tsumero; the knight on 1d will back up the tokin.
+  - id: ap-endgame
+    sfen: '5g1kl/5s3/5pp2/8N/9/9/9/9/9 b P 1'
+    gotehandRest: true
+    crop: { files: [1, 6], ranks: [1, 5] }
+    moves: ['P*2c']
+    verify: { kind: legal }
+    expect:
+      - { ply: 0, noMateWithin: 5 }
+      - { ply: 1, tsumero: true }
+    annotations:
+      - ply: 1
+        highlights: [{ square: 2b, style: target }]
+        arrows:
+          - { from: 2c, to: 2b, style: threat }
+          - { from: 1d, to: 2b, style: attack }
+  # Applied 3 (full board, constructed; NEEDS_CHECK(user): realism of the setup): after the
+  # bishops and the 2-file pawns have been exchanged, the dangling pawn makes Gote spend a move.
+  - id: ap-fullboard
+    sfen: 'lnsgkgsnl/1r7/p1ppppp1p/1p7/9/2P6/PP1PPPP1P/7R1/LNSGKGSNL b BPbp 1'
+    moves: ['P*2c', '4a3b']
+    verify: { kind: legal }
+    expect:
+      - { ply: 1, empty: [2b] }
+      - { ply: 2, piece: { square: 3b, is: g } }
+    annotations:
+      - ply: 1
+        arrows: [{ from: 2c, to: 2b, style: threat }]
+      - ply: 2
+        arrows:
+          - { from: 3b, to: 2b, style: attack }
+          - { from: 3a, to: 2b, style: attack }
+  # Defending: the silver covers 2c in advance; promoting now only loses the rook.
+  - id: def-silver
+    from: { position: ap-rank4, ply: 1 }
+    crop: { files: [1, 6], ranks: [1, 8] }
+    moves: ['3a2b', '2d2c+', '3b2c', '2h2c+', '2b2c']
+    verify: { kind: legal }
+    expect:
+      - { ply: 5, piece: { square: 2c, is: s } }
+      - { ply: 5, hand: { b: [G] } }
+    annotations:
+      - ply: 1
+        arrows: [{ from: 2b, to: 2c, style: attack }]
+      - ply: 2
+        kind: bad-move
+sources: []
+status: review

@@ -1,0 +1,64 @@
+---
+/**
+ * <VariationSummary /> — auto-generated table of the entry's named variations
+ * (docs/deep-content-plan.md §2.2, matchup section 8): name, where it branches, the
+ * stopping point, and the sourced assessment if any. Rows are the positions with `name`.
+ */
+import { formatLine, moveOffset, resolveLine } from '../../lib/line.ts';
+import { assessLabel } from '../../lib/assess.ts';
+import { t } from '../../i18n/utils.ts';
+
+const ctx = Astro.locals.entry;
+if (!ctx) throw new Error('<VariationSummary> used outside an entry page');
+const { lang, meta, lookup } = ctx;
+const rows = meta.positions
+  .filter((p) => p.name)
+  .map((p) => {
+    const line = resolveLine(meta, p, lookup);
+    const texts = formatLine(line, lang);
+    const offset = moveOffset(line);
+    const n = line.moves.length;
+    const src = p.assess ? meta.sources.find((s) => s.id === p.assess?.source) : undefined;
+    return {
+      id: p.id,
+      name: p.name?.[lang] ?? p.id,
+      branch:
+        line.trunk && texts[0]
+          ? t(lang, 'summary.branchAt', { n: offset + 1, move: texts[0] })
+          : t(lang, 'summary.fromStart'),
+      stop: n > 0 ? t(lang, 'summary.stopAt', { n: offset + n, move: texts[n - 1] ?? '' }) : '—',
+      assess: p.assess ? assessLabel(lang, p.assess.value) : '—',
+      source: src ? `${src.title}${src.year !== undefined ? ` (${src.year})` : ''}` : '—',
+    };
+  });
+---
+
+{rows.length > 0 && (
+  <div class="table-scroll" tabindex="0" role="region" aria-label={t(lang, 'summary.caption')}>
+    <table class="variation-summary">
+      <caption class="sr-only">{t(lang, 'summary.caption')}</caption>
+      <thead>
+        <tr>
+          <th scope="col">{t(lang, 'summary.name')}</th>
+          <th scope="col">{t(lang, 'summary.branch')}</th>
+          <th scope="col">{t(lang, 'summary.stop')}</th>
+          <th scope="col">{t(lang, 'summary.assess')}</th>
+          <th scope="col">{t(lang, 'summary.source')}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr>
+            <th scope="row">
+              <a href={`#pos-${r.id}`}>{r.name}</a>
+            </th>
+            <td>{r.branch}</td>
+            <td>{r.stop}</td>
+            <td>{r.assess}</td>
+            <td>{r.source}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+)}

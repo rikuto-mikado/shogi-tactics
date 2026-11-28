@@ -1,0 +1,57 @@
+# Bulk batch (D9a). Definition of the name: TODO(verify) against a source.
+id: endgame/harakin
+category: endgame
+group: mate
+names:
+  ja: 腹金
+  kana: はらきん
+  romaji: Harakin
+  en: 'Belly Gold'
+  aliases:
+    ja: []
+    en: []
+difficulty: 2
+tags: [mate-in-1, gold, drop]
+related: [endgame/atamakin, endgame/shirikin]
+chessAnalogy: none
+positions:
+  # Pattern: a gold beside the king on 4a, supported by the bishop on 5b.
+  - id: basic
+    sfen: '4k4/4B4/3+P5/9/9/9/9/9/9 b G 1'
+    gotehandRest: true
+    moves: [G*4a]
+    verify: { kind: mate, plies: 1 }
+    annotations:
+      - ply: 0
+        highlights: [{ square: '4a', style: target }]
+      - ply: 1
+        highlights: [{ square: '6a', style: attack }, { square: '6b', style: attack }]
+  # Condition fails: without the tokin, the bishop is unprotected and 6b is open.
+  - id: cx-unsupported
+    sfen: '4k4/4B4/9/9/9/9/9/9/9 b G 1'
+    gotehandRest: true
+    moves: [G*4a, '5a5b']
+    verify: { kind: legal }
+    expect:
+      - { ply: 0, noMateWithin: 3 }
+      - { ply: 2, piece: { square: '5b', is: k } }
+    annotations:
+      - ply: 1
+        kind: bad-move
+  # Variation: the corner version, with a rook protecting the gold.
+  - id: var-corner
+    sfen: '8k/7R1/9/9/9/9/9/9/9 b G 1'
+    gotehandRest: true
+    moves: [G*2a]
+    verify: { kind: mate, plies: 1, alternatives: allowed }
+  # Variation: a rook on rank b instead of the tokin.
+  - id: var-rook
+    sfen: '4k4/1R2B4/9/9/9/9/9/9/9 b G 1'
+    gotehandRest: true
+    moves: [G*4a]
+    verify: { kind: mate, plies: 1 }
+    annotations:
+      - ply: 0
+        arrows: [{ from: '8b', to: '6b', style: attack }]
+sources: []
+status: review

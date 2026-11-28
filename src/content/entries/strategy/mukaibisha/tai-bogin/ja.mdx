@@ -1,0 +1,65 @@
+## 概要
+
+向かい飛車と、銀を２筋へ進める居飛車の急戦との戦いです。
+
+{/* TODO(verify): every move order on this page is reconstructed from general knowledge, not from a source (plan §4.2 G1). */}
+
+## 基本図（分岐局面）
+
+<Board position="start" />
+
+この項目の分岐局面です。盤は主役の側を下にして表示しています。
+
+## 主な手順
+
+<Board position="main">
+  <Ply n={1}>ここから本線です。</Ply>
+  <Ply n={6}>ここで本線は一区切りです。この後の方針は出典で確認が必要です。</Ply>
+</Board>
+
+## 主な変化
+
+### 変化A：端歩などで手を渡す
+
+<Board position="var-a">
+  <Ply n={1}>本線の4手目の局面から、<Move usi="9g9f" />と指す変化です。</Ply>
+</Board>
+
+## 間違えやすい手と咎め方
+
+本線の途中で、駒をただで取られてしまう手の例です（ソルバーではなく、駒の取り合いを機械的に確認しています）。
+
+### 先手の間違い
+
+<Board position="mistake-sente">
+  <Ply n={1}><Move usi="2f1e" />は悪手です。</Ply>
+  <Ply n={2}><Move usi="3c1e" />で銀を取られます。</Ply>
+</Board>
+
+### 後手の間違い
+
+<Board position="mistake-gote">
+  <Ply n={1}><Move usi="3c2d" />は悪手です。</Ply>
+  <Ply n={2}><Move usi="2e2d" />で角を取られます。 取り返しても駒損が残ります。</Ply>
+</Board>
+
+## 対策・別の選択肢
+
+ほかの対抗形は<EntryLink id="strategy/mukaibisha/tai-kyusen" />の一覧を参照してください。
+
+## 中盤・終盤とのつながり
+
+この戦型で囲いが崩れる形の一例です（<EntryLink id="castle/mino-gakoi" />と同じ局面）。
+
+<Board position="endgame">
+  <Ply n={1}><Move usi="N*7d" />から攻めます。</Ply>
+  <Ply n={5}>詰みです（5手以内の詰みをソルバーで確認）。</Ply>
+</Board>
+
+## まとめ
+
+<VariationSummary />
+
+## 関連
+
+<EntryLink id="strategy/mukaibisha/tai-kyusen" />

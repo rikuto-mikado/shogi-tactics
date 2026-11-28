@@ -1,0 +1,65 @@
+# Bulk batch. Name definition and usage: TODO(verify) against a source.
+id: endgame/haragin
+category: endgame
+group: yose
+names:
+  ja: 腹銀
+  kana: はらぎん
+  romaji: Haragin
+  en: 'Belly Silver'
+  aliases:
+    ja: []
+    en: []
+difficulty: 3
+tags: [silver, drop]
+related: [endgame/haragin-hisshi, endgame/harakin]
+chessAnalogy: none
+positions:
+  # Belly silver: S*4a threatens a three-move mate.
+  - id: basic
+    sfen: '3gk2+P1/3s5/4P4/9/9/9/9/9/9 b GS 1'
+    gotehandRest: true
+    moves: [S*4a]
+    verify: { kind: legal }
+    expect:
+      - { ply: 0, noMateWithin: 5 }
+      - { ply: 1, tsumero: 3 }
+    annotations:
+      - ply: 1
+        highlights: [{ square: '5b', style: target }]
+        arrows: [{ from: '3a', to: '4a', style: attack }]
+  # If Gote plays elsewhere (a pawn drop far away), the threat is carried out.
+  - id: threat
+    from: { position: basic, ply: 1 }
+    moves: [P*9e, G*5b, '6a5b', '4a5b+']
+    verify: { kind: legal }
+    expect:
+      - { ply: 1, mateWithin: 3 }
+    annotations:
+      - ply: 1
+        kind: bad-move
+  # The defense: the king steps to 4b.
+  - id: defense
+    from: { position: basic, ply: 1 }
+    moves: ['5a4b']
+    verify: { kind: legal }
+    expect:
+      - { ply: 1, noMateWithin: 3 }
+  # Condition fails: an unprotected silver is simply taken.
+  - id: cx-unprotected
+    sfen: '3gk4/3s5/4P4/9/9/9/9/9/9 b GS 1'
+    gotehandRest: true
+    moves: [S*4a, '5a4a']
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, piece: { square: '4a', is: k } }
+    annotations:
+      - ply: 1
+        kind: bad-move
+  # Variation: the belly silver as a hisshi (see haragin-hisshi).
+  - id: var-hisshi
+    from: { entry: endgame/haragin-hisshi, position: basic, ply: 0 }
+    moves: [S*2b]
+    verify: { kind: hisshi, mateWithin: 3 }
+sources: []
+status: review

@@ -1,0 +1,12 @@
+---
+import { type Lang, t } from '../../i18n/utils.ts';
+
+interface Props {
+  lang: Lang;
+  status: 'draft' | 'review' | 'published';
+}
+const { lang, status } = Astro.props;
+---
+
+{status === 'draft' && <span class="badge badge-draft">DRAFT · {t(lang, 'entry.draft')}</span>}
+{status === 'review' && <span class="badge badge-review">REVIEW · {t(lang, 'entry.review')}</span>}

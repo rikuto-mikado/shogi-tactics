@@ -1,0 +1,61 @@
+## Overview
+
+The early king escape (*gyoku no hayanige*) means moving your king to safety before the attack arrives. It is known from the proverb *gyoku no hayanige hatte no toku*: "an early king escape is worth eight moves".
+
+## Basic Diagram
+
+<Board position="basic" ply={1} />
+
+Gote's tokin and gold in hand threaten mate (tsumero) against Sente's king. Sente moves the king to <Sq sq="2h" />.
+
+## Sequence and Explanation
+
+<Board position="basic">
+  <Ply n={1}>Move the king before any check arrives. The threat is gone (Gote has no mate within three moves).</Ply>
+</Board>
+
+{/* TODO(verify): the proverb's wording against a source. */}
+
+## Why It Works
+
+Sometimes moving the king is faster than adding a defender. Escape early, and the attacker has to start over.
+
+## Conditions
+
+Play something else and the king is mated.
+
+<Board position="cx">
+  <Ply n={1}>An edge pawn push instead of moving the king.</Ply>
+</Board>
+
+## Applied Examples
+
+### On the other side
+
+<Board position="ap-mirror">
+  <Ply n={1}>The same with the king on the other side.</Ply>
+</Board>
+
+### Compared with the horse back
+
+<Board position="ap-horse">
+  <Ply n={1}>Instead of moving the king, a horse can come back to defend (<EntryLink id="tesuji/uma-jijin-biki" />).</Ply>
+</Board>
+
+### A full-board example
+
+<Board position="ap-fullboard">
+  <Ply n={1}>A full-board example (constructed for illustration).</Ply>
+</Board>
+
+## Defending Against It
+
+The attacker prepares coverage of the king's escape squares in advance.
+
+## How It Differs From Similar Tesuji
+
+The <EntryLink id="tesuji/uma-jijin-biki" /> adds a defender; the early king escape moves the king itself.
+
+## Related
+
+<EntryLink id="tesuji/uma-jijin-biki" />

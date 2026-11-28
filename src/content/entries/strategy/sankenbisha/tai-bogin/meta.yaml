@@ -1,0 +1,68 @@
+# Bulk batch (strategy tree). Every line unsourced: TODO(verify).
+id: strategy/sankenbisha/tai-bogin
+category: strategy
+group: furibisha
+kind: matchup
+parent: strategy/sankenbisha/tai-kyusen
+order: 2
+summary:
+  {
+    ja: '三間飛車と、銀を端へ進める居飛車の急戦との戦いです。',
+    en: 'Third File Rook against a Static Rook rapid attack that climbs a silver toward the edge.',
+  }
+names:
+  ja: 対棒銀
+  kana: たいぼうぎん
+  romaji: Tai-bogin
+  en: 'vs. Climbing Silver'
+  aliases:
+    ja: []
+    en: []
+difficulty: 3
+tags: [opening]
+opponents: [strategy/bogin]
+features: [castle/mino-gakoi]
+chessAnalogy: none
+positions:
+  - id: start
+    from: { entry: strategy/sankenbisha/tai-kyusen, position: order, ply: 2 }
+    view: gote
+  - id: main
+    from: { position: start, ply: 0 }
+    view: gote
+    name: { ja: '本線', en: 'Main line' }
+    moves: ['3g3f', '4a5b', '4h3g', '6c6d', '3g2f', '9c9d', '2f1e', '1c1d']
+    verify: { kind: legal }
+  - id: var-a
+    from: { position: main, ply: 6 }
+    view: gote
+    name: { ja: '変化A：端歩などで手を渡す', en: 'Variation A: a waiting pawn move' }
+    moves: ['9g9f', '1c1d']
+    verify: { kind: legal }
+  - id: mistake-sente
+    from: { position: main, ply: 6 }
+    view: gote
+    moves: ['2f1e', '3c1e']
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, piece: { square: '1e', is: b } }
+    annotations:
+      - ply: 1
+        kind: bad-move
+  - id: mistake-gote
+    from: { position: main, ply: 1 }
+    view: gote
+    moves: ['3c2d', '2e2d', '2c2d']
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, piece: { square: '2d', is: P } }
+    annotations:
+      - ply: 1
+        kind: bad-move
+  - id: endgame
+    from: { entry: castle/mino-gakoi, position: break-knight, ply: 0 }
+    view: gote
+    moves: [N*7d, '7c7d', '8f7d', '8b7a', G*8b]
+    verify: { kind: mate, plies: 5, alternatives: allowed }
+sources: []
+status: review

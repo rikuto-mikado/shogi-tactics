@@ -1,0 +1,48 @@
+## 概要
+
+<Term id="hisshi" />は「相手がどう受けても、次に詰む」状態です。ふつうは王手ではない手でかけます。<Term id="tsumero" />（何もしなければ次に詰む状態）との違いは、受ける手が一つもないことです。
+
+## パターン図
+
+<Board position="basic" ply={1} />
+
+銀を打って必至をかけた局面です（<EntryLink id="endgame/haragin-hisshi" />と同じ形）。後手の持ち駒はありません。
+
+## 手順
+
+<Board position="basic">
+  <Ply n={1}>王手ではない銀打ちですが、後手のすべての応じ方に対して3手以内の詰みがあることをソルバーで確認しています。</Ply>
+</Board>
+
+終盤では、相手玉に必至をかけ、自分の玉が詰まされないことを確かめておけば勝ちになります。逆に、自分の玉に連続で王手をかけられて詰む場合は、必至をかけても勝てません。
+
+## 成立条件
+
+1. **相手のすべての受けに対して詰みがあること。** 一つでも逃れる手があれば、詰めろにとどまります。
+
+<Board position="tsumero-only">
+  <Ply n={1}>この銀打ちは3手の詰めろですが……</Ply>
+  <Ply n={2}>玉が<Sq sq="4b" />へ逃げると、3手以内の詰みはなくなります。必至ではありません。</Ply>
+</Board>
+
+## パターンの変化
+
+### 駒を打たない必至
+
+<Board position="var-shibari" />
+
+角を成って逃げ道を縛るだけでも必至になります（<EntryLink id="endgame/shibari" />）。
+
+### 端歩の必至
+
+<Board position="var-edge" />
+
+端の玉には端歩が効くことがあります（<EntryLink id="endgame/hashigyoku-hisshi" />）。
+
+## 防ぎ方
+
+必至をかけられる前に、玉の逃げ道を広げておくか、相手玉に王手を続けて詰ませる準備をしておきます。
+
+## 関連
+
+<EntryLink id="endgame/tsumero" />、<EntryLink id="endgame/haragin-hisshi" />、<EntryLink id="endgame/kyogeki" />

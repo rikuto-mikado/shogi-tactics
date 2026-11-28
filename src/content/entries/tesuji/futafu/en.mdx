@@ -1,0 +1,65 @@
+## Overview
+
+The lid pawn (*futafu*) is a pawn dropped on the line of an enemy rook or bishop, putting a lid on it.
+
+## Basic Diagram
+
+<Board position="basic" ply={1} />
+
+Gote's bishop on <Sq sq="1d" /> is aiming at the gold on <Sq sq="5h" />. Sente drops a pawn on <Sq sq="4g" />, in its path.
+
+## Sequence and Explanation
+
+<Board position="basic">
+  <Ply n={1}>Drop a pawn in the bishop's path.</Ply>
+  <Ply n={2}>If the bishop takes it...</Ply>
+  <Ply n={3}>...the gold takes the bishop.</Ply>
+</Board>
+
+## Why It Works
+
+A long-range piece is stopped by blocking one square of its line. If the blocking pawn is supported, taking it costs the attacker.
+
+## Conditions
+
+An unsupported lid is taken for free.
+
+<Board position="cx-unprotected">
+  <Ply n={1}>The pawn goes on <Sq sq="3f" />, where the gold doesn't reach.</Ply>
+  <Ply n={2}>The bishop takes it for free.</Ply>
+</Board>
+
+## Applied Examples
+
+### Blocking a rook check
+
+<Board position="ap-rook-check">
+  <Ply n={1}>Against the rook's check, drop a pawn in front of the king.</Ply>
+  <Ply n={3}>If the rook takes it, the gold recaptures.</Ply>
+</Board>
+
+### On the left
+
+<Board position="ap-left">
+  <Ply n={1}>Block a bishop coming from the left.</Ply>
+  <Ply n={3}>The gold takes the bishop.</Ply>
+</Board>
+
+### In the center
+
+<Board position="ap-center">
+  <Ply n={1}>Block beside the gold.</Ply>
+  <Ply n={3}>The gold takes the bishop.</Ply>
+</Board>
+
+## Defending Against It
+
+Against a lid, arrange to capture the pawn with another piece, or move the major piece to another line.
+
+## How It Differs From Similar Tesuji
+
+The <EntryLink id="tesuji/sokofu" /> blocks a sideways line on the back rank; the lid pawn is any pawn that blocks a major piece's line.
+
+## Related
+
+<EntryLink id="tesuji/sokofu" />

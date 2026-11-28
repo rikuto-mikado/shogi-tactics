@@ -1,0 +1,68 @@
+# Bulk batch (strategy tree). Every line unsourced: TODO(verify).
+id: strategy/sankenbisha/tai-early-2fu
+category: strategy
+group: furibisha
+kind: matchup
+parent: strategy/sankenbisha/tai-kyusen
+order: 7
+summary:
+  {
+    ja: '居飛車が早めに飛車先の歩を交換してくる形への対応です。',
+    en: 'How Third File Rook meets an early rook-pawn exchange by Static Rook.',
+  }
+names:
+  ja: 対早い飛車先交換
+  kana: たいはやいひしゃさきこうかん
+  romaji: Tai-hayai-hishasaki-kokan
+  en: 'vs. Early Rook-Pawn Exchange'
+  aliases:
+    ja: []
+    en: []
+difficulty: 3
+tags: [opening]
+opponents: [strategy/taifuri-kyusen]
+features: [castle/mino-gakoi]
+chessAnalogy: none
+positions:
+  - id: start
+    from: { entry: strategy/sankenbisha, position: order, ply: 4 }
+    view: gote
+  - id: main
+    from: { position: start, ply: 0 }
+    view: gote
+    name: { ja: '本線', en: 'Main line' }
+    moves: ['2f2e', '8b3b', '2e2d', '2c2d', '2h2d', P*2c, '2d2f', '2b3c']
+    verify: { kind: legal }
+  - id: var-a
+    from: { position: main, ply: 6 }
+    view: gote
+    name: { ja: '変化A：端歩などで手を渡す', en: 'Variation A: a waiting pawn move' }
+    moves: ['9g9f', '9c9d']
+    verify: { kind: legal }
+  - id: mistake-sente
+    from: { position: main, ply: 4 }
+    view: gote
+    moves: ['2h2e', '2d2e']
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, piece: { square: '2e', is: p } }
+    annotations:
+      - ply: 1
+        kind: bad-move
+  - id: mistake-gote
+    from: { position: main, ply: 5 }
+    view: gote
+    moves: ['2b3c', '2d2a+']
+    verify: { kind: legal }
+    expect:
+      - { ply: 2, piece: { square: '2a', is: +R } }
+    annotations:
+      - ply: 1
+        kind: bad-move
+  - id: endgame
+    from: { entry: castle/mino-gakoi, position: break-knight, ply: 0 }
+    view: gote
+    moves: [N*7d, '7c7d', '8f7d', '8b7a', G*8b]
+    verify: { kind: mate, plies: 5, alternatives: allowed }
+sources: []
+status: review

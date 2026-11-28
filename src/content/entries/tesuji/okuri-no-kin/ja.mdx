@@ -1,0 +1,64 @@
+## 概要
+
+打った金で王手をかけ、玉が逃げた先まで金を動かして（送って）詰ませる手筋です。
+
+## 基本図
+
+<Board position="basic" ply={1} />
+
+<Sq sq="2a" />に金を打って王手をかけた局面です。
+
+## 手順と解説
+
+<Board position="basic">
+  <Ply n={1}>玉の横に金を打って王手をかけます。</Ply>
+  <Ply n={2}>玉が<Sq sq="1b" />へ逃げます。</Ply>
+  <Ply n={3}>金で<Sq sq="2b" />の銀を取りながら追いかけて詰みです。</Ply>
+</Board>
+
+## なぜ効くのか
+
+打った金をそのまま動かして追いかけると、持ち駒を使わずに王手を続けられます。
+
+## 成立条件
+
+追いかけた金を支える駒がないと、詰みません。
+
+<Board position="cx">
+  <Ply n={1}><Sq sq="3b" />の竜がない形です。</Ply>
+  <Ply n={2}>玉が<Sq sq="1b" />へ逃げた後、この図では3手以内の詰みはありません。</Ply>
+</Board>
+
+## 応用例
+
+### 長い送り
+
+<Board position="ap-long">
+  <Ply n={1}>金を打ち、</Ply>
+  <Ply n={3}>金を動かして追いかけ、</Ply>
+  <Ply n={5}>竜が入って詰みです。</Ply>
+</Board>
+
+### 反対側で
+
+<Board position="ap-mirror">
+  <Ply n={3}>反対側でも同じです。</Ply>
+</Board>
+
+### 盤全体の例
+
+<Board position="ap-fullboard">
+  <Ply n={3}>両方の玉がある盤で同じ手順です（説明用の局面）。</Ply>
+</Board>
+
+## 受け方
+
+玉の逃げ道の先に、自分の駒の利きを残しておくことが大切です。
+
+## 似た手筋との違い
+
+<EntryLink id="endgame/okuri" />は王手で玉を狭い場所へ送る寄せ方全般、送りの金は金で追いかける形です。{/* NEEDS_CHECK(user): overlap with endgame/okuri (plan §3.9.3). */}
+
+## 関連
+
+<EntryLink id="endgame/okuri" />

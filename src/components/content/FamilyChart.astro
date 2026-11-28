@@ -1,0 +1,56 @@
+---
+/**
+ * <FamilyChart /> — the castle family through `evolvesTo` (docs/deep-content-plan.md §3.3),
+ * drawn as layers from the simplest form to its evolutions. Static HTML, no JS.
+ * Only entries visible in this build are shown.
+ */
+import { familyLayers } from '../../lib/hierarchy.ts';
+import { entryTitle, entryUrl } from '../../lib/entries.ts';
+import { t } from '../../i18n/utils.ts';
+
+const ctx = Astro.locals.entry;
+if (!ctx) throw new Error('<FamilyChart> used outside an entry page');
+const { lang, meta, visible } = ctx;
+const layers = familyLayers(meta.id, visible);
+const byId = new Map(visible.map((e) => [e.id, e]));
+---
+
+{layers.length > 0 && (
+  <figure class="family-chart" data-pagefind-ignore>
+    <ol class="family-layers">
+      {layers.map((layer, i) => (
+        <li class="family-layer">
+          {i > 0 && (
+            <span class="family-arrow" aria-hidden="true">
+              →
+            </span>
+          )}
+          <ul>
+            {layer.map((e) => (
+              <li>
+                {e.id === meta.id ? (
+                  <strong aria-current="page">{entryTitle(e, lang)}</strong>
+                ) : (
+                  <a href={entryUrl(lang, e.id)}>{entryTitle(e, lang)}</a>
+                )}
+                {e.evolvesTo.some((x) => byId.has(x)) && (
+                  <span class="sr-only">
+                    {' '}
+                    ({t(lang, 'entry.evolvesTo')}:{' '}
+                    {e.evolvesTo
+                      .map((x) => byId.get(x))
+                      .filter((x) => x !== undefined)
+                      .map((x) => entryTitle(x, lang))
+                      .join(lang === 'ja' ? '、' : ', ')}
+                    )
+                  </span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </li>
+      ))}
+    </ol>
+    <figcaption class="text-sm text-muted">{t(lang, 'family.caption')}</figcaption>
+  </figure>
+)}

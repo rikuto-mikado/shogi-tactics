@@ -1,0 +1,8 @@
+dist
+.astro
+node_modules
+pnpm-lock.yaml
+src/content/entries/**/*.mdx
+CLAUDE.md
+docs
+src/components/board/glyphs.generated.ts
